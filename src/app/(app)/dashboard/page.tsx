@@ -1,3 +1,4 @@
+import React from "react";
 import Image from "next/image";
 import { PlayCircle, Plus } from "lucide-react";
 import { Button } from "@/components/ui/button";
