@@ -117,3 +117,71 @@ export const newReleases: NewRelease[] = [
     imageHint: 'anime couple',
   },
 ];
+
+
+export interface ContinueWatchingItem {
+  id: string;
+  title: string;
+  subtitle: string;
+  imageUrl: string;
+  imageHint: string;
+  progress: number;
+  timeLeft: string;
+}
+
+export const continueWatching: ContinueWatchingItem[] = [
+    {
+    id: 'cw-1',
+    title: 'Attack on Titan',
+    subtitle: 'S4, E25',
+    imageUrl: 'https://picsum.photos/seed/aot/400/225',
+    imageHint: 'anime titans',
+    progress: 75,
+    timeLeft: '10m left',
+  },
+  {
+    id: 'cw-2',
+    title: 'My Hero Academia',
+    subtitle: 'S6, E12',
+    imageUrl: '/my-hero-academia.jpg',
+    imageHint: 'anime superhero',
+    progress: 40,
+    timeLeft: '25m left',
+  },
+  {
+    id: 'cw-3',
+    title: 'Chainsaw Man',
+    subtitle: 'S1, E8',
+    imageUrl: '/chainsaw-man.jpg',
+    imageHint: 'anime devil',
+    progress: 90,
+    timeLeft: '3m left',
+  },
+    {
+    id: 'cw-4',
+    title: 'Spy x Family',
+    subtitle: 'S2, E1',
+    imageUrl: 'https://picsum.photos/seed/spy/400/225',
+    imageHint: 'anime family',
+    progress: 15,
+    timeLeft: '35m left',
+  },
+   {
+    id: 'cw-5',
+    title: 'Cyberpunk: Edgerunners',
+    subtitle: 'S1, E9',
+    imageUrl: 'https://picsum.photos/seed/cyber/400/225',
+    imageHint: 'cyberpunk anime',
+    progress: 60,
+    timeLeft: '15m left',
+  },
+  {
+    id: 'cw-6',
+    title: 'Vinland Saga',
+    subtitle: 'S2, E20',
+    imageUrl: 'https://picsum.photos/seed/vinland/400/225',
+    imageHint: 'viking anime',
+    progress: 50,
+    timeLeft: '20m left',
+  },
+]

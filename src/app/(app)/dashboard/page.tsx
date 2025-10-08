@@ -2,6 +2,7 @@ import React from 'react';
 import CategoriesSection from '@/components/categories-section';
 import HeroSection from '@/components/hero-section';
 import NewReleasesSection from '@/components/new-releases-section';
+import ContinueWatchingSection from '@/components/continue-watching-section';
 
 export default function DashboardPage() {
   return (
@@ -9,6 +10,7 @@ export default function DashboardPage() {
       <HeroSection />
       <CategoriesSection />
       <NewReleasesSection />
+      <ContinueWatchingSection />
     </div>
   );
 }
