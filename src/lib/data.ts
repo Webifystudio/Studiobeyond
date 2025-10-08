@@ -185,3 +185,52 @@ export const continueWatching: ContinueWatchingItem[] = [
     timeLeft: '20m left',
   },
 ]
+
+export interface RecentlyReadItem {
+  id: string;
+  title: string;
+  imageUrl: string;
+  imageHint: string;
+  rating: number;
+  views: string;
+  likes: string;
+}
+
+export const recentlyRead: RecentlyReadItem[] = [
+  {
+    id: 'rr-1',
+    title: 'Demon Slayer',
+    imageUrl: 'https://picsum.photos/seed/ds-rr/400/225',
+    imageHint: 'anime fight',
+    rating: 4.8,
+    views: '1.2M',
+    likes: '800k',
+  },
+  {
+    id: 'rr-2',
+    title: 'Fire Punch',
+    imageUrl: 'https://picsum.photos/seed/fp-rr/400/225',
+    imageHint: 'dystopian anime',
+    rating: 4.6,
+    views: '950k',
+    likes: '650k',
+  },
+  {
+    id: 'rr-3',
+    title: 'Pray for the Best',
+    imageUrl: 'https://picsum.photos/seed/pftb-rr/400/225',
+    imageHint: 'fantasy battle',
+    rating: 4.9,
+    views: '2.1M',
+    likes: '1.5M',
+  },
+  {
+    id: 'rr-4',
+    title: 'Rolling Stone',
+    imageUrl: 'https://picsum.photos/seed/rs-rr/400/225',
+    imageHint: 'rock and roll anime',
+    rating: 4.5,
+    views: '780k',
+    likes: '500k',
+  },
+];

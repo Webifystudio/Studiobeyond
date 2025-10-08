@@ -3,6 +3,7 @@ import CategoriesSection from '@/components/categories-section';
 import HeroSection from '@/components/hero-section';
 import NewReleasesSection from '@/components/new-releases-section';
 import ContinueWatchingSection from '@/components/continue-watching-section';
+import RecentlyReadSection from '@/components/recently-read-section';
 
 export default function DashboardPage() {
   return (
@@ -11,6 +12,7 @@ export default function DashboardPage() {
       <CategoriesSection />
       <NewReleasesSection />
       <ContinueWatchingSection />
+      <RecentlyReadSection />
     </div>
   );
 }
