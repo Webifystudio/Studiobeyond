@@ -32,23 +32,23 @@ export default function HeroSection() {
                       data-ai-hint={item.imageHint}
                     />
                     <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent" />
-                    <div className="absolute bottom-0 left-0 p-6 md:p-8 lg:p-12">
-                      <div className="w-full max-w-md space-y-4 text-white">
+                    <div className="absolute bottom-0 left-0 p-4 md:p-8 lg:p-12">
+                      <div className="w-full max-w-md space-y-2 text-white">
                          <Image 
                             src={item.logoUrl}
                             alt={`${item.title} logo`}
-                            width={80}
-                            height={80}
-                            className="mb-4 rounded-full"
+                            width={60}
+                            height={60}
+                            className="mb-2 rounded-full md:mb-4 md:h-20 md:w-20"
                             data-ai-hint="anime logo"
                          />
-                        <h2 className="text-2xl font-bold md:text-3xl lg:text-4xl">
+                        <h2 className="text-xl font-bold md:text-3xl lg:text-4xl">
                           {item.title}
                         </h2>
-                        <p className="text-sm text-gray-300 md:text-base">
+                        <p className="text-xs text-gray-300 md:text-base">
                           {item.description}
                         </p>
-                        <Button className="mt-4 gap-2 bg-primary hover:bg-primary/80">
+                        <Button size="sm" className="mt-2 gap-2 bg-primary hover:bg-primary/80 md:mt-4 md:h-10 md:px-4 md:py-2">
                           <PlayCircle />
                           Read Now
                         </Button>
@@ -64,11 +64,11 @@ export default function HeroSection() {
         </Carousel>
       </div>
 
-      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-1 lg:space-y-4">
+      <div className="grid grid-cols-2 gap-4 md:grid-cols-2 lg:grid-cols-1 lg:space-y-4">
         {sideContent.map((item) => (
           <Card key={item.id} className="overflow-hidden bg-card">
-            <CardContent className="flex items-center gap-4 p-4">
-              <div className="relative aspect-square h-24 w-24 flex-shrink-0">
+            <CardContent className="flex items-center gap-2 p-2 md:gap-4 md:p-4">
+              <div className="relative aspect-square h-20 w-20 flex-shrink-0 md:h-24 md:w-24">
                 <Image
                   src={item.imageUrl}
                   alt={item.title}
@@ -79,12 +79,12 @@ export default function HeroSection() {
               </div>
               <div className="flex flex-col justify-between self-stretch">
                 <div>
-                  <h3 className="font-semibold">{item.title}</h3>
-                  <p className="text-sm text-muted-foreground">
+                  <h3 className="text-sm font-semibold md:text-base">{item.title}</h3>
+                  <p className="text-xs text-muted-foreground md:text-sm">
                     {item.description}
                   </p>
                 </div>
-                <Button variant="outline" size="sm" className="mt-2 w-fit gap-2 border-primary text-primary hover:bg-primary/10 hover:text-primary">
+                <Button variant="outline" size="sm" className="mt-2 h-8 w-fit gap-1 px-2 text-xs md:h-9 md:gap-2 md:px-3 md:text-sm border-primary text-primary hover:bg-primary/10 hover:text-primary">
                     <PlayCircle size={16} />
                     Watch
                 </Button>
