@@ -1,3 +1,100 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "vivid-1",
+      "description": "Cyberpunk city street at night",
+      "imageUrl": "https://picsum.photos/seed/1/400/600",
+      "imageHint": "cyberpunk city"
+    },
+    {
+      "id": "vivid-2",
+      "description": "A comedian on stage",
+      "imageUrl": "https://picsum.photos/seed/2/400/600",
+      "imageHint": "standup comedy"
+    },
+    {
+      "id": "vivid-3",
+      "description": "A detective looking at clues",
+      "imageUrl": "https://picsum.photos/seed/3/400/600",
+      "imageHint": "detective noir"
+    },
+    {
+      "id": "vivid-4",
+      "description": "Astronaut floating in space",
+      "imageUrl": "https://picsum.photos/seed/4/400/600",
+      "imageHint": "astronaut space"
+    },
+    {
+      "id": "vivid-5",
+      "description": "A haunted house at dusk",
+      "imageUrl": "https://picsum.photos/seed/5/400/600",
+      "imageHint": "haunted house"
+    },
+    {
+      "id": "vivid-6",
+      "description": "A royal court with king and queen",
+      "imageUrl": "https://picsum.photos/seed/6/400/600",
+      "imageHint": "royal court"
+    },
+    {
+      "id": "vivid-7",
+      "description": "Secret agent in a high-speed chase",
+      "imageUrl": "https://picsum.photos/seed/7/400/600",
+      "imageHint": "car chase"
+    },
+    {
+      "id": "vivid-8",
+      "description": "Two people laughing on a couch",
+      "imageUrl": "https://picsum.photos/seed/8/400/600",
+      "imageHint": "friends laughing"
+    },
+    {
+      "id": "vivid-9",
+      "description": "A futuristic spaceship interior",
+      "imageUrl": "https://picsum.photos/seed/9/400/600",
+      "imageHint": "spaceship interior"
+    },
+    {
+      "id": "vivid-10",
+      "description": "A hand reaching out from the shadows",
+      "imageUrl": "https://picsum.photos/seed/10/400/600",
+      "imageHint": "scary hand"
+    },
+    {
+      "id": "vivid-11",
+      "description": "A tense courtroom scene",
+      "imageUrl": "https://picsum.photos/seed/11/400/600",
+      "imageHint": "courtroom drama"
+    },
+    {
+      "id": "vivid-12",
+      "description": "Explosion in a city",
+      "imageUrl": "https://picsum.photos/seed/12/400/600",
+      "imageHint": "city explosion"
+    },
+    {
+      "id": "vivid-13",
+      "description": "An alien landscape",
+      "imageUrl": "https://picsum.photos/seed/13/400/600",
+      "imageHint": "alien landscape"
+    },
+    {
+      "id": "vivid-14",
+      "description": "A group of friends on a road trip",
+      "imageUrl": "https://picsum.photos/seed/14/400/600",
+      "imageHint": "road trip"
+    },
+    {
+      "id": "vivid-15",
+      "description": "A monster in a dark forest",
+      "imageUrl": "https://picsum.photos/seed/15/400/600",
+      "imageHint": "forest monster"
+    },
+    {
+      "id": "vivid-hero-1",
+      "description": "A wide shot of a futuristic city skyline",
+      "imageUrl": "https://picsum.photos/seed/101/1600/900",
+      "imageHint": "futuristic skyline"
+    }
+  ]
 }
