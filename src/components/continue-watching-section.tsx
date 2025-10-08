@@ -4,7 +4,6 @@ import Image from 'next/image';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Play, PlusCircle } from 'lucide-react';
-import { Progress } from '@/components/ui/progress';
 
 export default function ContinueWatchingSection() {
   return (
@@ -34,12 +33,12 @@ export default function ContinueWatchingSection() {
                     </Button>
                   </div>
                 </div>
-                <div className="w-1/2 space-y-2">
-                  <h3 className="font-semibold text-sm truncate">{item.title}</h3>
-                  <p className="text-xs text-muted-foreground">{item.subtitle}</p>
-                  <Progress value={item.progress} className="h-1" />
-                  <div className="flex items-center justify-between">
-                      <p className="text-xs text-muted-foreground">{item.timeLeft}</p>
+                <div className="w-1/2 space-y-2 flex flex-col justify-center">
+                  <div>
+                    <h3 className="font-semibold text-sm truncate">{item.title}</h3>
+                    <p className="text-xs text-muted-foreground">{item.subtitle}</p>
+                  </div>
+                  <div className="flex items-center justify-end">
                       <Button variant="ghost" size="icon" className="h-6 w-6">
                         <PlusCircle className="h-4 w-4" />
                       </Button>
