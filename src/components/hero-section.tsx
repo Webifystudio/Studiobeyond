@@ -11,13 +11,13 @@ import {
   CarouselNext,
   CarouselPrevious,
 } from '@/components/ui/carousel';
-import { featuredContent, sideContent } from '@/lib/data';
+import { featuredContent } from '@/lib/data';
 import { PlayCircle } from 'lucide-react';
 
 export default function HeroSection() {
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-3 lg:gap-4">
-      <div className="lg:col-span-2">
+    <div className="grid grid-cols-1">
+      <div className="w-full">
         <Carousel>
           <CarouselContent>
             {featuredContent.map((item) => (
@@ -62,36 +62,6 @@ export default function HeroSection() {
           <CarouselPrevious className="left-4" />
           <CarouselNext className="right-4" />
         </Carousel>
-      </div>
-
-      <div className="grid grid-cols-2 gap-4 pt-4 lg:grid-cols-1 lg:pt-0">
-        {sideContent.map((item) => (
-          <Card key={item.id} className="overflow-hidden bg-card">
-            <CardContent className="flex items-center gap-2 p-2 md:gap-4 md:p-4">
-              <div className="relative aspect-square h-20 w-20 flex-shrink-0 md:h-24 md:w-24">
-                <Image
-                  src={item.imageUrl}
-                  alt={item.title}
-                  fill
-                  className="rounded-md object-cover"
-                  data-ai-hint={item.imageHint}
-                />
-              </div>
-              <div className="flex flex-col justify-between self-stretch overflow-hidden">
-                <div>
-                  <h3 className="truncate text-sm font-semibold md:text-base">{item.title}</h3>
-                  <p className="truncate text-xs text-muted-foreground md:text-sm">
-                    {item.description}
-                  </p>
-                </div>
-                <Button variant="outline" size="sm" className="mt-2 h-8 w-fit gap-1 px-2 text-xs md:h-9 md:gap-2 md:px-3 md:text-sm border-primary text-primary hover:bg-primary/10 hover:text-primary">
-                    <PlayCircle size={16} />
-                    Watch
-                </Button>
-              </div>
-            </CardContent>
-          </Card>
-        ))}
       </div>
     </div>
   );

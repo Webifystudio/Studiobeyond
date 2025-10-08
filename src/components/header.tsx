@@ -38,7 +38,7 @@ export default function Header() {
   
   if (isMobile === undefined) {
     return (
-        <header className="flex h-16 items-center justify-between border-b bg-background px-4 md:px-6">
+        <header className="flex h-16 items-center justify-between bg-background px-4 md:px-6">
             <div className="h-6 w-24 animate-pulse rounded-md bg-muted"></div>
             <div className="flex items-center gap-4">
                 <div className="h-8 w-8 animate-pulse rounded-full bg-muted"></div>
@@ -49,7 +49,7 @@ export default function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-50 flex h-16 items-center justify-between border-b bg-background/95 px-4 backdrop-blur md:px-6">
+    <header className="sticky top-0 z-50 flex h-16 items-center justify-between bg-background/95 px-4 backdrop-blur md:px-6">
       <Link href="/dashboard" className="text-xl font-bold tracking-tight text-foreground">
         Beyond
       </Link>
