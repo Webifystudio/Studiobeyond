@@ -4,16 +4,22 @@ import { Button } from '@/components/ui/button';
 import { Twitter, Instagram, Facebook, Linkedin } from 'lucide-react';
 
 export default function Footer() {
+  const backgroundImageUrl = 'https://i.ibb.co/qYNQbj4/images-1.jpg';
+  
   return (
-    <footer className="bg-secondary text-secondary-foreground">
-      <div className="container mx-auto px-4 py-8">
+    <footer
+      className="relative bg-cover bg-center bg-no-repeat text-white"
+      style={{ backgroundImage: `url(${backgroundImageUrl})` }}
+    >
+      <div className="absolute inset-0 bg-black/70" />
+      <div className="relative container mx-auto px-4 py-8">
         <div className="grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
           {/* Left: Logo and Copyright */}
           <div className="text-center md:text-left">
             <Link href="/dashboard" className="text-2xl font-bold tracking-tight">
               Beyond
             </Link>
-            <p className="mt-2 text-xs text-muted-foreground">
+            <p className="mt-2 text-xs text-gray-400">
               Copyright © {new Date().getFullYear()} <br /> Small change. Big change.
             </p>
           </div>
@@ -34,11 +40,11 @@ export default function Footer() {
           </div>
         </div>
 
-        <hr className="my-8 border-border" />
+        <hr className="my-8 border-gray-700" />
 
         {/* Bottom: Social Icons */}
         <div className="flex justify-center md:justify-end">
-          <div className="flex space-x-4 text-muted-foreground">
+          <div className="flex space-x-4 text-gray-400">
             <a href="#" className="hover:text-primary"><Twitter className="h-5 w-5" /></a>
             <a href="#" className="hover:text-primary"><Instagram className="h-5 w-5" /></a>
             <a href="#" className="hover:text-primary"><Facebook className="h-5 w-5" /></a>
