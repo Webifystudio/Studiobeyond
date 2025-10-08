@@ -14,12 +14,12 @@ export default function ContinueWatchingSection() {
           View all
         </a>
       </div>
-      <div className="flex gap-4 overflow-x-auto pb-4 md:grid md:grid-cols-2 lg:grid-cols-3 md:overflow-visible md:pb-0">
-        {continueWatching.map((item) => (
-          <div key={item.id} className="w-4/5 flex-shrink-0 md:w-auto md:flex-shrink">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {continueWatching.slice(0, 3).map((item) => (
+          <div key={item.id}>
             <Card className="overflow-hidden border-0 bg-card">
-              <CardContent className="flex p-3 gap-4">
-                <div className="relative aspect-video w-1/2 flex-shrink-0">
+              <CardContent className="flex items-center gap-3 p-3">
+                <div className="relative h-16 w-16 flex-shrink-0">
                   <Image
                     src={item.imageUrl}
                     alt={item.title}
@@ -28,17 +28,13 @@ export default function ContinueWatchingSection() {
                     data-ai-hint={item.imageHint}
                   />
                 </div>
-                <div className="w-1/2 space-y-2 flex flex-col justify-center">
-                  <div>
-                    <h3 className="font-semibold text-sm truncate">{item.title}</h3>
-                    <p className="text-xs text-muted-foreground">{item.subtitle}</p>
-                  </div>
-                  <div className="flex items-center justify-end">
-                      <Button variant="ghost" size="icon" className="h-6 w-6">
-                        <PlusCircle className="h-4 w-4" />
-                      </Button>
-                  </div>
+                <div className="flex-grow space-y-1">
+                  <h3 className="truncate font-semibold text-sm">{item.title}</h3>
+                  <p className="text-xs text-muted-foreground">{item.subtitle}</p>
                 </div>
+                <Button variant="ghost" size="icon" className="h-8 w-8 flex-shrink-0">
+                  <PlusCircle className="h-4 w-4" />
+                </Button>
               </CardContent>
             </Card>
           </div>
