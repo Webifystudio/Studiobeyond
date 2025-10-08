@@ -45,7 +45,7 @@ export default function HeroSection() {
                         <h2 className="text-lg font-bold md:text-3xl lg:text-4xl">
                           {item.title}
                         </h2>
-                        <p className="text-xs text-gray-300 md:text-base">
+                        <p className="text-xs text-gray-300 md:text-base line-clamp-2 md:line-clamp-none">
                           {item.description}
                         </p>
                         <Button size="sm" className="mt-2 gap-2 bg-primary hover:bg-primary/80 md:mt-4 md:h-10 md:px-4 md:py-2">
@@ -77,10 +77,10 @@ export default function HeroSection() {
                   data-ai-hint={item.imageHint}
                 />
               </div>
-              <div className="flex flex-col justify-between self-stretch">
+              <div className="flex flex-col justify-between self-stretch overflow-hidden">
                 <div>
-                  <h3 className="text-sm font-semibold md:text-base">{item.title}</h3>
-                  <p className="text-xs text-muted-foreground md:text-sm">
+                  <h3 className="truncate text-sm font-semibold md:text-base">{item.title}</h3>
+                  <p className="truncate text-xs text-muted-foreground md:text-sm">
                     {item.description}
                   </p>
                 </div>
