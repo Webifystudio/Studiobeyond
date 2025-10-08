@@ -1,12 +1,14 @@
 import React from 'react';
 import CategoriesSection from '@/components/categories-section';
 import HeroSection from '@/components/hero-section';
+import NewReleasesSection from '@/components/new-releases-section';
 
 export default function DashboardPage() {
   return (
     <div className="container mx-auto p-4 space-y-8">
       <HeroSection />
       <CategoriesSection />
+      <NewReleasesSection />
     </div>
   );
 }
