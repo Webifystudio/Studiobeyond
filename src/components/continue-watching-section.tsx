@@ -3,13 +3,13 @@ import { continueWatching } from '@/lib/data';
 import Image from 'next/image';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { Play, PlusCircle } from 'lucide-react';
+import { PlusCircle } from 'lucide-react';
 
 export default function ContinueWatchingSection() {
   return (
     <section className="space-y-4">
       <div className="flex items-center justify-between">
-        <h2 className="text-xl font-bold">Continue Watching</h2>
+        <h2 className="text-xl font-bold">Continue Reading</h2>
         <a href="#" className="text-sm font-semibold text-primary">
           View all
         </a>
@@ -27,11 +27,6 @@ export default function ContinueWatchingSection() {
                     className="rounded-md object-cover"
                     data-ai-hint={item.imageHint}
                   />
-                  <div className="absolute inset-0 bg-black/20 flex items-center justify-center">
-                    <Button variant="ghost" size="icon" className="text-white hover:bg-white/20 hover:text-white">
-                      <Play className="h-6 w-6" />
-                    </Button>
-                  </div>
                 </div>
                 <div className="w-1/2 space-y-2 flex flex-col justify-center">
                   <div>
