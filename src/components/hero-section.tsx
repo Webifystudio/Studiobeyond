@@ -34,14 +34,6 @@ export default function HeroSection() {
                     <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent" />
                     <div className="absolute bottom-0 left-0 p-4 md:p-8 lg:p-12">
                       <div className="w-full max-w-md space-y-2 text-white">
-                         <Image 
-                            src={item.logoUrl}
-                            alt={`${item.title} logo`}
-                            width={60}
-                            height={60}
-                            className="mb-2 rounded-full h-12 w-12 md:mb-4 md:h-20 md:w-20"
-                            data-ai-hint="anime logo"
-                         />
                         <h2 className="text-lg font-bold md:text-3xl lg:text-4xl">
                           {item.title}
                         </h2>
