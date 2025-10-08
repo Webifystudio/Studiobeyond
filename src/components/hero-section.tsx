@@ -16,7 +16,7 @@ import { PlayCircle } from 'lucide-react';
 
 export default function HeroSection() {
   return (
-    <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+    <div className="grid grid-cols-1 lg:grid-cols-3 lg:gap-4">
       <div className="lg:col-span-2">
         <Carousel>
           <CarouselContent>
@@ -39,10 +39,10 @@ export default function HeroSection() {
                             alt={`${item.title} logo`}
                             width={60}
                             height={60}
-                            className="mb-2 rounded-full md:mb-4 md:h-20 md:w-20"
+                            className="mb-2 rounded-full h-12 w-12 md:mb-4 md:h-20 md:w-20"
                             data-ai-hint="anime logo"
                          />
-                        <h2 className="text-xl font-bold md:text-3xl lg:text-4xl">
+                        <h2 className="text-lg font-bold md:text-3xl lg:text-4xl">
                           {item.title}
                         </h2>
                         <p className="text-xs text-gray-300 md:text-base">
@@ -64,7 +64,7 @@ export default function HeroSection() {
         </Carousel>
       </div>
 
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-2 lg:grid-cols-1 lg:space-y-4">
+      <div className="grid grid-cols-2 gap-4 pt-4 lg:grid-cols-1 lg:pt-0">
         {sideContent.map((item) => (
           <Card key={item.id} className="overflow-hidden bg-card">
             <CardContent className="flex items-center gap-2 p-2 md:gap-4 md:p-4">
