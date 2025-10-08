@@ -234,3 +234,35 @@ export const recentlyRead: RecentlyReadItem[] = [
     likes: '500k',
   },
 ];
+
+export interface FeaturedMangaItem {
+  id: string;
+  title: string;
+  description: string;
+  coverImageUrl: string;
+  coverImageHint: string;
+  backgroundImageUrl: string;
+  backgroundImageHint: string;
+  downloads: string;
+  views: string;
+  likes: string;
+  rating: number;
+  reviews: string;
+  categories: string[];
+}
+
+export const featuredManga: FeaturedMangaItem = {
+  id: 'fm-1',
+  title: 'Chainsaw Man',
+  description: 'Denji has a simple dream—to live a happy and peaceful life, spending time with a girl he likes. This is a far cry from reality, however, as Denji is forced by the yakuza into killing devils in order to pay off his crushing debts.',
+  coverImageUrl: '/chainsaw-man.jpg',
+  coverImageHint: 'anime devil boy',
+  backgroundImageUrl: 'https://picsum.photos/seed/csm-bg/1280/720',
+  backgroundImageHint: 'dark anime monster',
+  downloads: '1.5M',
+  views: '5.2M',
+  likes: '3.1M',
+  rating: 4.9,
+  reviews: '1.2k',
+  categories: ['Action', 'Dark Fantasy', 'Supernatural'],
+};
