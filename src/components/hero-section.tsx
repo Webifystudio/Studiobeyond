@@ -34,10 +34,10 @@ export default function HeroSection() {
                     <div className="absolute inset-0 bg-gradient-to-r from-black/80 via-black/50 to-transparent" />
                     <div className="absolute bottom-0 left-0 p-4 md:p-8 lg:p-12">
                       <div className="w-full max-w-md space-y-2 text-white">
-                        <h2 className="text-lg font-bold md:text-3xl lg:text-4xl">
+                        <h2 className="text-xl font-bold md:text-3xl lg:text-4xl">
                           {item.title}
                         </h2>
-                        <p className="text-xs text-gray-300 md:text-base line-clamp-2 md:line-clamp-none">
+                        <p className="text-xs text-gray-300 md:text-sm line-clamp-2 md:line-clamp-none">
                           {item.description}
                         </p>
                         <Button size="sm" className="mt-2 gap-2 bg-primary hover:bg-primary/80 md:mt-4 md:h-10 md:px-4 md:py-2">
