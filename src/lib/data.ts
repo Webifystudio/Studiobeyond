@@ -3,7 +3,6 @@ export interface Content {
   title: string;
   description: string;
   imageUrl: string;
-  logoUrl: string;
   imageHint: string;
 }
 
@@ -13,26 +12,64 @@ export const featuredContent: Content[] = [
     title: 'Demon Slayer: Kimetsu no Yaiba',
     description: 'A youth begins a quest to fight demons and save his sister after she is turned into a demon.',
     imageUrl: 'https://i.ibb.co/7JGwBCPx/images.jpg',
-    logoUrl: 'https://picsum.photos/seed/dslogo/80/80',
     imageHint: 'anime battle intense',
   },
 ];
 
-export const sideContent: Content[] = [
+export interface Category {
+  id: string;
+  name: string;
+  imageUrl: string;
+  imageHint: string;
+}
+
+export const categories: Category[] = [
   {
-    id: 'op-01',
-    title: 'One Piece',
-    description: 'Follow the adventures of Monkey D. Luffy and his pirate crew.',
-    imageUrl: 'https://picsum.photos/seed/onepiece/200/200',
-    logoUrl: '',
-    imageHint: 'anime pirate crew',
+    id: 'romance',
+    name: 'Romance',
+    imageUrl: 'https://picsum.photos/seed/romance/200/300',
+    imageHint: 'love couple',
   },
   {
-    id: 'mha-01',
-    title: 'My Hero Academia',
-    description: 'In a world where superpowers are common, a boy without them is determined to become a hero.',
-    imageUrl: 'https://picsum.photos/seed/mha/200/200',
-    logoUrl: '',
-    imageHint: 'anime superheroes',
+    id: 'action',
+    name: 'Action',
+    imageUrl: 'https://picsum.photos/seed/action/200/300',
+    imageHint: 'explosion fight',
+  },
+  {
+    id: 'fantasy',
+    name: 'Fantasy',
+    imageUrl: 'https://picsum.photos/seed/fantasy/200/300',
+    imageHint: 'dragon magic',
+  },
+  {
+    id: 'comedy',
+    name: 'Comedy',
+    imageUrl: 'https://picsum.photos/seed/comedy/200/300',
+    imageHint: 'funny laugh',
+  },
+  {
+    id: 'drama',
+    name: 'Drama',
+    imageUrl: 'https://picsum.photos/seed/drama/200/300',
+    imageHint: 'sad cry',
+  },
+  {
+    id: 'sci-fi',
+    name: 'Sci-Fi',
+    imageUrl: 'https://picsum.photos/seed/scifi/200/300',
+    imageHint: 'space robot',
+  },
+  {
+    id: 'slice-of-life',
+    name: 'Slice of Life',
+    imageUrl: 'https://picsum.photos/seed/sliceoflife/200/300',
+    imageHint: 'daily life',
+  },
+  {
+    id: 'adventure',
+    name: 'Adventure',
+    imageUrl: 'https://picsum.photos/seed/adventure/200/300',
+    imageHint: 'journey map',
   },
 ];
