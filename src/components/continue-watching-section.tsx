@@ -28,9 +28,9 @@ export default function ContinueWatchingSection() {
                     data-ai-hint={item.imageHint}
                   />
                 </div>
-                <div className="flex-grow space-y-1">
+                <div className="flex-grow space-y-1 overflow-hidden">
                   <h3 className="truncate font-semibold text-sm">{item.title}</h3>
-                  <p className="text-xs text-muted-foreground">{item.subtitle}</p>
+                  <p className="truncate text-xs text-muted-foreground">{item.subtitle}</p>
                 </div>
                 <Button variant="ghost" size="icon" className="h-8 w-8 flex-shrink-0">
                   <PlusCircle className="h-4 w-4" />
