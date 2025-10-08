@@ -16,14 +16,14 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 export default function DashboardPage() {
   const trending = [...contentData].sort((a, b) => b.rating - a.rating).slice(0, 10);
   const newReleases = [...contentData].sort((a, b) => b.releaseYear - a.releaseYear).slice(0, 10);
-  const heroContent = contentData.find(c => c.id === '9'); // Starship Odyssey
+  const heroContent = contentData.find(c => c.id === '1'); // Cybernetic City
   const heroImage = PlaceHolderImages.find(p => p.id === 'vivid-hero-1');
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-12">
       {/* Hero Section */}
       {heroContent && heroImage && (
-         <section className="relative -mx-4 -mt-4 sm:-mx-6 sm:-mt-6 h-[60vh] w-[calc(100%+2rem)] sm:w-[calc(100%+3rem)] rounded-b-2xl overflow-hidden">
+         <section className="relative -mx-4 -mt-4 sm:-mx-6 sm:-mt-6 h-[70vh] w-[calc(100%+2rem)] sm:w-[calc(100%+3rem)] flex items-center justify-start">
             <Image
               src={heroImage.imageUrl}
               alt={heroContent.title}
@@ -32,16 +32,16 @@ export default function DashboardPage() {
               priority
               data-ai-hint={heroImage.imageHint}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/50 to-transparent" />
-            <div className="absolute bottom-0 left-0 p-8 md:p-12 lg:p-16 text-foreground">
-                <h1 className="text-4xl lg:text-6xl font-headline font-bold drop-shadow-lg">{heroContent.title}</h1>
-                <p className="mt-2 max-w-xl text-lg text-muted-foreground drop-shadow-md">{heroContent.description}</p>
-                <div className="mt-6 flex gap-4">
-                    <Button size="lg" className="bg-primary hover:bg-primary/90">
+            <div className="absolute inset-0 bg-gradient-to-r from-background via-background/60 to-transparent" />
+            <div className="relative z-10 p-8 md:p-12 lg:p-16 text-foreground max-w-2xl">
+                <h1 className="text-5xl lg:text-7xl font-headline font-bold drop-shadow-lg">{heroContent.title}</h1>
+                <p className="mt-4 max-w-xl text-lg text-muted-foreground drop-shadow-md">{heroContent.description}</p>
+                <div className="mt-8 flex gap-4">
+                    <Button size="lg" className="bg-primary hover:bg-primary/90 rounded-full text-lg px-8 py-6">
                         <PlayCircle className="mr-2 h-6 w-6" />
                         Play Now
                     </Button>
-                    <Button size="lg" variant="outline" className="bg-background/50 backdrop-blur-sm">
+                    <Button size="lg" variant="outline" className="bg-white/10 backdrop-blur-sm border-white/20 hover:bg-white/20 rounded-full text-lg px-8 py-6">
                         More Info
                     </Button>
                 </div>
