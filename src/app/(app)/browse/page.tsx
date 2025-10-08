@@ -7,7 +7,7 @@ export default function BrowsePage() {
 
   return (
     <div>
-      <h1 className="mb-6 text-3xl font-bold font-headline">Browse Content</h1>
+      <h1 className="mb-6 text-3xl font-bold font-headline">Browse All</h1>
       <BrowseContent allContent={allContent} />
     </div>
   );

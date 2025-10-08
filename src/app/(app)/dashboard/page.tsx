@@ -9,106 +9,116 @@ import {
   CarouselPrevious,
 } from "@/components/ui/carousel";
 import { contentData } from "@/lib/data";
-import { ContentCard } from "@/components/content-card";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
+import { ContentCard, ContinueWatchingCard, TrendingCard } from "@/components/content-card";
 import { Badge } from "@/components/ui/badge";
+import {
+  Activity,
+  Clapperboard,
+  Flame,
+  Heart,
+  Home,
+  Library,
+  Play,
+  Podcast,
+  Radio,
+  Rocket,
+  Search,
+  Share2,
+  Tv,
+} from 'lucide-react';
 
-const genres = ['Action', 'Comedy', 'Drama', 'Sci-Fi', 'Horror', 'Thriller'];
+
+const genres = [
+  { name: 'Action', icon: <Flame /> },
+  { name: 'Comedy', icon: <Clapperboard /> },
+  { name: 'Drama', icon: <Tv /> },
+  { name: 'Sci-Fi', icon: <Rocket /> },
+  { name: 'Horror', icon: <Heart /> },
+  { name: 'Thriller', icon: <Radio /> },
+  { name: 'Slice of Life', icon: <Share2 /> },
+  { name: 'Adventure', icon: <Podcast /> },
+];
 
 export default function DashboardPage() {
-  const trending = [...contentData].sort((a, b) => b.rating - a.rating).slice(0, 10);
+  const trending = [...contentData].sort((a, b) => b.rating - a.rating).slice(0, 5);
   const newReleases = [...contentData].sort((a, b) => b.releaseYear - a.releaseYear).slice(0, 10);
-  const heroContent = contentData.find(c => c.id === '1'); // Cybernetic City
-  const heroImage = PlaceHolderImages.find(p => p.id === 'vivid-hero-1');
-
-  const heroSideContent = contentData.slice(1, 5);
+  const continueWatching = contentData.slice(5, 10).map(item => ({ ...item, progress: Math.random() * 100 }));
+  const heroContent = contentData.find(c => c.title === 'Demon Slayer'); 
+  const heroImage = { imageUrl: '/demon-slayer-hero.jpg' };
+  
+  const spotlightContent = contentData.find(c => c.title === 'Chainsaw Man');
+  const spotlightImage = { imageUrl: '/chainsaw-man-spotlight.jpg' };
 
   return (
     <div className="space-y-12">
       {/* Hero Section */}
-      <section className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-        {heroContent && heroImage && (
-          <div className="lg:col-span-2 relative rounded-xl overflow-hidden h-[60vh]">
-            <Image
+      {heroContent && heroImage && (
+        <section className="relative w-full h-[50vh] rounded-2xl overflow-hidden">
+           <Image
               src={heroImage.imageUrl}
               alt={heroContent.title}
               fill
-              className="object-cover"
+              className="object-cover object-top"
               priority
-              data-ai-hint={heroImage.imageHint}
             />
-            <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-transparent to-transparent" />
-            <div className="absolute bottom-0 left-0 p-8 text-white">
-              <h1 className="text-4xl lg:text-5xl font-bold drop-shadow-lg">{heroContent.title}</h1>
-              <p className="mt-2 max-w-xl text-md text-gray-300 drop-shadow-md">{heroContent.description}</p>
-              <div className="mt-6 flex gap-4">
-                <Button size="lg" className="bg-primary hover:bg-primary/90 rounded-full text-lg px-8 py-6 text-primary-foreground font-semibold">
-                  <PlayCircle className="mr-2 h-6 w-6" />
-                  Play
-                </Button>
-                <Button size="icon" variant="outline" className="bg-white/10 backdrop-blur-sm border-white/20 hover:bg-white/20 rounded-full">
-                  <Plus className="h-6 w-6" />
-                </Button>
+            <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/60 to-transparent" />
+            <div className="absolute bottom-0 left-0 p-8 md:p-12 text-white flex flex-col items-start">
+              <h1 className="text-4xl md:text-6xl font-bold drop-shadow-lg font-headline">{heroContent.title}</h1>
+              <div className="flex items-center gap-2 mt-4">
+                <Badge variant="secondary" className="bg-white/10 text-white backdrop-blur-sm">Action</Badge>
+                <Badge variant="secondary" className="bg-white/10 text-white backdrop-blur-sm">Fantasy</Badge>
+                <Badge variant="secondary" className="bg-white/10 text-white backdrop-blur-sm">9.5/10</Badge>
               </div>
+              <Button size="lg" className="mt-6 bg-primary hover:bg-primary/90 rounded-full text-lg px-8 py-6 font-bold text-background shadow-lg shadow-primary/30">
+                <PlayCircle className="mr-2 h-6 w-6" />
+                Watch Now
+              </Button>
             </div>
-          </div>
-        )}
-        <div className="space-y-4">
-            <div className="flex justify-between items-center">
-                <h2 className="text-xl font-semibold">Top Picks</h2>
-                <Button variant="link" className="text-primary">See All</Button>
+        </section>
+      )}
+
+      {/* Genre Section */}
+      <section>
+        <h2 className="text-2xl font-bold mb-4 font-headline">Genres</h2>
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-8 gap-4">
+          {genres.map(genre => (
+             <div key={genre.name} className="flex flex-col items-center justify-center gap-2 bg-card p-4 rounded-xl text-center font-semibold hover:bg-secondary transition-colors cursor-pointer aspect-square">
+                <div className="text-primary">{React.cloneElement(genre.icon, { size: 32 })}</div>
+                <span>{genre.name}</span>
             </div>
-            <div className="flex flex-col gap-4">
-            {heroSideContent.map(item => (
-                <div key={item.id} className="flex items-center gap-4 bg-card p-2 rounded-lg">
-                    <Image src={item.image.url} alt={item.title} width={100} height={75} className="rounded-md object-cover aspect-[4/3]" data-ai-hint={item.image.hint} />
-                    <div>
-                        <h3 className="font-semibold">{item.title}</h3>
-                        <p className="text-sm text-muted-foreground">{item.genre}</p>
-                    </div>
-                    <Button variant="ghost" size="icon" className="ml-auto">
-                        <PlayCircle className="h-6 w-6 text-primary" />
-                    </Button>
-                </div>
-            ))}
-            </div>
+          ))}
         </div>
       </section>
 
-      {/* Genres Section */}
+      {/* Trending Shows Section */}
       <section>
-          <h2 className="text-2xl font-semibold mb-4">Genres</h2>
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
-              {genres.map(genre => (
-                  <div key={genre} className="bg-card p-4 rounded-lg text-center font-semibold hover:bg-secondary transition-colors cursor-pointer">
-                      {genre}
-                  </div>
-              ))}
-          </div>
+        <h2 className="text-2xl font-bold mb-4 font-headline">Trending Shows</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {trending.map((item, index) => (
+            <TrendingCard key={item.id} item={item} rank={index + 1} />
+          ))}
+        </div>
       </section>
-
-      {/* Trending Now Section */}
+      
+      {/* Continue Watching Section */}
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Trending Now</h2>
+        <h2 className="text-2xl font-bold mb-4 font-headline">Continue Watching</h2>
         <Carousel opts={{ align: "start" }}>
           <CarouselContent>
-            {trending.map((item, index) => (
-              <CarouselItem key={item.id} className="basis-1/2 sm:basis-1/3 md:basis-1/4 lg:basis-1/5 xl:basis-1/6">
-                 <div className="flex items-end gap-2">
-                    <div className="text-8xl font-bold text-muted" style={{ WebkitTextStroke: '2px hsl(var(--border))', lineHeight: 0.8 }}>{index + 1}</div>
-                    <ContentCard item={item} className="w-full" />
-                 </div>
+            {continueWatching.map((item) => (
+              <CarouselItem key={item.id} className="basis-full sm:basis-1/2 md:basis-1/3 lg:basis-1/4">
+                <ContinueWatchingCard item={item} progress={item.progress} />
               </CarouselItem>
             ))}
           </CarouselContent>
-          <CarouselPrevious className="-left-4" />
+           <CarouselPrevious className="-left-4" />
           <CarouselNext className="-right-4" />
         </Carousel>
       </section>
 
-      {/* Recently Released Section */}
+      {/* Recently Featured Section */}
       <section>
-        <h2 className="text-2xl font-semibold mb-4">Recently Released</h2>
+        <h2 className="text-2xl font-bold mb-4 font-headline">Recently Featured</h2>
         <Carousel opts={{ align: "start" }}>
           <CarouselContent>
             {newReleases.map((item) => (
@@ -121,6 +131,33 @@ export default function DashboardPage() {
           <CarouselNext className="-right-4" />
         </Carousel>
       </section>
+
+      {/* Spotlight Section */}
+      {spotlightContent && spotlightImage && (
+        <section className="relative w-full h-[50vh] rounded-2xl overflow-hidden mt-16">
+           <Image
+              src={spotlightImage.imageUrl}
+              alt={spotlightContent.title}
+              fill
+              className="object-cover object-center"
+            />
+            <div className="absolute inset-0 bg-gradient-to-r from-black/90 via-black/70 to-transparent" />
+            <div className="absolute top-1/2 -translate-y-1/2 left-0 p-8 md:p-12 text-white flex flex-col items-start max-w-xl">
+              <h2 className="text-4xl md:text-5xl font-bold drop-shadow-lg font-headline">{spotlightContent.title}</h2>
+              <div className="flex items-center gap-2 mt-4">
+                <Badge variant="secondary" className="bg-white/10 text-white backdrop-blur-sm">Action</Badge>
+                <Badge variant="secondary" className="bg-white/10 text-white backdrop-blur-sm">Fantasy</Badge>
+                <Badge variant="secondary" className="bg-white/10 text-white backdrop-blur-sm">12 Episodes</Badge>
+              </div>
+              <p className="mt-4 text-md text-gray-300 drop-shadow-md line-clamp-3">{spotlightContent.description}</p>
+              <Button size="lg" className="mt-6 bg-primary hover:bg-primary/90 rounded-full text-lg px-8 py-6 font-bold text-background shadow-lg shadow-primary/30">
+                <Play className="mr-2 h-6 w-6" />
+                Watch Now
+              </Button>
+            </div>
+        </section>
+      )}
+
     </div>
   );
 }

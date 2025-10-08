@@ -4,7 +4,7 @@ export type Content = {
   id: string;
   title: string;
   description: string;
-  genre: 'Action' | 'Comedy' | 'Drama' | 'Sci-Fi' | 'Horror' | 'Thriller';
+  genre: 'Action' | 'Comedy' | 'Drama' | 'Sci-Fi' | 'Horror' | 'Thriller' | 'Fantasy' | 'Romance' | 'Slice of Life' | 'Adventure';
   releaseYear: number;
   rating: number; // Rating out of 10
   type: 'Movie' | 'TV Show';
@@ -13,6 +13,8 @@ export type Content = {
     url: string;
     hint: string;
   };
+  views?: number;
+  episodes?: number;
 };
 
 const getImage = (id: string) => {
@@ -25,6 +27,66 @@ const getImage = (id: string) => {
 }
 
 export const contentData: Content[] = [
+  {
+    id: 'ds-1',
+    title: 'Demon Slayer',
+    description: 'A young man becomes a demon slayer after his family is slaughtered and his younger sister is turned into a demon.',
+    genre: 'Action',
+    releaseYear: 2019,
+    rating: 9.5,
+    type: 'TV Show',
+    image: getImage('vivid-ds'),
+    views: 1234567,
+    episodes: 26,
+  },
+  {
+    id: 'op-1',
+    title: 'One Piece',
+    description: 'Follows the adventures of Monkey D. Luffy and his pirate crew in order to find the greatest treasure ever left by the legendary Pirate, Gold Roger.',
+    genre: 'Adventure',
+    releaseYear: 1999,
+    rating: 9.2,
+    type: 'TV Show',
+    image: getImage('vivid-op'),
+    views: 2345678,
+    episodes: 1000,
+  },
+  {
+    id: 'mha-1',
+    title: 'My Hero Academia',
+    description: 'A superhero-loving boy without any powers is determined to enroll in a prestigious hero academy and learn what it really means to be a hero.',
+    genre: 'Action',
+    releaseYear: 2016,
+    rating: 8.8,
+    type: 'TV Show',
+    image: getImage('vivid-mha'),
+    views: 987654,
+    episodes: 113,
+  },
+  {
+    id: 'ditf-1',
+    title: 'Darling in the Franxx',
+    description: 'In a dystopian future, humanity is under constant threat from giant creatures known as klaxosaurs. A group of children are tasked to pilot giant mechas called Franxx to combat them.',
+    genre: 'Sci-Fi',
+    releaseYear: 2018,
+    rating: 7.9,
+    type: 'TV Show',
+    image: getImage('vivid-ditf'),
+    views: 765432,
+    episodes: 24,
+  },
+  {
+    id: 'csm-1',
+    title: 'Chainsaw Man',
+    description: 'Following a betrayal, a young man left for dead is reborn as a powerful devil-human hybrid after merging with his pet devil and is soon enlisted into an organization dedicated to hunting devils.',
+    genre: 'Action',
+    releaseYear: 2022,
+    rating: 9.1,
+    type: 'TV Show',
+    image: getImage('vivid-csm'),
+    views: 1500000,
+    episodes: 12,
+  },
   {
     id: '1',
     title: 'Cybernetic City',
@@ -94,85 +156,5 @@ export const contentData: Content[] = [
     rating: 7.5,
     type: 'Movie',
     image: getImage('vivid-7'),
-  },
-  {
-    id: '8',
-    title: 'Just Friends',
-    description: 'A group of thirty-somethings navigate love, careers, and friendship in a bustling modern city.',
-    genre: 'Comedy',
-    releaseYear: 2022,
-    rating: 8.1,
-    type: 'TV Show',
-    image: getImage('vivid-8'),
-  },
-  {
-    id: '9',
-    title: 'Starship Odyssey',
-    description: 'Centuries in the future, humanity\'s last survivors travel the cosmos in search of a new home.',
-    genre: 'Sci-Fi',
-    releaseYear: 2025,
-    rating: 9.4,
-    type: 'Movie',
-    image: getImage('vivid-9'),
-  },
-  {
-    id: '10',
-    title: 'The Midnight Fear',
-    description: 'A series of terrifying events plague a small town after a mysterious object crash-lands in the nearby woods.',
-    genre: 'Horror',
-    releaseYear: 2023,
-    rating: 8.3,
-    type: 'TV Show',
-    image: getImage('vivid-10'),
-  },
-  {
-    id: '11',
-    title: 'The Verdict',
-    description: 'A young, idealistic lawyer takes on a powerful corporation in a high-stakes class-action lawsuit.',
-    genre: 'Drama',
-    releaseYear: 2022,
-    rating: 8.6,
-    type: 'Movie',
-    image: getImage('vivid-11'),
-  },
-  {
-    id: '12',
-    title: 'Maximum Impact',
-    description: 'A retired special forces operative is forced back into action when his family is kidnapped by a former rival.',
-    genre: 'Action',
-    releaseYear: 2021,
-    rating: 6.9,
-    type: 'Movie',
-    image: getImage('vivid-12'),
-  },
-  {
-    id: '13',
-    title: 'Zeta Reticuli',
-    description: 'First contact with an alien civilization goes horribly wrong, leading to an interstellar conflict.',
-    genre: 'Sci-Fi',
-    releaseYear: 2023,
-    rating: 8.0,
-    type: 'TV Show',
-    image: getImage('vivid-13'),
-  },
-  {
-    id: '14',
-    title: 'Life in the Fast Lane',
-    description: 'Two estranged friends reunite for a cross-country road trip that will change their lives forever.',
-    genre: 'Comedy',
-    releaseYear: 2020,
-    rating: 7.0,
-    type: 'Movie',
-    image: getImage('vivid-14'),
-  },
-  {
-    id: '15',
-    title: 'The Woods Have Eyes',
-    description: 'A group of college students on a camping trip are stalked by a legendary creature of the forest.',
-    genre: 'Horror',
-    releaseYear: 2022,
-    rating: 7.7,
-    type: 'Movie',
-    image: getImage('vivid-15'),
   },
 ];
