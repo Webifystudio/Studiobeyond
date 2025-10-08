@@ -5,7 +5,6 @@ import Image from 'next/image';
 export default function CategoriesSection() {
   return (
     <section>
-      <h2 className="mb-4 text-xl font-bold md:text-2xl">Categories</h2>
       <div className="flex gap-4 overflow-x-auto pb-4 md:grid md:grid-cols-4 md:overflow-x-visible md:pb-0">
         {categories.map((category) => (
           <div key={category.id} className="flex flex-shrink-0 items-center gap-3 md:flex-shrink">
