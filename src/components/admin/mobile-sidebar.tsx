@@ -2,7 +2,7 @@
 'use client';
 
 import React from 'react';
-import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { Sheet, SheetContent, SheetTrigger, SheetHeader, SheetTitle } from '@/components/ui/sheet';
 import { Button } from '@/components/ui/button';
 import { Menu } from 'lucide-react';
 import AdminSidebar from './sidebar';
@@ -17,7 +17,10 @@ export default function MobileSidebar() {
         </Button>
       </SheetTrigger>
       <SheetContent side="left" className="p-0 w-64">
-        <AdminSidebar className="p-4" />
+        <SheetHeader className="p-4">
+            <SheetTitle className="sr-only">Admin Menu</SheetTitle>
+        </SheetHeader>
+        <AdminSidebar />
       </SheetContent>
     </Sheet>
   );
