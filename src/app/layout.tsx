@@ -1,7 +1,9 @@
+
 import type { Metadata } from 'next';
 import { ThemeProvider } from '@/components/theme-provider';
 import { Toaster } from '@/components/ui/toaster';
 import { WatchlistProvider } from '@/context/watchlist-context';
+import { AdminAuthProvider } from '@/context/admin-auth-context';
 import './globals.css';
 import { Poppins } from 'next/font/google';
 import { cn } from '@/lib/utils';
@@ -26,10 +28,12 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className={cn('font-body antialiased', poppins.variable)}>
         <ThemeProvider defaultTheme="dark" storageKey="vivid-theme">
-          <WatchlistProvider>
-            {children}
-            <Toaster />
-          </WatchlistProvider>
+          <AdminAuthProvider>
+            <WatchlistProvider>
+              {children}
+              <Toaster />
+            </WatchlistProvider>
+          </AdminAuthProvider>
         </ThemeProvider>
       </body>
     </html>
