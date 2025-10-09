@@ -4,6 +4,7 @@ import * as React from 'react';
 import { useTheme } from '@/components/theme-provider';
 import { Button } from '@/components/ui/button';
 import { cn } from '@/lib/utils';
+import { Skeleton } from './ui/skeleton';
 
 const SunIcon = ({ className }: { className?: string }) => (
   <svg
@@ -49,13 +50,12 @@ const MoonIcon = ({ className }: { className?: string }) => (
 
 export function PolishedThemeToggle() {
   const { theme, setTheme } = useTheme();
-
-  // Ensure theme is not undefined on initial render
   const [mounted, setMounted] = React.useState(false);
+
   React.useEffect(() => setMounted(true), []);
 
   if (!mounted) {
-    return <div className="h-10 w-10 animate-pulse rounded-full bg-muted"></div>
+    return <Skeleton className="h-10 w-10 rounded-full" />
   }
 
   const toggleTheme = () => {
@@ -64,18 +64,18 @@ export function PolishedThemeToggle() {
 
   return (
     <Button variant="ghost" size="icon" onClick={toggleTheme}>
-      <div className="relative h-6 w-6">
+      <div className="relative flex h-6 w-6 items-center justify-center">
         <SunIcon
           className={cn(
-            'absolute inset-0 transform transition-all duration-500 ease-in-out',
-            theme === 'dark'
-              ? 'rotate-90 scale-0 opacity-0'
-              : 'rotate-0 scale-100 opacity-100'
+            'absolute transform transition-all duration-500 ease-in-out',
+            theme === 'light' || theme === 'system'
+              ? 'rotate-0 scale-100 opacity-100'
+              : 'rotate-90 scale-0 opacity-0'
           )}
         />
         <MoonIcon
           className={cn(
-            'absolute inset-0 transform transition-all duration-500 ease-in-out',
+            'absolute transform transition-all duration-500 ease-in-out',
             theme === 'dark'
               ? 'rotate-0 scale-100 opacity-100'
               : '-rotate-90 scale-0 opacity-0'
