@@ -1,54 +1,54 @@
 
-import { DollarSign, ShoppingBag, ShoppingCart, Users } from 'lucide-react';
+import { BookOpen, FileText, ThumbsUp, Users } from 'lucide-react';
 
 export const statsCards = [
   {
-    title: 'Total Revenue',
-    value: '$6,659',
-    change: 2.35,
+    title: 'Total Manga',
+    value: '1,259',
+    change: 5.2,
     changePeriod: 'Last Week',
-    icon: DollarSign,
+    icon: BookOpen,
     iconBgColor: 'rgba(255, 165, 0, 0.3)',
   },
   {
-    title: 'Total Products',
-    value: '893',
-    change: -0.7,
+    title: 'Total Chapters',
+    value: '25,893',
+    change: 12.5,
     changePeriod: 'Last Month',
-    icon: ShoppingBag,
+    icon: FileText,
     iconBgColor: 'rgba(0, 128, 0, 0.3)',
   },
   {
-    title: 'Total Orders',
+    title: 'Total Users',
     value: '9,856',
     change: 2.3,
     changePeriod: 'Last Week',
-    icon: ShoppingCart,
-    iconBgColor: 'rgba(255, 0, 255, 0.3)',
-  },
-  {
-    title: 'Total Customers',
-    value: '4.6k',
-    change: -12.6,
-    changePeriod: 'Last Month',
     icon: Users,
     iconBgColor: 'rgba(0, 0, 255, 0.3)',
+  },
+  {
+    title: 'Total Likes',
+    value: '4.6M',
+    change: 8.1,
+    changePeriod: 'Last Month',
+    icon: ThumbsUp,
+    iconBgColor: 'rgba(255, 0, 255, 0.3)',
   },
 ];
 
 export const performanceData = [
-    { month: 'Jan', pageView: 18000, clicks: 12000 },
-    { month: 'Feb', pageView: 12000, clicks: 15000 },
-    { month: 'Mar', pageView: 20000, clicks: 10000 },
-    { month: 'Apr', pageView: 15000, clicks: 18000 },
-    { month: 'May', pageView: 25000, clicks: 16000 },
-    { month: 'Jun', pageView: 22000, clicks: 20000 },
-    { month: 'Jul', pageView: 30000, clicks: 25000 },
-    { month: 'Aug', pageView: 38000, clicks: 28000 },
-    { month: 'Sep', pageView: 25000, clicks: 32000 },
-    { month: 'Oct', pageView: 28000, clicks: 22000 },
-    { month: 'Nov', pageView: 32000, clicks: 35000 },
-    { month: 'Dec', pageView: 24000, clicks: 30000 },
+    { month: 'Jan', mangaUploads: 180, chapterReads: 12000 },
+    { month: 'Feb', mangaUploads: 120, chapterReads: 15000 },
+    { month: 'Mar', mangaUploads: 200, chapterReads: 10000 },
+    { month: 'Apr', mangaUploads: 150, chapterReads: 18000 },
+    { month: 'May', mangaUploads: 250, chapterReads: 16000 },
+    { month: 'Jun', mangaUploads: 220, chapterReads: 20000 },
+    { month: 'Jul', mangaUploads: 300, chapterReads: 25000 },
+    { month: 'Aug', mangaUploads: 380, chapterReads: 28000 },
+    { month: 'Sep', mangaUploads: 250, chapterReads: 32000 },
+    { month: 'Oct', mangaUploads: 280, chapterReads: 22000 },
+    { month: 'Nov', mangaUploads: 320, chapterReads: 35000 },
+    { month: 'Dec', mangaUploads: 240, chapterReads: 30000 },
 ];
 
 export const conversionData = {
@@ -67,6 +67,6 @@ export const conversionMapData = [
 ];
 
 export const pagePathData = [
-  { path: 'larkon/ecommerce.html', views: 426, exitRate: 2.3, exitRateChange: -0.5 },
-  { path: 'larkon/dashboard.html', views: 254, exitRate: 64.2, exitRateChange: 1.2 },
+  { path: 'Solo Leveling', views: 42600, exitRate: 23.5, exitRateChange: 2.5 },
+  { path: 'One Piece', views: 25400, exitRate: 64.2, exitRateChange: -1.2 },
 ];

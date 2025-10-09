@@ -27,8 +27,8 @@ const renderCustomizedLabel = ({ cx, cy, midAngle, innerRadius, outerRadius, per
 
 export default function ConversionsChart({ data }: ConversionsChartProps) {
     const pieData = [
-        { name: 'Returning Customer', value: data.total },
-        { name: 'Remaining', value: 100 - data.total },
+        { name: 'New Users', value: data.total },
+        { name: 'Returning Users', value: 100 - data.total },
     ];
 
     const colors = ['hsl(var(--primary))', 'hsl(var(--card))'];
@@ -36,7 +36,7 @@ export default function ConversionsChart({ data }: ConversionsChartProps) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Conversions</CardTitle>
+        <CardTitle>User Growth</CardTitle>
       </CardHeader>
       <CardContent>
         <div className="h-[180px] w-full relative">
@@ -68,7 +68,7 @@ export default function ConversionsChart({ data }: ConversionsChartProps) {
           </ResponsiveContainer>
            <div className="absolute inset-0 flex flex-col items-center justify-center">
               <span className="text-3xl font-bold">{data.total}%</span>
-              <span className="text-sm text-muted-foreground">Returning Customer</span>
+              <span className="text-sm text-muted-foreground">New Users</span>
           </div>
         </div>
 
@@ -86,4 +86,3 @@ export default function ConversionsChart({ data }: ConversionsChartProps) {
     </Card>
   );
 }
-

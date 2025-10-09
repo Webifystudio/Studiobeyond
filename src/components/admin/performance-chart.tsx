@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 
 interface PerformanceChartProps {
-  data: { month: string; pageView: number; clicks: number }[];
+  data: { month: string; mangaUploads: number; chapterReads: number }[];
 }
 
 export default function PerformanceChart({ data }: PerformanceChartProps) {
@@ -18,11 +18,11 @@ export default function PerformanceChart({ data }: PerformanceChartProps) {
         <div className="flex items-center gap-4">
              <div className="flex items-center gap-2">
                 <div className="h-2 w-2 rounded-full bg-orange-400" />
-                <span className="text-sm text-muted-foreground">Page View</span>
+                <span className="text-sm text-muted-foreground">Manga Uploads</span>
             </div>
             <div className="flex items-center gap-2">
                 <div className="h-2 w-2 rounded-full bg-green-400" />
-                <span className="text-sm text-muted-foreground">Clicks</span>
+                <span className="text-sm text-muted-foreground">Chapter Reads</span>
             </div>
             <Select defaultValue="this-week">
                 <SelectTrigger className="w-[120px]">
@@ -49,8 +49,8 @@ export default function PerformanceChart({ data }: PerformanceChartProps) {
                   borderColor: 'hsl(var(--border))',
                 }}
               />
-              <Bar dataKey="pageView" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} barSize={20} />
-              <Line type="monotone" dataKey="clicks" stroke="#4ade80" strokeWidth={2} dot={false} />
+              <Bar dataKey="mangaUploads" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} barSize={20} />
+              <Line type="monotone" dataKey="chapterReads" stroke="#4ade80" strokeWidth={2} dot={false} />
             </ComposedChart>
           </ResponsiveContainer>
         </div>

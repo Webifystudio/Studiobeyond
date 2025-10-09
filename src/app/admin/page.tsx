@@ -34,15 +34,15 @@ export default function AdminDashboardPage() {
         <ConversionsMap data={conversionMapData} />
         <Card>
           <CardHeader>
-            <CardTitle>Conversions</CardTitle>
+            <CardTitle>User Activity</CardTitle>
           </CardHeader>
           <CardContent>
              <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>Page Path</TableHead>
-                  <TableHead>Page Views</TableHead>
-                  <TableHead>Exit Rate</TableHead>
+                  <TableHead>Most Read Manga</TableHead>
+                  <TableHead>Views</TableHead>
+                  <TableHead>Read Rate</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -51,8 +51,8 @@ export default function AdminDashboardPage() {
                     <TableCell>{row.path}</TableCell>
                     <TableCell>{row.views}</TableCell>
                     <TableCell>
-                      <Badge variant={row.exitRateChange > 0 ? 'destructive' : 'default'} className="flex items-center gap-1">
-                         {row.exitRateChange > 0 ? <ArrowDown className="h-3 w-3" /> : <ArrowUp className="h-3 w-3" />}
+                      <Badge variant={row.exitRateChange > 0 ? 'default' : 'destructive'} className="flex items-center gap-1">
+                         {row.exitRateChange > 0 ? <ArrowUp className="h-3 w-3" /> : <ArrowDown className="h-3 w-3" />}
                          {Math.abs(row.exitRate)}%
                       </Badge>
                     </TableCell>

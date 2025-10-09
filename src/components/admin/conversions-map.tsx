@@ -11,7 +11,7 @@ export default function ConversionsMap({ data }: ConversionsMapProps) {
   return (
     <Card>
         <CardHeader>
-            <CardTitle>Conversions</CardTitle>
+            <CardTitle>Users by Country</CardTitle>
         </CardHeader>
         <CardContent>
             <div className="relative h-[250px] w-full">
@@ -27,4 +27,3 @@ export default function ConversionsMap({ data }: ConversionsMapProps) {
     </Card>
   );
 }
-
