@@ -4,8 +4,9 @@
 import { useEffect } from 'react';
 import { useRouter, usePathname } from 'next/navigation';
 import { useAdminAuth } from '@/context/admin-auth-context';
+import AdminLayout from '@/components/admin/admin-layout';
 
-export default function AdminLayout({ children }: { children: React.ReactNode }) {
+export default function ProtectedAdminLayout({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAdminAuth();
   const router = useRouter();
   const pathname = usePathname();
@@ -33,9 +34,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     return <>{children}</>;
   }
   
-  // If user is authenticated or we are on the login page
   if (user) {
-     return <>{children}</>;
+     return <AdminLayout>{children}</AdminLayout>;
   }
 
   return null;
