@@ -11,7 +11,6 @@ import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { addSlider } from '@/lib/firebase/sliders';
-import { getApiKey } from '@/lib/firebase/settings';
 import { useRouter } from 'next/navigation';
 import axios from 'axios';
 import { Progress } from '@/components/ui/progress';
@@ -51,22 +50,10 @@ export default function AddSliderPage() {
     form.resetField('imageUrl');
 
     try {
-      const apiKey = await getApiKey('iili.io');
-      if (!apiKey) {
-        toast({
-          variant: 'destructive',
-          title: 'API Key Missing',
-          description: 'iili.io API key is not configured in settings.',
-        });
-        setUploading(false);
-        return;
-      }
-
       const formData = new FormData();
-      formData.append('key', apiKey);
       formData.append('image', file);
 
-      const response = await axios.post('https://iili.io/api/upload', formData, {
+      const response = await axios.post('/api/upload', formData, {
         headers: {
           'Content-Type': 'multipart/form-data',
         },
@@ -78,7 +65,7 @@ export default function AddSliderPage() {
         },
       });
 
-      const imageUrl = response.data?.data?.url;
+      const imageUrl = response.data?.imageUrl;
       if (imageUrl) {
         form.setValue('imageUrl', imageUrl, { shouldValidate: true });
         toast({
@@ -86,14 +73,15 @@ export default function AddSliderPage() {
           description: 'Your image has been successfully uploaded.',
         });
       } else {
-        throw new Error('Image URL not found in response.');
+        throw new Error(response.data?.error || 'Image URL not found in response.');
       }
-    } catch (error) {
+    } catch (error: any) {
       console.error('Error uploading image:', error);
+      const errorMessage = error.response?.data?.error || 'There was a problem uploading the image. Please try again.';
       toast({
         variant: 'destructive',
         title: 'Upload Failed',
-        description: 'There was a problem uploading the image. Please try again.',
+        description: errorMessage,
       });
       form.setError('imageUrl', { type: 'manual', message: 'Upload failed' });
     } finally {
