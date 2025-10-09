@@ -26,10 +26,7 @@ export default function AdminHeader() {
   return (
     <header className="flex h-16 items-center justify-between p-4 border-b border-border bg-card">
       <div className="flex items-center gap-4">
-        <div>
-            <h2 className="text-xl font-bold">Hi, {user?.email?.split('@')[0] || 'Oripio'}! Welcome back.</h2>
-            <p className="text-muted-foreground text-sm">Manage inventory, analyze data, and track orders with ease.</p>
-        </div>
+        {/* Welcome message removed */}
       </div>
       <div className="flex items-center gap-2 md:gap-4">
         <div className="relative">
