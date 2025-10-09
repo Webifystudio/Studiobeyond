@@ -10,7 +10,6 @@ import { Skeleton } from '@/components/ui/skeleton';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Pencil, Trash2 } from 'lucide-react';
-import Link from 'next/link';
 
 export default function SlidersListPage() {
   const [sliders, setSliders] = useState<Slider[]>([]);
@@ -36,11 +35,8 @@ export default function SlidersListPage() {
 
   return (
     <Card>
-      <CardHeader className="flex flex-row items-center justify-between">
+      <CardHeader>
         <CardTitle>All Sliders</CardTitle>
-        <Button asChild>
-          <Link href="/admin/sliders/new">Add New Slider</Link>
-        </Button>
       </CardHeader>
       <CardContent>
         {loading ? (
