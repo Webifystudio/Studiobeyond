@@ -4,6 +4,7 @@ import { ThemeProvider } from '@/components/theme-provider';
 import { Toaster } from '@/components/ui/toaster';
 import { WatchlistProvider } from '@/context/watchlist-context';
 import { AdminAuthProvider } from '@/context/admin-auth-context';
+import { FirebaseClientProvider } from '@/firebase/client-provider';
 import './globals.css';
 import { Poppins } from 'next/font/google';
 import { cn } from '@/lib/utils';
@@ -28,12 +29,14 @@ export default function RootLayout({
     <html lang="en" suppressHydrationWarning>
       <body className={cn('font-body antialiased', poppins.variable)}>
         <ThemeProvider defaultTheme="dark" storageKey="vivid-theme">
-          <AdminAuthProvider>
-            <WatchlistProvider>
-              {children}
-              <Toaster />
-            </WatchlistProvider>
-          </AdminAuthProvider>
+          <FirebaseClientProvider>
+            <AdminAuthProvider>
+              <WatchlistProvider>
+                {children}
+                <Toaster />
+              </WatchlistProvider>
+            </AdminAuthProvider>
+          </FirebaseClientProvider>
         </ThemeProvider>
       </body>
     </html>

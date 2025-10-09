@@ -24,7 +24,7 @@ export default function AdminLoginPage() {
       if (success) {
         router.push('/admin');
       } else {
-        setError('Invalid credentials. Only the admin can log in.');
+        setError('Invalid credentials. Please try again.');
       }
     } catch (err) {
       setError('An error occurred during sign-in.');

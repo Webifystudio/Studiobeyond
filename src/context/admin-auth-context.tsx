@@ -3,13 +3,10 @@
 
 import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
 import { useRouter } from 'next/navigation';
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut as firebaseSignOut, User } from 'firebase/auth';
+import { initializeFirebase } from '@/firebase';
 
 const ADMIN_EMAIL = 'clixforbusiness@gmail.com';
-
-interface User {
-  uid: string;
-  email: string;
-}
 
 interface AdminAuthContextType {
   user: User | null;
@@ -24,43 +21,48 @@ export const AdminAuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
   const [loading, setLoading] = useState(true);
   const router = useRouter();
+  const { auth } = initializeFirebase();
 
   useEffect(() => {
-    // Mock auto-login
-    const loggedInUser = localStorage.getItem('admin-user');
-    if (loggedInUser) {
-      const parsedUser = JSON.parse(loggedInUser);
-      if (parsedUser.email === ADMIN_EMAIL) {
-        setUser(parsedUser);
+    const unsubscribe = onAuthStateChanged(auth, (user) => {
+      if (user && user.email === ADMIN_EMAIL) {
+        setUser(user);
+      } else {
+        setUser(null);
       }
-    }
-    setLoading(false);
-  }, []);
+      setLoading(false);
+    });
+
+    return () => unsubscribe();
+  }, [auth]);
 
   const signIn = async (email: string, pass: string): Promise<boolean> => {
     setLoading(true);
-    // In a real app, you'd call Firebase here.
-    // We'll mock it.
-    return new Promise(resolve => {
-        setTimeout(() => {
-            if (email.toLowerCase() === ADMIN_EMAIL) {
-                const newUser: User = { uid: 'admin123', email: ADMIN_EMAIL };
-                setUser(newUser);
-                localStorage.setItem('admin-user', JSON.stringify(newUser));
-                setLoading(false);
-                resolve(true);
-            } else {
-                setLoading(false);
-                resolve(false);
-            }
-        }, 1000);
-    });
+    if (email.toLowerCase() !== ADMIN_EMAIL) {
+        setError('Invalid credentials. Only the admin can log in.');
+        setLoading(false);
+        return false;
+    }
+    try {
+      await signInWithEmailAndPassword(auth, email, pass);
+      // onAuthStateChanged will handle setting the user
+      setLoading(false);
+      return true;
+    } catch (error) {
+      console.error(error);
+      setLoading(false);
+      return false;
+    }
   };
 
-  const signOut = () => {
-    setUser(null);
-    localStorage.removeItem('admin-user');
-    router.push('/admin/login');
+  const signOut = async () => {
+    try {
+      await firebaseSignOut(auth);
+      setUser(null);
+      router.push('/admin/login');
+    } catch (error) {
+      console.error('Error signing out:', error);
+    }
   };
 
   return (
