@@ -42,8 +42,10 @@ export default function Footer() {
 
         <hr className="my-8 border-gray-700" />
 
-        {/* Bottom: Social Icons */}
-        <div className="flex justify-center md:justify-end">
+        <div className="flex flex-col md:flex-row justify-between items-center text-center md:text-left">
+          <p className="text-sm text-gray-400 mb-4 md:mb-0">
+            Maded by Clix Studio
+          </p>
           <div className="flex space-x-4 text-gray-400">
             <a href="#" className="hover:text-primary"><Twitter className="h-5 w-5" /></a>
             <a href="#" className="hover:text-primary"><Instagram className="h-5 w-5" /></a>
