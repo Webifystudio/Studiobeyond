@@ -32,8 +32,12 @@ export default function AdminLoginPage() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background p-4">
-      <Card className="w-full max-w-sm">
+    <div
+      className="relative flex min-h-screen items-center justify-center bg-cover bg-center p-4"
+      style={{ backgroundImage: "url('https://i.ibb.co/WpDQrWLf/5a70a16fb910f8aa654b11ea085b1cb1.jpg')" }}
+    >
+      <div className="absolute inset-0 bg-black/60" />
+      <Card className="z-10 w-full max-w-sm bg-card/80 backdrop-blur-sm">
         <CardHeader>
           <CardTitle className="text-2xl">Admin Login</CardTitle>
           <CardDescription>
