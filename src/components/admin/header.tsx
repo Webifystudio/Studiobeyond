@@ -14,7 +14,6 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import MobileSidebar from './mobile-sidebar';
 
 export default function AdminHeader() {
   const { user } = useAdminAuth();
@@ -27,24 +26,23 @@ export default function AdminHeader() {
   return (
     <header className="flex h-16 items-center justify-between p-4 border-b border-border bg-card">
       <div className="flex items-center gap-4">
-        <MobileSidebar />
-        <div className="hidden md:block">
+        <div>
             <h2 className="text-xl font-bold">Hi, {user?.email?.split('@')[0] || 'Oripio'}! Welcome back.</h2>
             <p className="text-muted-foreground text-sm">Manage inventory, analyze data, and track orders with ease.</p>
         </div>
       </div>
       <div className="flex items-center gap-2 md:gap-4">
-        <div className="relative hidden sm:block">
+        <div className="relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input placeholder="Search product..." className="pl-10 bg-background" />
         </div>
-        <Button variant="ghost" size="icon" className="hidden sm:inline-flex">
+        <Button variant="ghost" size="icon">
           <Bell className="h-5 w-5" />
         </Button>
-        <Button variant="ghost" size="icon" className="hidden sm:inline-flex">
+        <Button variant="ghost" size="icon">
           <Plus className="h-5 w-5" />
         </Button>
-        <Button variant="ghost" size="icon" className="hidden sm:inline-flex">
+        <Button variant="ghost" size="icon">
           <Settings className="h-5 w-5" />
         </Button>
         <DropdownMenu>
@@ -82,4 +80,3 @@ export default function AdminHeader() {
     </header>
   );
 }
-
