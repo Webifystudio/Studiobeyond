@@ -20,6 +20,7 @@ export default function SlidersListPage() {
   useEffect(() => {
     const fetchSliders = async () => {
       try {
+        setLoading(true);
         const slidersData = await getSliders();
         setSliders(slidersData);
       } catch (err) {
@@ -37,7 +38,7 @@ export default function SlidersListPage() {
     <Card>
       <CardHeader className="flex flex-row items-center justify-between">
         <CardTitle>All Sliders</CardTitle>
-         <Button asChild>
+        <Button asChild>
           <Link href="/admin/sliders/new">Add New Slider</Link>
         </Button>
       </CardHeader>
@@ -53,7 +54,7 @@ export default function SlidersListPage() {
         ) : sliders.length === 0 ? (
           <div className="text-center text-muted-foreground">No sliders found.</div>
         ) : (
-          <div className="overflow-x-auto">
+          <div className="overflow-x-auto rounded-md border">
             <Table>
               <TableHeader>
                 <TableRow>
