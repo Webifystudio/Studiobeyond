@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useAdminAuth } from '@/context/admin-auth-context';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { Leaf, LayoutDashboard, ShoppingBag, Receipt, Users, User, HelpCircle, Settings, LogOut } from 'lucide-react';
+import { Leaf, LayoutDashboard, SlidersHorizontal, Receipt, Users, User, HelpCircle, Settings, LogOut } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { usePathname } from 'next/navigation';
 
@@ -13,11 +13,11 @@ import { usePathname } from 'next/navigation';
 const menuItems = [
   { icon: LayoutDashboard, label: 'Overview', href: '/admin' },
   { 
-    icon: ShoppingBag, 
-    label: 'Product',
+    icon: SlidersHorizontal, 
+    label: 'Slider',
     subItems: [
-        { label: 'All Products', href: '/admin/products' },
-        { label: 'Add Product', href: '/admin/products/new' },
+        { label: 'Sliders', href: '/admin/sliders' },
+        { label: 'Add Slider', href: '/admin/sliders/new' },
     ]
   },
   { 
