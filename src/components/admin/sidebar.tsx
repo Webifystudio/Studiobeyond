@@ -1,4 +1,3 @@
-
 'use client';
 import React from 'react';
 import Link from 'next/link';
@@ -60,10 +59,9 @@ export default function AdminSidebar({ className }: { className?: string }) {
     await signOut();
   };
 
-  const defaultOpen = menuItems.map((_, index) => `item-${index}`).filter((_, index) => {
-    const item = menuItems[index];
-    return item.subItems?.some(sub => pathname.startsWith(sub.href));
-  });
+  const defaultOpen = menuItems
+    .map((item, index) => (item.subItems?.some(sub => pathname.startsWith(sub.href)) ? `item-${index}` : null))
+    .filter(Boolean) as string[];
 
   return (
     <div className={cn("flex flex-col h-full", className)}>
@@ -72,27 +70,29 @@ export default function AdminSidebar({ className }: { className?: string }) {
         <h1 className="text-xl font-bold">Beyond Admin</h1>
       </div>
 
-      <nav className="flex-1 space-y-2 px-4">
-        <Accordion type="multiple" className="w-full" defaultValue={defaultOpen}>
+      <nav className="flex-1 space-y-1 px-2">
+        <Accordion type="multiple" className="w-full space-y-1" defaultValue={defaultOpen}>
             {menuItems.map((item, index) =>
             item.subItems ? (
               <AccordionItem value={`item-${index}`} key={index} className="border-b-0">
-                <AccordionTrigger className={cn("w-full flex justify-between items-center py-2 px-3 rounded-md text-sm font-medium hover:bg-muted hover:no-underline", {
-                  'bg-muted': item.subItems.some(sub => pathname.startsWith(sub.href))
-                })}>
+                <AccordionTrigger 
+                  className={cn("w-full flex justify-between items-center py-2 px-3 rounded-md text-sm font-medium hover:bg-muted hover:no-underline transition-colors", {
+                    'bg-muted text-foreground': item.subItems.some(sub => pathname.startsWith(sub.href))
+                  })}
+                >
                    <div className="flex items-center gap-3">
                      <item.icon className="h-5 w-5" />
                      <span>{item.label}</span>
                    </div>
                 </AccordionTrigger>
-                <AccordionContent className="pl-8 space-y-1 mt-1">
+                <AccordionContent className="pl-8 pt-1 pb-0 space-y-1">
                   {item.subItems.map((subItem, subIndex) => (
                     <Link
                       key={subIndex}
                       href={subItem.href}
                       className={cn(
-                        "block py-2 px-3 rounded-md text-sm font-medium",
-                        pathname === subItem.href ? "bg-muted text-primary" : "text-muted-foreground hover:bg-muted/50"
+                        "block py-2 px-3 rounded-md text-sm font-medium transition-colors",
+                        pathname === subItem.href ? "bg-primary text-primary-foreground" : "text-muted-foreground hover:text-foreground"
                       )}
                     >
                       {subItem.label}
@@ -105,8 +105,8 @@ export default function AdminSidebar({ className }: { className?: string }) {
                     key={index}
                     href={item.href!}
                     className={cn(
-                      "flex items-center gap-3 rounded-md py-2 px-3 text-sm font-medium",
-                      pathname === item.href ? "bg-muted text-primary" : "text-foreground hover:bg-muted"
+                      "flex items-center gap-3 rounded-md py-2 px-3 text-sm font-medium transition-colors",
+                      pathname === item.href ? "bg-primary text-primary-foreground" : "text-foreground hover:bg-muted"
                     )}
                   >
                     <item.icon className="h-5 w-5" />
@@ -117,13 +117,13 @@ export default function AdminSidebar({ className }: { className?: string }) {
         </Accordion>
       </nav>
 
-      <div className="space-y-2 mt-auto p-4">
+      <div className="space-y-1 mt-auto p-2">
         {bottomMenuItems.map((item, index) => (
           <Link
             key={index}
             href={item.href}
             className={cn(
-                "flex items-center gap-3 rounded-md py-2 px-3 text-sm font-medium",
+                "flex items-center gap-3 rounded-md py-2 px-3 text-sm font-medium transition-colors",
                 pathname === item.href ? "bg-muted text-primary" : "text-foreground hover:bg-muted"
             )}
             >
@@ -133,7 +133,7 @@ export default function AdminSidebar({ className }: { className?: string }) {
         ))}
         <Button 
             variant="ghost" 
-            className="w-full justify-start gap-3 px-3 text-sm font-medium"
+            className="w-full justify-start gap-3 px-3 text-sm font-medium text-foreground hover:bg-muted"
             onClick={handleSignOut}
         >
             <LogOut className="h-5 w-5" />

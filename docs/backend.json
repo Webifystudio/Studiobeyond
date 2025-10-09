@@ -1,0 +1,44 @@
+{
+  "entities": {
+    "slider": {
+      "title": "Slider",
+      "description": "A slider item for the hero carousel.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "The title of the slider."
+        },
+        "description": {
+          "type": "string",
+          "description": "The description of the slider."
+        },
+        "redirectUrl": {
+          "type": "string",
+          "description": "The URL to redirect to when the slider is clicked."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "The URL of the background image for the slider."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The date and time the slider was created."
+        }
+      },
+      "required": ["title", "description", "redirectUrl", "imageUrl", "createdAt"]
+    }
+  },
+  "auth": {
+    "providers": ["email"]
+  },
+  "firestore": {
+    "/sliders/{sliderId}": {
+      "schema": {
+        "$ref": "#/entities/slider"
+      },
+      "description": "Stores individual slider items."
+    }
+  }
+}
