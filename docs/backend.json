@@ -27,11 +27,33 @@
           "description": "The date and time the slider was created."
         }
       },
-      "required": ["title", "description", "redirectUrl", "imageUrl", "createdAt"]
+      "required": [
+        "title",
+        "description",
+        "redirectUrl",
+        "imageUrl",
+        "createdAt"
+      ]
+    },
+    "apiKey": {
+      "title": "API Key",
+      "description": "Stores API keys for third-party services.",
+      "type": "object",
+      "properties": {
+        "key": {
+          "type": "string",
+          "description": "The API key."
+        }
+      },
+      "required": [
+        "key"
+      ]
     }
   },
   "auth": {
-    "providers": ["email"]
+    "providers": [
+      "email"
+    ]
   },
   "firestore": {
     "/sliders/{sliderId}": {
@@ -39,6 +61,12 @@
         "$ref": "#/entities/slider"
       },
       "description": "Stores individual slider items."
+    },
+    "/config/apiKeys": {
+      "schema": {
+        "$ref": "#/entities/apiKey"
+      },
+      "description": "Stores API keys for various services. The document ID should be the service name (e.g., 'iili.io')."
     }
   }
 }

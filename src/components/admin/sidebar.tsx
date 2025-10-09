@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { useAdminAuth } from '@/context/admin-auth-context';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { Leaf, LayoutDashboard, SlidersHorizontal, Receipt, Users, User, HelpCircle, Settings, LogOut } from 'lucide-react';
+import { Leaf, LayoutDashboard, SlidersHorizontal, Receipt, Users, HelpCircle, Settings, LogOut } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { usePathname } from 'next/navigation';
 
@@ -37,18 +37,17 @@ const menuItems = [
     ]
   },
   { 
-      icon: User, 
-      label: 'Customer',
+      icon: Settings, 
+      label: 'Settings',
       subItems: [
-        { label: 'All Customers', href: '/admin/customers' },
-        { label: 'Add Customer', href: '/admin/customers/new' },
+        { label: 'General', href: '/admin/settings/general' },
+        { label: 'API Keys', href: '/admin/settings/api-keys' },
     ]
   },
 ];
 
 const bottomMenuItems = [
   { icon: HelpCircle, label: 'Help Desk', href: '/admin/help' },
-  { icon: Settings, label: 'Settings', href: '/admin/settings' },
 ];
 
 export default function AdminSidebar({ className }: { className?: string }) {
