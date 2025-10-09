@@ -40,14 +40,11 @@
       "description": "Stores API keys for third-party services.",
       "type": "object",
       "properties": {
-        "key": {
+        "iili.io": {
           "type": "string",
-          "description": "The API key."
+          "description": "API key for the iili.io image hosting service."
         }
-      },
-      "required": [
-        "key"
-      ]
+      }
     }
   },
   "auth": {
@@ -66,7 +63,7 @@
       "schema": {
         "$ref": "#/entities/apiKey"
       },
-      "description": "Stores API keys for various services. The document ID should be the service name (e.g., 'iili.io')."
+      "description": "A single document to store API keys for various services."
     }
   }
 }

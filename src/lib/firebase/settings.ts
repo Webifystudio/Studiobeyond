@@ -1,17 +1,17 @@
 'use client';
 
 import { initializeFirebase } from '@/firebase';
-import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { doc, getDoc, setDoc, getFirestore } from 'firebase/firestore';
 
 const { firestore } = initializeFirebase();
 
-const apiKeyCollectionPath = 'config/apiKeys';
+const apiKeyDocPath = 'config/apiKeys';
 
 // Function to save an API key for a specific service
 export const saveApiKey = async (service: string, key: string) => {
   try {
-    const docRef = doc(firestore, apiKeyCollectionPath, service);
-    await setDoc(docRef, { key });
+    const docRef = doc(firestore, apiKeyDocPath);
+    await setDoc(docRef, { [service]: key }, { merge: true });
   } catch (error) {
     console.error(`Error saving API key for ${service}:`, error);
     throw new Error('Failed to save API key');
@@ -21,10 +21,11 @@ export const saveApiKey = async (service: string, key: string) => {
 // Function to get an API key for a specific service
 export const getApiKey = async (service: string): Promise<string | null> => {
   try {
-    const docRef = doc(firestore, apiKeyCollectionPath, service);
+    const docRef = doc(firestore, apiKeyDocPath);
     const docSnap = await getDoc(docRef);
     if (docSnap.exists()) {
-      return docSnap.data().key as string;
+      const data = docSnap.data();
+      return data[service] || null;
     }
     return null;
   } catch (error) {
