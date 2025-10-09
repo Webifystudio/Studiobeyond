@@ -1,3 +1,4 @@
+
 export interface Content {
   id: string;
   title: string;
@@ -5,16 +6,6 @@ export interface Content {
   imageUrl: string;
   imageHint: string;
 }
-
-export const featuredContent: Content[] = [
-  {
-    id: 'ds-01',
-    title: 'Demon Slayer: Kimetsu no Yaiba',
-    description: 'A youth begins a quest to fight demons and save his sister after she is turned into a demon.',
-    imageUrl: 'https://i.ibb.co/7JGwBCPx/images.jpg',
-    imageHint: 'anime battle intense',
-  },
-];
 
 export interface Category {
   id: string;
