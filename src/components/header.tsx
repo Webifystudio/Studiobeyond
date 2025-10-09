@@ -6,7 +6,7 @@ import { Search, User, X } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { useIsMobile } from '@/hooks/use-mobile';
-import { cn } from '@/lib/utils';
+import { PolishedThemeToggle } from '@/components/polished-theme-toggle';
 
 export default function Header() {
   const isMobile = useIsMobile();
@@ -54,7 +54,7 @@ export default function Header() {
         Beyond
       </Link>
 
-      <div className="flex items-center gap-4">
+      <div className="flex items-center gap-2">
         {isMobile ? (
           <div ref={searchRef}>
             <Button variant="ghost" size="icon" onClick={toggleSearch}>
@@ -82,6 +82,7 @@ export default function Header() {
             <Input placeholder="Search..." className="pl-10" />
           </div>
         )}
+        <PolishedThemeToggle />
         <Button variant="ghost" size="icon">
           <User />
           <span className="sr-only">Profile</span>
