@@ -1,7 +1,7 @@
 
 'use client';
 import React from 'react';
-import { Search, Bell, Plus, Settings, User, Menu } from 'lucide-react';
+import { Search, Bell, Plus, Settings, User } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -34,17 +34,17 @@ export default function AdminHeader() {
         </div>
       </div>
       <div className="flex items-center gap-2 md:gap-4">
-        <div className="relative hidden md:block">
+        <div className="relative hidden sm:block">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
           <Input placeholder="Search product..." className="pl-10 bg-background" />
         </div>
-        <Button variant="ghost" size="icon" className="hidden md:inline-flex">
+        <Button variant="ghost" size="icon" className="hidden sm:inline-flex">
           <Bell className="h-5 w-5" />
         </Button>
-        <Button variant="ghost" size="icon" className="hidden md:inline-flex">
+        <Button variant="ghost" size="icon" className="hidden sm:inline-flex">
           <Plus className="h-5 w-5" />
         </Button>
-        <Button variant="ghost" size="icon" className="hidden md:inline-flex">
+        <Button variant="ghost" size="icon" className="hidden sm:inline-flex">
           <Settings className="h-5 w-5" />
         </Button>
         <DropdownMenu>
@@ -82,3 +82,4 @@ export default function AdminHeader() {
     </header>
   );
 }
+
