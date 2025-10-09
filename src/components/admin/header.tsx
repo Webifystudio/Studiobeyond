@@ -1,7 +1,7 @@
 
 'use client';
 import React from 'react';
-import { Search, Bell, Plus, Settings, User } from 'lucide-react';
+import { Search, Bell, Plus, Settings, User, Menu } from 'lucide-react';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
@@ -13,7 +13,8 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
-} from "@/components/ui/dropdown-menu"
+} from "@/components/ui/dropdown-menu";
+import MobileSidebar from './mobile-sidebar';
 
 export default function AdminHeader() {
   const { user } = useAdminAuth();
@@ -24,23 +25,26 @@ export default function AdminHeader() {
   }
 
   return (
-    <header className="flex items-center justify-between p-4 border-b border-border">
-      <div>
-        <h2 className="text-xl font-bold">Hi, {user?.email?.split('@')[0] || 'Oripio'}! Welcome back.</h2>
-        <p className="text-muted-foreground text-sm">Manage inventory, analyze data, and track orders with ease.</p>
-      </div>
+    <header className="flex h-16 items-center justify-between p-4 border-b border-border bg-card">
       <div className="flex items-center gap-4">
+        <MobileSidebar />
+        <div className="hidden md:block">
+            <h2 className="text-xl font-bold">Hi, {user?.email?.split('@')[0] || 'Oripio'}! Welcome back.</h2>
+            <p className="text-muted-foreground text-sm">Manage inventory, analyze data, and track orders with ease.</p>
+        </div>
+      </div>
+      <div className="flex items-center gap-2 md:gap-4">
         <div className="relative hidden md:block">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input placeholder="Search product..." className="pl-10 bg-card" />
+          <Input placeholder="Search product..." className="pl-10 bg-background" />
         </div>
-        <Button variant="ghost" size="icon">
+        <Button variant="ghost" size="icon" className="hidden md:inline-flex">
           <Bell className="h-5 w-5" />
         </Button>
-        <Button variant="ghost" size="icon">
+        <Button variant="ghost" size="icon" className="hidden md:inline-flex">
           <Plus className="h-5 w-5" />
         </Button>
-        <Button variant="ghost" size="icon">
+        <Button variant="ghost" size="icon" className="hidden md:inline-flex">
           <Settings className="h-5 w-5" />
         </Button>
         <DropdownMenu>

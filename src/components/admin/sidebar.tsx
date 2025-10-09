@@ -1,11 +1,11 @@
 
 'use client';
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { useAdminAuth } from '@/context/admin-auth-context';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { Leaf, LayoutDashboard, ShoppingBag, Receipt, Users, User, HelpCircle, Settings, LogOut, ChevronDown } from 'lucide-react';
+import { Leaf, LayoutDashboard, ShoppingBag, Receipt, Users, User, HelpCircle, Settings, LogOut } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { usePathname } from 'next/navigation';
 
@@ -52,25 +52,28 @@ const bottomMenuItems = [
   { icon: Settings, label: 'Settings', href: '/admin/settings' },
 ];
 
-export default function AdminSidebar() {
-  const { signOut, user } = useAdminAuth();
-  const [isSigningOut, setIsSigningOut] = useState(false);
+export default function AdminSidebar({ className }: { className?: string }) {
+  const { signOut } = useAdminAuth();
   const pathname = usePathname();
 
   const handleSignOut = async () => {
-    setIsSigningOut(true);
     await signOut();
   };
 
+  const defaultOpen = menuItems.map((_, index) => `item-${index}`).filter((_, index) => {
+    const item = menuItems[index];
+    return item.subItems?.some(sub => pathname.startsWith(sub.href));
+  });
+
   return (
-    <aside className="hidden lg:flex flex-col w-64 bg-card border-r border-border p-4">
-      <div className="flex items-center gap-2 mb-8">
+    <div className={cn("flex flex-col h-full", className)}>
+      <div className="flex items-center gap-2 mb-8 px-4">
         <Leaf className="h-8 w-8 text-primary" />
         <h1 className="text-xl font-bold">Shoplytic</h1>
       </div>
 
-      <nav className="flex-1 space-y-2">
-        <Accordion type="multiple" className="w-full" defaultValue={['item-0', 'item-1', 'item-2', 'item-3', 'item-4', 'item-5']}>
+      <nav className="flex-1 space-y-2 px-4">
+        <Accordion type="multiple" className="w-full" defaultValue={defaultOpen}>
             {menuItems.map((item, index) =>
             item.subItems ? (
               <AccordionItem value={`item-${index}`} key={index} className="border-b-0">
@@ -114,7 +117,7 @@ export default function AdminSidebar() {
         </Accordion>
       </nav>
 
-      <div className="space-y-2">
+      <div className="space-y-2 mt-auto p-4">
         {bottomMenuItems.map((item, index) => (
           <Link
             key={index}
@@ -132,12 +135,11 @@ export default function AdminSidebar() {
             variant="ghost" 
             className="w-full justify-start gap-3 px-3 text-sm font-medium"
             onClick={handleSignOut}
-            loading={isSigningOut}
         >
             <LogOut className="h-5 w-5" />
             <span>Log Out</span>
         </Button>
       </div>
-    </aside>
+    </div>
   );
 }
