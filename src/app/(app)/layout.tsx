@@ -9,7 +9,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
       <Header />
       <div className="flex-1 flex">
         <Sidebar />
-        <main className="flex-grow p-4 md:p-6">{children}</main>
+        <main className="flex-grow p-4 md:p-6 lg:p-8">{children}</main>
       </div>
       <Footer />
     </div>

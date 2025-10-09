@@ -70,11 +70,13 @@ export default function AdminSidebar() {
       </div>
 
       <nav className="flex-1 space-y-2">
-        <Accordion type="multiple" className="w-full">
+        <Accordion type="multiple" className="w-full" defaultValue={['item-0', 'item-1', 'item-2', 'item-3', 'item-4', 'item-5']}>
             {menuItems.map((item, index) =>
             item.subItems ? (
               <AccordionItem value={`item-${index}`} key={index} className="border-b-0">
-                <AccordionTrigger className="w-full flex justify-between items-center py-2 px-3 rounded-md text-sm font-medium hover:bg-muted hover:no-underline">
+                <AccordionTrigger className={cn("w-full flex justify-between items-center py-2 px-3 rounded-md text-sm font-medium hover:bg-muted hover:no-underline", {
+                  'bg-muted': item.subItems.some(sub => pathname.startsWith(sub.href))
+                })}>
                    <div className="flex items-center gap-3">
                      <item.icon className="h-5 w-5" />
                      <span>{item.label}</span>

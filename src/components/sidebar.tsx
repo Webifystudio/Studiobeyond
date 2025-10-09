@@ -9,15 +9,15 @@ import { LayoutDashboard, Compass, ListVideo, Clapperboard, Tv, Settings, LogOut
 import { Button } from './ui/button';
 
 const topMenuItems = [
-  { href: '/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
-  { href: '#', icon: Compass, label: 'Discover' },
-  { href: '#', icon: ListVideo, label: 'Watchlist' },
-  { href: '#', icon: Clapperboard, label: 'Coming Soon' },
+  { href: '/dashboard', icon: LayoutDashboard, label: 'Overview' },
+  { href: '/discover', icon: Compass, label: 'Discover' },
+  { href: '/watchlist', icon: ListVideo, label: 'Watchlist' },
+  { href: '/coming-soon', icon: Clapperboard, label: 'Coming Soon' },
 ];
 
 const libraryItems = [
-    { href: '#', icon: Film, label: 'Movies' },
-    { href: '#', icon: Tv, label: 'TV Shows' },
+    { href: '/movies', icon: Film, label: 'Movies' },
+    { href: '/tv-shows', icon: Tv, label: 'TV Shows' },
 ];
 
 export default function Sidebar() {
@@ -35,7 +35,7 @@ export default function Sidebar() {
                     href={item.href}
                     className={cn(
                     'flex items-center gap-3 rounded-md py-2 px-3 text-sm font-medium transition-colors',
-                    pathname === item.href
+                    pathname === item.href || (item.href === '/dashboard' && pathname.startsWith('/dashboard'))
                         ? 'bg-primary text-primary-foreground'
                         : 'text-foreground hover:bg-muted'
                     )}
