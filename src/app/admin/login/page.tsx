@@ -13,12 +13,14 @@ export default function AdminLoginPage() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
-  const { signIn } = useAdminAuth();
+  const { signIn, loading: authLoading } = useAdminAuth();
+  const [isSigningIn, setIsSigningIn] = useState(false);
   const router = useRouter();
 
   const handleSignIn = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
+    setIsSigningIn(true);
     try {
       const success = await signIn(email, password);
       if (success) {
@@ -28,6 +30,8 @@ export default function AdminLoginPage() {
       }
     } catch (err) {
       setError('An error occurred during sign-in.');
+    } finally {
+      setIsSigningIn(false);
     }
   };
 
@@ -68,7 +72,7 @@ export default function AdminLoginPage() {
               />
             </div>
             {error && <p className="text-sm text-destructive">{error}</p>}
-            <Button type="submit" className="w-full">
+            <Button type="submit" className="w-full" loading={isSigningIn}>
               Sign In
             </Button>
           </form>
