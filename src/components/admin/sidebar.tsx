@@ -69,7 +69,7 @@ export default function AdminSidebar({ className }: { className?: string }) {
     <div className={cn("flex flex-col h-full", className)}>
       <div className="flex items-center gap-2 mb-8 px-4 pt-4">
         <Leaf className="h-8 w-8 text-primary" />
-        <h1 className="text-xl font-bold">Shoplytic</h1>
+        <h1 className="text-xl font-bold">Beyond Admin</h1>
       </div>
 
       <nav className="flex-1 space-y-2 px-4">
