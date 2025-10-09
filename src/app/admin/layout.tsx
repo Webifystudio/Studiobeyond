@@ -7,7 +7,7 @@ import { useAdminAuth } from '@/context/admin-auth-context';
 import AdminLayout from '@/components/admin/admin-layout';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useIsMobile } from '@/hooks/use-mobile';
-import { Smartphone, Monitor } from 'lucide-react';
+import Image from 'next/image';
 
 export default function ProtectedAdminLayout({ children }: { children: React.ReactNode }) {
   const { user, loading } = useAdminAuth();
@@ -28,10 +28,13 @@ export default function ProtectedAdminLayout({ children }: { children: React.Rea
   if (isMobile) {
     return (
       <div className="flex h-screen w-full flex-col items-center justify-center bg-background p-4 text-center">
-        <div className="flex items-center gap-4">
-          <Smartphone className="h-10 w-10 text-destructive" />
-          <Monitor className="h-12 w-12 text-primary" />
-        </div>
+        <Image
+          src="https://iili.io/KwRAeNp.png"
+          alt="Desktop and Mobile icon"
+          width={150}
+          height={150}
+          className="object-contain"
+        />
         <h1 className="mt-4 text-2xl font-bold">Admin Panel Not Optimized For Mobile</h1>
         <p className="mt-2 text-muted-foreground">
           Please log in from a desktop computer for the best experience.
