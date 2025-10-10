@@ -12,6 +12,7 @@ import {
   User 
 } from 'firebase/auth';
 import { initializeFirebase } from '@/firebase';
+import { createUserProfile } from '@/lib/firebase/users';
 
 interface UserAuthContextType {
   user: User | null;
@@ -46,7 +47,16 @@ export const UserAuthProvider = ({ children }: { children: ReactNode }) => {
 
   const signUp = async (email: string, pass: string) => {
     setLoading(true);
-    await createUserWithEmailAndPassword(auth, email, pass);
+    const userCredential = await createUserWithEmailAndPassword(auth, email, pass);
+    const newUser = userCredential.user;
+    if (newUser) {
+      await createUserProfile({
+        uid: newUser.uid,
+        email: newUser.email,
+        displayName: newUser.email?.split('@')[0] || 'New User',
+        photoURL: newUser.photoURL
+      });
+    }
     setLoading(false);
   };
 
@@ -74,4 +84,3 @@ export const useUserAuth = () => {
   }
   return context;
 };
-

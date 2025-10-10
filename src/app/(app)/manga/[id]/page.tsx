@@ -1,7 +1,7 @@
 
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -12,16 +12,41 @@ import { Button } from '@/components/ui/button';
 import { BookOpen, Star, Eye, ThumbsUp, Download } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { getCategories, type Category } from '@/lib/firebase/categories';
+import { useUserAuth } from '@/context/auth-context';
+import { useToast } from '@/hooks/use-toast';
+import { addLike, removeLike, hasUserLikedManga, getLikeCountForManga } from '@/lib/firebase/likes';
+import CommentsSection from '@/components/comments-section';
 
 export default function MangaDetailPage() {
   const params = useParams();
   const router = useRouter();
   const mangaId = params.id as string;
+  const { user } = useUserAuth();
+  const { toast } = useToast();
 
   const [manga, setManga] = useState<Manga | null>(null);
   const [chapters, setChapters] = useState<Chapter[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
+  const [isLiked, setIsLiked] = useState(false);
+  const [likeCount, setLikeCount] = useState(0);
+  const [likeLoading, setLikeLoading] = useState(false);
+
+  const fetchLikeStatus = useCallback(async () => {
+    if (user && mangaId) {
+      setLikeLoading(true);
+      const liked = await hasUserLikedManga(mangaId, user.uid);
+      setIsLiked(liked);
+      setLikeLoading(false);
+    }
+  }, [user, mangaId]);
+
+  const fetchLikeCount = useCallback(async () => {
+    if (mangaId) {
+      const count = await getLikeCountForManga(mangaId);
+      setLikeCount(count);
+    }
+  }, [mangaId]);
 
   useEffect(() => {
     if (!mangaId) return;
@@ -51,8 +76,45 @@ export default function MangaDetailPage() {
     };
 
     fetchData();
-  }, [mangaId, router]);
-  
+    fetchLikeCount();
+  }, [mangaId, router, fetchLikeCount]);
+
+  useEffect(() => {
+    fetchLikeStatus();
+  }, [user, fetchLikeStatus]);
+
+  const handleLike = async () => {
+    if (!user) {
+      toast({
+        title: 'Authentication Required',
+        description: 'You must be logged in to like a manga.',
+        variant: 'destructive'
+      });
+      return;
+    }
+    setLikeLoading(true);
+    try {
+      if (isLiked) {
+        await removeLike(mangaId, user.uid);
+        setIsLiked(false);
+        setLikeCount(prev => prev - 1);
+      } else {
+        await addLike(mangaId, user.uid);
+        setIsLiked(true);
+        setLikeCount(prev => prev + 1);
+      }
+    } catch (error) {
+      console.error('Error updating like status', error);
+      toast({
+        title: 'Error',
+        description: 'There was an issue updating your like.',
+        variant: 'destructive'
+      });
+    } finally {
+      setLikeLoading(false);
+    }
+  }
+
   const getCategoryNames = (categoryIds: string[]) => {
     if (!categoryIds || !categories) return [];
     return categoryIds.map(id => categories.find(cat => cat.id === id)?.name).filter(Boolean) as string[];
@@ -137,10 +199,10 @@ export default function MangaDetailPage() {
                                 <Eye className="w-4 h-4" />
                                 <span>5.2M</span>
                             </div>
-                            <div className="flex items-center gap-1.5" title="Likes">
-                                <ThumbsUp className="w-4 h-4" />
-                                <span>3.1M</span>
-                            </div>
+                            <Button variant="ghost" size="sm" onClick={handleLike} disabled={likeLoading} className="flex items-center gap-1.5 px-2" title="Likes">
+                                <ThumbsUp className="w-4 h-4" color={isLiked ? 'hsl(var(--primary))' : 'currentColor'}/>
+                                <span>{likeCount}</span>
+                            </Button>
                             <div className="flex items-center gap-1.5" title="Downloads">
                                 <Download className="w-4 h-4" />
                                 <span>1.5M</span>
@@ -160,7 +222,7 @@ export default function MangaDetailPage() {
                         </p>
 
                          <div className="pt-4 flex items-center justify-center md:justify-start gap-4">
-                            {chapters.length > 0 && (
+                            {chapters.length > 0 && chapters[0] && (
                                 <Link href={`/manga/${manga.id}/chapter/${chapters[0].id}`}>
                                     <Button size="lg">
                                         <BookOpen className="mr-2 h-5 w-5" />
@@ -196,6 +258,11 @@ export default function MangaDetailPage() {
                 No chapters have been released yet.
             </div>
             )}
+        </div>
+
+        {/* Comments Section */}
+        <div className="container mx-auto px-4 py-8">
+          <CommentsSection mangaId={mangaId} />
         </div>
     </div>
   );

@@ -158,6 +158,53 @@
         "name",
         "createdAt"
       ]
+    },
+    "like": {
+      "title": "Like",
+      "description": "Represents a user's like on a manga.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "createdAt"]
+    },
+    "comment": {
+      "title": "Comment",
+      "description": "A user comment on a manga.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "text": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "text", "createdAt"]
+    },
+    "userProfile": {
+      "title": "User Profile",
+      "description": "Public profile information for a user.",
+      "type": "object",
+      "properties": {
+        "displayName": {
+          "type": "string"
+        },
+        "photoURL": {
+          "type": "string"
+        }
+      },
+      "required": ["displayName"]
     }
   },
   "auth": {
@@ -201,6 +248,24 @@
         "$ref": "#/entities/chapter"
       },
       "description": "Stores the chapters for a specific manga."
+    },
+    "/mangas/{mangaId}/likes/{userId}": {
+      "schema": {
+        "$ref": "#/entities/like"
+      },
+      "description": "Stores likes for a manga. The document ID is the user ID."
+    },
+    "/mangas/{mangaId}/comments/{commentId}": {
+      "schema": {
+        "$ref": "#/entities/comment"
+      },
+      "description": "Stores comments for a specific manga."
+    },
+    "/users/{userId}": {
+      "schema": {
+        "$ref": "#/entities/userProfile"
+      },
+      "description": "Stores public user profile data."
     }
   }
 }
