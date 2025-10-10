@@ -2,16 +2,18 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
-import { useSearchParams } from 'next/navigation';
+import { useSearchParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
 import { getMangas, type Manga } from '@/lib/firebase/mangas';
 import { Card, CardContent } from '@/components/ui/card';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Search } from 'lucide-react';
+import { Button } from '@/components/ui/button';
 
 export default function SearchPage() {
   const searchParams = useSearchParams();
+  const router = useRouter();
   const query = searchParams.get('q') || '';
   
   const [allMangas, setAllMangas] = useState<Manga[]>([]);
@@ -44,14 +46,22 @@ export default function SearchPage() {
     fetchAndFilterMangas();
   }, [query]);
 
+  const clearSearch = () => {
+    router.push('/dashboard');
+  };
+
   return (
     <div className="space-y-8">
-      <div className="flex items-center gap-2">
-        <Search className="h-6 w-6 text-muted-foreground" />
-        <h1 className="text-2xl font-bold tracking-tight">
-          Search Results {query && `for "${query}"`}
-        </h1>
+      <div className="flex items-center justify-between">
+        <div className="flex items-center gap-2">
+            <Search className="h-6 w-6 text-muted-foreground" />
+            <h1 className="text-2xl font-bold tracking-tight">
+            Search Results {query && `for "${query}"`}
+            </h1>
+        </div>
+        {query && <Button variant="ghost" onClick={clearSearch}>Clear Search</Button>}
       </div>
+
 
       {loading ? (
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4">

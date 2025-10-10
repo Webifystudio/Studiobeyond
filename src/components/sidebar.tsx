@@ -3,7 +3,7 @@
 
 import React from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 import { cn } from '@/lib/utils';
 import { Home, Compass, ListVideo, Clapperboard, Tv, Settings, LogOut, Film, Search } from '@/components/icons';
 import { Button } from './ui/button';
@@ -11,7 +11,7 @@ import { Button } from './ui/button';
 const topMenuItems = [
   { href: '/dashboard', icon: Home, label: 'Overview' },
   { href: '/discover', icon: Compass, label: 'Discover' },
-  { href: '/search', icon: Search, label: 'Search' },
+  { href: '/dashboard?q=', icon: Search, label: 'Search' },
   { href: '/watchlist', icon: ListVideo, label: 'Watchlist' },
   { href: '/coming-soon', icon: Clapperboard, label: 'Coming Soon' },
 ];
@@ -23,6 +23,18 @@ const libraryItems = [
 
 export default function Sidebar() {
   const pathname = usePathname();
+  const searchParams = useSearchParams();
+  const hasSearchQuery = searchParams.has('q');
+
+  const isLinkActive = (href: string) => {
+    if (href === '/dashboard?q=') {
+        return hasSearchQuery;
+    }
+    if (href === '/dashboard') {
+        return pathname === href && !hasSearchQuery;
+    }
+    return pathname.startsWith(href);
+  }
 
   return (
     <aside className="hidden lg:flex flex-col w-64 bg-card border-r border-border p-4 space-y-6">
@@ -32,14 +44,13 @@ export default function Sidebar() {
             <div className="space-y-1">
                 {topMenuItems.map((item) => (
                 <Link
-                    key={item.href}
+                    key={item.label}
                     href={item.href}
                     className={cn(
                     'flex items-center gap-3 rounded-md py-2 px-3 text-sm font-medium transition-colors',
-                    pathname === item.href || (item.href !== '/dashboard' && pathname.startsWith(item.href))
+                    isLinkActive(item.href)
                         ? 'bg-primary text-primary-foreground'
-                        : 'text-foreground hover:bg-muted',
-                    { 'bg-primary text-primary-foreground': item.href === '/dashboard' && pathname === '/dashboard' }
+                        : 'text-foreground hover:bg-muted'
                     )}
                 >
                     <item.icon className="h-5 w-5" />

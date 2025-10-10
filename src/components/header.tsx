@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -17,7 +18,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
-import { useRouter } from 'next/navigation';
+import { useRouter, useSearchParams } from 'next/navigation';
 
 export default function Header() {
   const isMobile = useIsMobile();
@@ -27,7 +28,8 @@ export default function Header() {
   const [headerHeight, setHeaderHeight] = useState(0);
   const { user, signOut } = useUserAuth();
   const router = useRouter();
-  const [searchQuery, setSearchQuery] = useState('');
+  const searchParams = useSearchParams();
+  const [searchQuery, setSearchQuery] = useState(searchParams.get('q') || '');
 
   useEffect(() => {
     if (headerRef.current) {
@@ -41,11 +43,21 @@ export default function Header() {
   };
 
   const handleSearch = (e: React.KeyboardEvent<HTMLInputElement>) => {
-    if (e.key === 'Enter' && searchQuery.trim()) {
-      router.push(`/search?q=${encodeURIComponent(searchQuery.trim())}`);
+    if (e.key === 'Enter') {
+      const trimmedQuery = searchQuery.trim();
+      if (trimmedQuery) {
+        router.push(`/dashboard?q=${encodeURIComponent(trimmedQuery)}`);
+      } else {
+        router.push('/dashboard');
+      }
       if(isMobile) setIsSearchOpen(false);
     }
   };
+  
+  useEffect(() => {
+    setSearchQuery(searchParams.get('q') || '');
+  }, [searchParams]);
+
 
   useEffect(() => {
     function handleClickOutside(event: MouseEvent) {

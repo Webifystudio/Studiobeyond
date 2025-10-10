@@ -42,7 +42,7 @@ export default function HeroSection() {
   if (loading) {
     return (
       <div className="grid grid-cols-1">
-        <Skeleton className="aspect-video w-full rounded-lg" />
+        <Skeleton className="aspect-video w-full rounded-lg md:aspect-[2.4/1] lg:aspect-video" />
       </div>
     );
   }
@@ -51,7 +51,7 @@ export default function HeroSection() {
     return (
        <div className="grid grid-cols-1">
          <Card className="overflow-hidden border-0">
-            <CardContent className="relative aspect-video h-full p-0 flex items-center justify-center bg-muted">
+            <CardContent className="relative aspect-[16/10] md:aspect-[2.4/1] lg:aspect-video h-full p-0 flex items-center justify-center bg-muted">
                  <div className="text-center text-muted-foreground">
                     <p>No sliders have been added yet.</p>
                     <p>Add a new slider from the admin panel.</p>
@@ -70,7 +70,7 @@ export default function HeroSection() {
             {sliders.map((slider) => (
               <CarouselItem key={slider.id}>
                 <Card className="overflow-hidden border-0">
-                  <CardContent className="relative aspect-video h-full p-0">
+                  <CardContent className="relative aspect-[16/10] md:aspect-[2.4/1] lg:aspect-video h-full p-0">
                     <Image
                       src={slider.imageUrl}
                       alt={slider.title}
