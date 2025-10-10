@@ -131,6 +131,33 @@
         "categoryIds",
         "createdAt"
       ]
+    },
+    "chapter": {
+      "title": "Manga Chapter",
+      "description": "A chapter of a manga series.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name or number of the chapter."
+        },
+        "imageUrls": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "An ordered list of image URLs for the chapter pages."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The date and time the chapter was created."
+        }
+      },
+      "required": [
+        "name",
+        "createdAt"
+      ]
     }
   },
   "auth": {
@@ -168,6 +195,12 @@
         "$ref": "#/entities/manga"
       },
       "description": "Stores manga series details."
+    },
+    "/mangas/{mangaId}/chapters/{chapterId}": {
+      "schema": {
+        "$ref": "#/entities/chapter"
+      },
+      "description": "Stores the chapters for a specific manga."
     }
   }
 }

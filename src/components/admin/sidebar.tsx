@@ -1,11 +1,10 @@
-
 'use client';
 import React from 'react';
 import Link from 'next/link';
 import { useAdminAuth } from '@/context/admin-auth-context';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { Leaf, LayoutDashboard, SlidersHorizontal, Users, HelpCircle, Settings, LogOut, Tags, BookImage } from 'lucide-react';
+import { Leaf, LayoutDashboard, SlidersHorizontal, Users, HelpCircle, Settings, LogOut, Tags, BookImage, FileImage } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { usePathname } from 'next/navigation';
 
@@ -34,6 +33,7 @@ const menuItems = [
     subItems: [
         { label: 'All Manga', href: '/admin/mangas' },
         { label: 'Add Manga', href: '/admin/mangas/new' },
+        { label: 'Pages', href: '/admin/mangas/pages' },
     ]
   },
   { 
