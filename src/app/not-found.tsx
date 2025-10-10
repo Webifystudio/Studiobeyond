@@ -23,7 +23,7 @@ export default function NotFound() {
               style={{backgroundImage: "url('https://i.ibb.co/L9Ttd91/anime-style-sky-background.jpg')"}}
              ></div>
             <Image
-              src="https://i.ibb.co/Y4Bkgwf/5d18061c-289e-4102-bf50-b453b552312d-removalai-preview-1.png"
+              src="https://i.ibb.co/Y4BkgwfY/5d18061c-289e-4102-bf50-b453b552312d-removalai-preview-1.png"
               alt="Anime character"
               fill
               className="object-contain"
