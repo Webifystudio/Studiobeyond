@@ -1,10 +1,18 @@
+'use client';
 
 import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { ArrowLeft } from 'lucide-react';
+import { useRouter } from 'next/navigation';
 
 export default function NotFound() {
+  const router = useRouter();
+
+  const handleGoHome = () => {
+    router.push('/dashboard');
+  };
+
   return (
     <div className="min-h-screen bg-background text-foreground flex items-center justify-center">
       <div className="container mx-auto px-4 py-8">
@@ -28,11 +36,9 @@ export default function NotFound() {
             <p className="mt-4 text-muted-foreground">
               The page you are looking for might have been removed, had its name changed, or is temporarily unavailable.
             </p>
-            <Button asChild className="mt-8">
-              <Link href="/dashboard">
-                <ArrowLeft className="mr-2 h-4 w-4" />
-                Back to Homepage
-              </Link>
+            <Button onClick={handleGoHome} className="mt-8">
+              <ArrowLeft className="mr-2 h-4 w-4" />
+              Back to Homepage
             </Button>
           </div>
         </div>
