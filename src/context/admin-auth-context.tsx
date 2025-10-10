@@ -39,7 +39,8 @@ export const AdminAuthProvider = ({ children }: { children: ReactNode }) => {
   const signIn = async (email: string, pass: string): Promise<boolean> => {
     setLoading(true);
     if (email.toLowerCase() !== ADMIN_EMAIL) {
-        setError('Invalid credentials. Only the admin can log in.');
+        // This should be handled in the component calling signIn to show an error message.
+        console.error('Invalid credentials. Only the admin can log in.');
         setLoading(false);
         return false;
     }

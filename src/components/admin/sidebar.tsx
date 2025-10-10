@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useAdminAuth } from '@/context/admin-auth-context';
 import { Button } from '@/components/ui/button';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
-import { Leaf, LayoutDashboard, SlidersHorizontal, Users, HelpCircle, Settings, LogOut, Tags, BookImage, FileImage } from 'lucide-react';
+import { Leaf, LayoutDashboard, SlidersHorizontal, Users, HelpCircle, Settings, LogOut, Tags, BookImage } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { usePathname } from 'next/navigation';
 
@@ -91,7 +91,7 @@ export default function AdminSidebar({ className }: { className?: string }) {
                 >
                    <span className="flex items-center gap-3">
                      <item.icon className="h-5 w-5" />
-                     <span>{item.label}</span>
+                     {item.label}
                    </span>
                 </AccordionTrigger>
                 <AccordionContent className="pl-8 pt-1 pb-0 space-y-1">

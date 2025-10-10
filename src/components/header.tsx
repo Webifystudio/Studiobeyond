@@ -18,6 +18,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { useRouter } from 'next/navigation';
 
 export default function Header() {
   const isMobile = useIsMobile();
@@ -26,6 +27,7 @@ export default function Header() {
   const headerRef = useRef<HTMLElement>(null);
   const [headerHeight, setHeaderHeight] = useState(0);
   const { user, signOut } = useUserAuth();
+  const router = useRouter();
 
   useEffect(() => {
     if (headerRef.current) {
@@ -140,8 +142,9 @@ export default function Header() {
             </DropdownMenuContent>
           </DropdownMenu>
         ) : (
-          <Button asChild>
-            <Link href="/login">Login</Link>
+          <Button variant="ghost" size="icon" onClick={() => router.push('/login')}>
+            <User />
+            <span className="sr-only">Login</span>
           </Button>
         )}
       </div>
