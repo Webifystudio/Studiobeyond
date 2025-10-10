@@ -143,7 +143,7 @@ export default function MangaDetailPage() {
                 </div>
                  <div className="col-span-1 md:col-span-9">
                     {chapters.length > 0 && (
-                        <Link href={`/manga/${manga.id}/chapter/${chapters[0].id}`}>
+                        <Link href={`/manga/${manga.id}/chapter/${chapters[chapters.length - 1].id}`}>
                             <Button size="lg" className="mb-8">
                             <BookOpen className="mr-2 h-5 w-5" />
                             Start Reading

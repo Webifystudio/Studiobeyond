@@ -45,21 +45,25 @@ export const addChapter = async (mangaId: string, chapterData: ChapterData): Pro
   }
 };
 
-// Get all chapters for a specific manga, sorted oldest first for reading order
+// Get all chapters for a specific manga, sorted by creation date
 export const getChaptersForManga = async (mangaId: string): Promise<Chapter[]> => {
   try {
     const chaptersCollection = collection(firestore, 'mangas', mangaId, 'chapters');
-    const q = query(chaptersCollection, orderBy('createdAt', 'asc'));
+    const q = query(chaptersCollection, orderBy('createdAt', 'desc')); // Sort by newest first
     const querySnapshot = await getDocs(q);
-    return querySnapshot.docs.map(doc => ({
+    const chapters = querySnapshot.docs.map(doc => ({
       id: doc.id,
       ...doc.data(),
     } as Chapter));
+    // Reverse the array to get oldest first for reading order on the frontend if needed,
+    // but the primary query gets newest first. For the detail page, we'll sort them again.
+    return chapters.sort((a, b) => a.createdAt.toMillis() - b.createdAt.toMillis());
   } catch (error) {
     console.error('Error getting chapters: ', error);
     throw new Error('Failed to get chapters');
   }
 };
+
 
 // Get a single chapter by ID
 export const getChapter = async (mangaId: string, chapterId: string): Promise<Chapter | null> => {
