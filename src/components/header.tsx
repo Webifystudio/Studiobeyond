@@ -12,6 +12,14 @@ export default function Header() {
   const isMobile = useIsMobile();
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const searchRef = useRef<HTMLDivElement>(null);
+  const headerRef = useRef<HTMLElement>(null);
+  const [headerHeight, setHeaderHeight] = useState(0);
+
+  useEffect(() => {
+    if (headerRef.current) {
+      setHeaderHeight(headerRef.current.offsetHeight);
+    }
+  }, []);
 
   const toggleSearch = () => {
     if (!isMobile) return;
@@ -49,7 +57,7 @@ export default function Header() {
   }
 
   return (
-    <header className="sticky top-0 z-50 flex h-16 items-center justify-between bg-background/95 px-4 backdrop-blur md:px-6">
+    <header ref={headerRef} className="sticky top-0 z-50 flex h-16 items-center justify-between bg-background/95 px-4 backdrop-blur md:px-6">
       <Link href="/dashboard" className="text-xl font-bold tracking-tight text-foreground">
         Beyond
       </Link>
@@ -62,7 +70,10 @@ export default function Header() {
               <span className="sr-only">Open search</span>
             </Button>
             {isSearchOpen && (
-              <div className="absolute left-0 top-full flex w-full items-center gap-2 border-b bg-background p-2">
+              <div 
+                className="absolute left-0 flex w-full items-center gap-2 border-b bg-background p-2 z-40"
+                style={{ top: `${headerHeight}px` }}
+              >
                 <Search className="text-muted-foreground" />
                 <Input
                   placeholder="Search..."

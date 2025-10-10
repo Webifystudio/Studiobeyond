@@ -13,12 +13,12 @@ export default function RecentlyReadSection() {
           View all
         </a>
       </div>
-      <div className="flex gap-4 overflow-x-auto pb-4 md:grid md:grid-cols-4 md:overflow-visible md:pb-0">
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {recentlyRead.map((item) => (
-          <div key={item.id} className="w-4/5 flex-shrink-0 md:w-auto md:flex-shrink">
+          <div key={item.id}>
             <Card className="overflow-hidden border-0 bg-transparent shadow-none">
               <CardContent className="p-0">
-                <div className="relative aspect-video w-full">
+                <div className="relative w-full h-40">
                   <Image
                     src={item.imageUrl}
                     alt={item.title}

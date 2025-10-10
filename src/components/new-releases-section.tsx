@@ -63,12 +63,12 @@ export default function NewReleasesSection() {
               <p>No new manga releases yet. Check back soon!</p>
           </div>
       ) : (
-        <div className="flex gap-4 overflow-x-auto pb-4 md:grid md:grid-cols-4 md:overflow-visible md:pb-0">
+        <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             {mangas.map((item, index) => (
-            <div key={item.id} className="w-4/5 flex-shrink-0 md:w-auto md:flex-shrink">
+            <div key={item.id}>
                 <Card className="overflow-hidden border-0 bg-transparent">
                 <CardContent className="p-0">
-                    <div className="relative aspect-video w-full">
+                    <div className="relative w-full h-40">
                     <Image
                         src={item.coverImageUrl}
                         alt={item.title}
@@ -81,7 +81,7 @@ export default function NewReleasesSection() {
                 <div className="mt-2 flex items-start gap-2">
                 <span className="text-4xl font-black text-muted-foreground/50">{index + 1}</span>
                 <div>
-                    <h3 className="font-semibold">{item.title}</h3>
+                    <h3 className="font-semibold line-clamp-1">{item.title}</h3>
                     <p className="text-xs text-muted-foreground">{item.author}</p>
                 </div>
                 </div>
