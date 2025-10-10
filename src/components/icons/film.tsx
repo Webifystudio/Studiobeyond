@@ -1,15 +1,15 @@
 import { SVGProps } from 'react';
 
 const Film = (props: SVGProps<SVGSVGElement>) => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" {...props}>
-    <rect x="2" y="2" width="20" height="20" rx="2.18" stroke="#18181B" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
-    <path d="M7 2v20" stroke="#18181B" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
-    <path d="M17 2v20" stroke="#18181B" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
-    <path d="M2 12h20" stroke="#18181B" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
-    <path d="M2 7h5" stroke="#18181B" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
-    <path d="M2 17h5" stroke="#18181B" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
-    <path d="M17 17h5" stroke="#18181B" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
-    <path d="M17 7h5" stroke="#18181B" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" />
+  <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" {...props}>
+    <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18" />
+    <line x1="7" y1="2" x2="7" y2="22" />
+    <line x1="17" y1="2" x2="17" y2="22" />
+    <line x1="2" y1="12" x2="22" y2="12" />
+    <line x1="2" y1="7" x2="7" y2="7" />
+    <line x1="2" y1="17" x2="7" y2="17" />
+    <line x1="17" y1="17" x2="22" y2="17" />
+    <line x1="17" y1="7" x2="22" y2="7" />
   </svg>
 );
 
