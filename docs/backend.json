@@ -62,6 +62,27 @@
           "description": "The scheduled date and time to enable maintenance mode."
         }
       }
+    },
+    "category": {
+      "title": "Category",
+      "description": "A category for organizing content.",
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string",
+          "description": "The name of the category."
+        },
+        "imageUrl": {
+          "type": "string",
+          "description": "The URL of the category's image."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The date and time the category was created."
+        }
+      },
+      "required": ["name", "imageUrl", "createdAt"]
     }
   },
   "auth": {
@@ -87,6 +108,12 @@
         "$ref": "#/entities/maintenanceStatus"
       },
       "description": "A single document to store website maintenance status."
+    },
+    "/categories/{categoryId}": {
+        "schema": {
+            "$ref": "#/entities/category"
+        },
+        "description": "Stores content categories."
     }
   }
 }

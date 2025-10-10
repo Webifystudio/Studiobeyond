@@ -7,64 +7,6 @@ export interface Content {
   imageHint: string;
 }
 
-export interface Category {
-  id: string;
-  name: string;
-  imageUrl: string;
-  imageHint: string;
-}
-
-export const categories: Category[] = [
-  {
-    id: 'romance',
-    name: 'Romance',
-    imageUrl: 'https://i.ibb.co/L821w8q/romance.png',
-    imageHint: 'abstract icon',
-  },
-  {
-    id: 'action',
-    name: 'Action',
-    imageUrl: 'https://i.ibb.co/P9tS14s/action.png',
-    imageHint: 'abstract icon',
-  },
-  {
-    id: 'fantasy',
-    name: 'Fantasy',
-    imageUrl: 'https://i.ibb.co/G0S1gM9/fantasy.png',
-    imageHint: 'abstract icon',
-  },
-  {
-    id: 'comedy',
-    name: 'Comedy',
-    imageUrl: 'https://i.ibb.co/zVv1sT1/comedy.png',
-    imageHint: 'abstract icon',
-  },
-  {
-    id: 'drama',
-    name: 'Drama',
-    imageUrl: 'https://i.ibb.co/yQ0TzT7/drama.png',
-    imageHint: 'abstract icon',
-  },
-  {
-    id: 'sci-fi',
-    name: 'Sci-Fi',
-    imageUrl: 'https://i.ibb.co/2ZtS5Sj/sci-fi.png',
-    imageHint: 'abstract icon',
-  },
-  {
-    id: 'slice-of-life',
-    name: 'Slice of Life',
-    imageUrl: 'https://i.ibb.co/rpxmJ0J/slice-of-life.png',
-    imageHint: 'abstract icon',
-  },
-  {
-    id: 'adventure',
-    name: 'Adventure',
-    imageUrl: 'https://i.ibb.co/W2zKhT7/adventure.png',
-    imageHint: 'abstract icon',
-  },
-];
-
 export interface NewRelease {
   id: string;
   rank: number;
