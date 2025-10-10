@@ -5,11 +5,11 @@ import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
-import { LayoutDashboard, Compass, ListVideo, Clapperboard, Tv, Settings, LogOut, Film } from 'lucide-react';
+import { Home, Compass, ListVideo, Clapperboard, Tv, Settings, LogOut, Film } from '@/components/icons';
 import { Button } from './ui/button';
 
 const topMenuItems = [
-  { href: '/dashboard', icon: LayoutDashboard, label: 'Overview' },
+  { href: '/dashboard', icon: Home, label: 'Overview' },
   { href: '/discover', icon: Compass, label: 'Discover' },
   { href: '/watchlist', icon: ListVideo, label: 'Watchlist' },
   { href: '/coming-soon', icon: Clapperboard, label: 'Coming Soon' },
