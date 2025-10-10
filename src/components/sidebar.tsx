@@ -5,12 +5,13 @@ import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { cn } from '@/lib/utils';
-import { Home, Compass, ListVideo, Clapperboard, Tv, Settings, LogOut, Film } from '@/components/icons';
+import { Home, Compass, ListVideo, Clapperboard, Tv, Settings, LogOut, Film, Search } from '@/components/icons';
 import { Button } from './ui/button';
 
 const topMenuItems = [
   { href: '/dashboard', icon: Home, label: 'Overview' },
   { href: '/discover', icon: Compass, label: 'Discover' },
+  { href: '/search', icon: Search, label: 'Search' },
   { href: '/watchlist', icon: ListVideo, label: 'Watchlist' },
   { href: '/coming-soon', icon: Clapperboard, label: 'Coming Soon' },
 ];
@@ -35,9 +36,10 @@ export default function Sidebar() {
                     href={item.href}
                     className={cn(
                     'flex items-center gap-3 rounded-md py-2 px-3 text-sm font-medium transition-colors',
-                    pathname === item.href || (item.href === '/dashboard' && pathname.startsWith('/dashboard'))
+                    pathname === item.href || (item.href !== '/dashboard' && pathname.startsWith(item.href))
                         ? 'bg-primary text-primary-foreground'
-                        : 'text-foreground hover:bg-muted'
+                        : 'text-foreground hover:bg-muted',
+                    { 'bg-primary text-primary-foreground': item.href === '/dashboard' && pathname === '/dashboard' }
                     )}
                 >
                     <item.icon className="h-5 w-5" />

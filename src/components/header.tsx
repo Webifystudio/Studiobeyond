@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { Search, User, X } from '@/components/icons';
+import { Search, User, X, Moon, Sun } from '@/components/icons';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { useIsMobile } from '@/hooks/use-mobile';
@@ -27,6 +27,7 @@ export default function Header() {
   const [headerHeight, setHeaderHeight] = useState(0);
   const { user, signOut } = useUserAuth();
   const router = useRouter();
+  const [searchQuery, setSearchQuery] = useState('');
 
   useEffect(() => {
     if (headerRef.current) {
@@ -37,6 +38,13 @@ export default function Header() {
   const toggleSearch = () => {
     if (!isMobile) return;
     setIsSearchOpen(!isSearchOpen);
+  };
+
+  const handleSearch = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter' && searchQuery.trim()) {
+      router.push(`/search?q=${encodeURIComponent(searchQuery.trim())}`);
+      if(isMobile) setIsSearchOpen(false);
+    }
   };
 
   useEffect(() => {
@@ -94,9 +102,12 @@ export default function Header() {
               >
                 <Search className="text-muted-foreground" />
                 <Input
-                  placeholder="Search..."
+                  placeholder="Search manga..."
                   className="flex-1 border-0 bg-transparent focus-visible:ring-0 focus-visible:ring-offset-0"
                   autoFocus
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  onKeyDown={handleSearch}
                 />
                 <Button variant="ghost" size="icon" onClick={toggleSearch}>
                     <X />
@@ -108,7 +119,13 @@ export default function Header() {
         ) : (
           <div className="relative w-64">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-            <Input placeholder="Search..." className="pl-10" />
+            <Input 
+              placeholder="Search manga..." 
+              className="pl-10"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              onKeyDown={handleSearch}
+            />
           </div>
         )}
         <PolishedThemeToggle />
