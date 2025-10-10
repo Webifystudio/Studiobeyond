@@ -10,7 +10,7 @@ import { getChaptersForManga, type Chapter } from '@/lib/firebase/chapters';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { BookOpen, ChevronLeft } from 'lucide-react';
+import { BookOpen, ChevronLeft, Star, Eye, ThumbsUp, Download } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { getCategories, type Category } from '@/lib/firebase/categories';
 
@@ -46,7 +46,6 @@ export default function MangaDetailPage() {
         setCategories(categoriesData);
       } catch (error) {
         console.error('Error fetching manga details:', error);
-        // Optionally, show a toast notification
       } finally {
         setLoading(false);
       }
@@ -61,27 +60,11 @@ export default function MangaDetailPage() {
 
   if (loading) {
     return (
-      <div className="container mx-auto px-4 py-8">
-        <Skeleton className="h-8 w-24 mb-6" />
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-          <div className="col-span-1">
-            <Skeleton className="aspect-[2/3] w-full rounded-lg" />
-          </div>
-          <div className="col-span-1 md:col-span-3 space-y-4">
-            <Skeleton className="h-10 w-3/4" />
-            <Skeleton className="h-6 w-1/4" />
-            <div className="flex gap-2">
-                <Skeleton className="h-6 w-20" />
-                <Skeleton className="h-6 w-20" />
-            </div>
-            <Skeleton className="h-20 w-full" />
-            <Skeleton className="h-12 w-32" />
-          </div>
-        </div>
-        <div className="mt-8">
+      <div className="w-full">
+        <Skeleton className="h-[50vh] w-full" />
+        <div className="container mx-auto px-4 py-8">
             <Skeleton className="h-8 w-1/4 mb-4" />
             <div className="space-y-2">
-                <Skeleton className="h-12 w-full" />
                 <Skeleton className="h-12 w-full" />
                 <Skeleton className="h-12 w-full" />
             </div>
@@ -91,71 +74,108 @@ export default function MangaDetailPage() {
   }
 
   if (!manga) {
-    return null; // Or a more specific "Manga not found" component
+    return null;
   }
 
-  return (
-    <div className="container mx-auto px-4 py-8">
-        <Button variant="ghost" onClick={() => router.back()} className="mb-6">
-            <ChevronLeft className="mr-2 h-4 w-4"/>
-            Back
-        </Button>
-      <div className="grid grid-cols-1 md:grid-cols-4 gap-8">
-        <div className="col-span-1">
-          <Image
-            src={manga.coverImageUrl}
-            alt={manga.title}
-            width={400}
-            height={600}
-            className="rounded-lg object-cover w-full shadow-lg"
-          />
-        </div>
-        <div className="col-span-1 md:col-span-3">
-          <h1 className="text-4xl font-extrabold tracking-tight mb-2">{manga.title}</h1>
-          <p className="text-lg text-muted-foreground mb-4">By {manga.author}</p>
-          <div className="flex flex-wrap gap-2 mb-4">
-            {getCategoryNames(manga.categoryIds).map(name => (
-                <Badge key={name} variant="outline">{name}</Badge>
-            ))}
-          </div>
-          <p className="text-foreground/80 leading-relaxed">{manga.description}</p>
-          
-          {chapters.length > 0 && (
-            <Link href={`/manga/${manga.id}/chapter/${chapters[0].id}`}>
-                <Button size="lg" className="mt-6">
-                <BookOpen className="mr-2 h-5 w-5" />
-                Start Reading
-                </Button>
-            </Link>
-          )}
-        </div>
-      </div>
+  const categoryNames = getCategoryNames(manga.categoryIds);
 
-      <div className="mt-12">
-        <h2 className="text-2xl font-bold mb-4">Chapters</h2>
-        <Card>
-          <CardContent className="p-4 space-y-2">
-            {chapters.length > 0 ? (
-              chapters.map((chapter) => (
-                <Link
-                  key={chapter.id}
-                  href={`/manga/${manga.id}/chapter/${chapter.id}`}
-                  passHref
-                >
-                  <div className="block p-4 rounded-md hover:bg-muted transition-colors cursor-pointer">
-                    <p className="font-medium">{chapter.name}</p>
-                    <p className="text-sm text-muted-foreground">{chapter.imageUrls.length} pages</p>
-                  </div>
-                </Link>
-              ))
-            ) : (
-              <div className="text-center py-10 text-muted-foreground">
-                No chapters have been released yet.
-              </div>
-            )}
-          </CardContent>
-        </Card>
-      </div>
+  return (
+    <div>
+        <div className="relative w-full h-[60vh] md:h-[50vh] text-white">
+            <Image
+                src={manga.coverImageUrl}
+                alt={`Background for ${manga.title}`}
+                fill
+                className="object-cover blur-lg opacity-40"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
+            <div className="relative container mx-auto px-4 h-full flex items-end pb-8">
+                <div className="grid grid-cols-1 md:grid-cols-12 gap-8 w-full">
+                    <div className="col-span-1 md:col-span-3 -mb-16 md:-mb-24">
+                        <Image
+                            src={manga.coverImageUrl}
+                            alt={manga.title}
+                            width={400}
+                            height={600}
+                            className="rounded-lg object-cover w-full shadow-2xl aspect-[2/3]"
+                        />
+                    </div>
+                    <div className="col-span-1 md:col-span-9 flex flex-col justify-end space-y-3">
+                         <h1 className="text-4xl md:text-6xl font-extrabold tracking-tighter text-white !leading-tight" style={{textShadow: '2px 2px 8px rgba(0,0,0,0.7)'}}>
+                            {manga.title}
+                        </h1>
+                        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+                             <div className="flex items-center gap-1">
+                                <Star className="w-4 h-4 text-yellow-400" />
+                                <span>4.9</span>
+                            </div>
+                             <div className="flex items-center gap-1">
+                                <Eye className="w-4 h-4" />
+                                <span>5.2M</span>
+                            </div>
+                            <div className="flex items-center gap-1">
+                                <ThumbsUp className="w-4 h-4" />
+                                <span>3.1M</span>
+                            </div>
+                            <div className="flex items-center gap-1">
+                                <Download className="w-4 h-4" />
+                                <span>1.5M</span>
+                            </div>
+                        </div>
+                        <div className="flex flex-wrap gap-2">
+                           {categoryNames.map(name => (
+                                <Badge key={name} variant="outline" className="bg-white/10 text-white border-white/20 backdrop-blur-sm">{name}</Badge>
+                            ))}
+                        </div>
+                         <p className="text-foreground/80 leading-relaxed line-clamp-3 md:line-clamp-2 max-w-3xl pt-2">
+                            {manga.description}
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div className="container mx-auto px-4 py-8">
+             <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
+                <div className="col-span-1 md:col-span-3">
+                    {/* This is a spacer to align with the content below the cover image */}
+                </div>
+                 <div className="col-span-1 md:col-span-9">
+                    {chapters.length > 0 && (
+                        <Link href={`/manga/${manga.id}/chapter/${chapters[0].id}`}>
+                            <Button size="lg" className="mb-8">
+                            <BookOpen className="mr-2 h-5 w-5" />
+                            Start Reading
+                            </Button>
+                        </Link>
+                    )}
+
+                    <h2 className="text-2xl font-bold mb-4">Chapters</h2>
+                    <Card>
+                    <CardContent className="p-2 md:p-4 space-y-2">
+                        {chapters.length > 0 ? (
+                        chapters.map((chapter) => (
+                            <Link
+                            key={chapter.id}
+                            href={`/manga/${manga.id}/chapter/${chapter.id}`}
+                            passHref
+                            >
+                            <div className="block p-3 md:p-4 rounded-md hover:bg-muted transition-colors cursor-pointer">
+                                <p className="font-medium">{chapter.name}</p>
+                                <p className="text-sm text-muted-foreground">{chapter.imageUrls.length} pages</p>
+                            </div>
+                            </Link>
+                        ))
+                        ) : (
+                        <div className="text-center py-10 text-muted-foreground">
+                            No chapters have been released yet.
+                        </div>
+                        )}
+                    </CardContent>
+                    </Card>
+                </div>
+             </div>
+        </div>
     </div>
   );
 }
