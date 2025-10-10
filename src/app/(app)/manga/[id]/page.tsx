@@ -55,6 +55,7 @@ export default function MangaDetailPage() {
   }, [mangaId, router]);
   
   const getCategoryNames = (categoryIds: string[]) => {
+    if (!categoryIds || !categories) return [];
     return categoryIds.map(id => categories.find(cat => cat.id === id)?.name).filter(Boolean);
   };
 
@@ -81,7 +82,7 @@ export default function MangaDetailPage() {
 
   return (
     <div>
-        <div className="relative w-full h-[50vh] md:h-[60vh] text-white -mt-8 -mx-4 md:-mx-8">
+        <div className="relative w-full h-[50vh] md:h-[60vh] text-white -mt-8">
             <Image
                 src={manga.coverImageUrl}
                 alt={`Background for ${manga.title}`}
