@@ -60,7 +60,7 @@ export default function CategoriesSection() {
                 src={category.imageUrl}
                 alt={category.name}
                 fill
-                className="object-contain"
+                className="object-cover rounded-md"
               />
             </div>
             <div>
