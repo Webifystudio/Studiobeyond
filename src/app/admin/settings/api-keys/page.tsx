@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect } from 'react';
@@ -13,7 +14,7 @@ import { getApiKey, saveApiKey } from '@/lib/firebase/settings';
 import { Skeleton } from '@/components/ui/skeleton';
 
 const apiKeyFormSchema = z.object({
-  iiliApiKey: z.string().min(1, 'API Key is required'),
+  imgbbApiKey: z.string().min(1, 'API Key is required'),
 });
 
 type ApiKeyFormValues = z.infer<typeof apiKeyFormSchema>;
@@ -26,7 +27,7 @@ export default function ApiKeysPage() {
   const form = useForm<ApiKeyFormValues>({
     resolver: zodResolver(apiKeyFormSchema),
     defaultValues: {
-      iiliApiKey: '',
+      imgbbApiKey: '',
     },
   });
 
@@ -34,9 +35,9 @@ export default function ApiKeysPage() {
     const fetchKey = async () => {
       setFetching(true);
       try {
-        const key = await getApiKey('iili.io');
+        const key = await getApiKey('imgbb');
         if (key) {
-          form.setValue('iiliApiKey', key);
+          form.setValue('imgbbApiKey', key);
         }
       } catch (error) {
         console.error('Error fetching API key:', error);
@@ -50,10 +51,10 @@ export default function ApiKeysPage() {
   const onSubmit = async (data: ApiKeyFormValues) => {
     setLoading(true);
     try {
-      await saveApiKey('iili.io', data.iiliApiKey);
+      await saveApiKey('imgbb', data.imgbbApiKey);
       toast({
         title: 'API Key Saved',
-        description: 'The iili.io API key has been updated successfully.',
+        description: 'The ImgBB API key has been updated successfully.',
       });
     } catch (error) {
       console.error('Error saving API key:', error);
@@ -85,12 +86,12 @@ export default function ApiKeysPage() {
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
                 <FormField
                 control={form.control}
-                name="iiliApiKey"
+                name="imgbbApiKey"
                 render={({ field }) => (
                     <FormItem>
-                    <FormLabel>iili.io API Key</FormLabel>
+                    <FormLabel>ImgBB API Key</FormLabel>
                     <FormControl>
-                        <Input type="password" placeholder="Enter your iili.io API key" {...field} />
+                        <Input type="password" placeholder="Enter your ImgBB API key" {...field} />
                     </FormControl>
                     <FormMessage />
                     </FormItem>

@@ -1,3 +1,4 @@
+
 {
   "entities": {
     "slider": {
@@ -40,9 +41,9 @@
       "description": "Stores API keys for third-party services.",
       "type": "object",
       "properties": {
-        "iili.io": {
+        "imgbb": {
           "type": "string",
-          "description": "API key for the iili.io image hosting service."
+          "description": "API key for the imgbb.com image hosting service."
         }
       }
     }
