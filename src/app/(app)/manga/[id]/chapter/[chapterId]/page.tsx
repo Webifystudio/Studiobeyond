@@ -21,6 +21,7 @@ export default function ChapterReaderPage() {
   const [showUi, setShowUi] = useState(true);
   
   const uiTimeoutRef = useRef<NodeJS.Timeout | null>(null);
+  const lastScrollY = useRef(0);
 
   const hideUiWithDelay = useCallback(() => {
     if (uiTimeoutRef.current) {
@@ -29,6 +30,25 @@ export default function ChapterReaderPage() {
     uiTimeoutRef.current = setTimeout(() => {
       setShowUi(false);
     }, 3000);
+  }, []);
+  
+  const handleScroll = () => {
+    const currentScrollY = window.scrollY;
+    if (currentScrollY > lastScrollY.current) {
+      // Scrolling Down
+      setShowUi(false);
+    } else {
+      // Scrolling Up
+      setShowUi(true);
+    }
+    lastScrollY.current = currentScrollY;
+  };
+
+  useEffect(() => {
+    window.addEventListener('scroll', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, []);
 
   const toggleUi = () => {
@@ -72,15 +92,11 @@ export default function ChapterReaderPage() {
         if (uiTimeoutRef.current) clearTimeout(uiTimeoutRef.current);
     }
   }, [mangaId, chapterId, router, hideUiWithDelay]);
-  
-  const handleScroll = () => {
-    if (showUi) {
-      setShowUi(false);
-      if (uiTimeoutRef.current) clearTimeout(uiTimeoutRef.current);
-    }
-  };
 
   const getChapterNav = () => {
+      if (allChapters.length === 0) {
+          return { prevChapterId: null, nextChapterId: null };
+      }
       const currentIndex = allChapters.findIndex(c => c.id === chapterId);
       return {
           prevChapterId: currentIndex > 0 ? allChapters[currentIndex - 1].id : null,
@@ -105,7 +121,7 @@ export default function ChapterReaderPage() {
   }
 
   return (
-    <div className="bg-black min-h-screen -mx-8 -my-16" onScroll={handleScroll} onClick={toggleUi}>
+    <div className="bg-black min-h-screen -mx-8 -my-16" onClick={toggleUi}>
         <div 
           className={cn(
             "fixed inset-x-0 top-0 z-50 p-2 transition-opacity duration-300 ease-in-out",
@@ -136,7 +152,7 @@ export default function ChapterReaderPage() {
                 height={1200}
                 className="w-full h-auto"
                 priority={index < 3}
-                onLoadingComplete={() => hideUiWithDelay()}
+                onLoadingComplete={hideUiWithDelay}
               />
             </div>
           ))
