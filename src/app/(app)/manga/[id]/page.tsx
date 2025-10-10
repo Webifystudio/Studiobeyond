@@ -81,36 +81,36 @@ export default function MangaDetailPage() {
 
   return (
     <div>
-        <div className="relative w-full h-[60vh] md:h-[50vh] text-white -mt-8 -mx-8">
+        <div className="relative w-full h-[50vh] md:h-[60vh] text-white -mt-8 -mx-4 md:-mx-8">
             <Image
                 src={manga.coverImageUrl}
                 alt={`Background for ${manga.title}`}
                 fill
-                className="object-cover blur-lg opacity-40"
+                className="object-cover blur-lg opacity-30"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-background via-background/80 to-transparent" />
-            <div className="relative container mx-auto px-4 h-full flex items-end pb-8">
-                <div className="grid grid-cols-1 md:grid-cols-12 gap-8 w-full">
-                    <div className="col-span-1 md:col-span-3 -mb-16 md:-mb-24">
+            <div className="relative container mx-auto px-4 h-full flex items-end pb-8 md:pb-12">
+                <div className="flex flex-col md:flex-row items-center md:items-end gap-6 md:gap-8 w-full">
+                    <div className="flex-shrink-0 -mb-24 mt-8 md:mt-0 md:-mb-24 w-48 md:w-auto">
                         <Image
                             src={manga.coverImageUrl}
                             alt={manga.title}
-                            width={400}
-                            height={600}
-                            className="rounded-lg object-cover w-full shadow-2xl aspect-[2/3]"
+                            width={250}
+                            height={375}
+                            className="rounded-lg object-cover shadow-2xl aspect-[2/3]"
                         />
                     </div>
-                    <div className="col-span-1 md:col-span-9 flex flex-col justify-end space-y-3">
+                    <div className="flex flex-col justify-end space-y-3 text-center md:text-left">
                          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tighter text-white !leading-tight" style={{textShadow: '2px 2px 8px rgba(0,0,0,0.7)'}}>
                             {manga.title}
                         </h1>
                          {categoryNames.length > 0 && (
-                            <div className="flex items-center gap-2 text-sm">
+                            <div className="flex items-center justify-center md:justify-start gap-2 text-sm">
                                 <span className="font-semibold">Category |</span>
                                 <span className="text-foreground/80">{categoryNames.join(' + ')}</span>
                             </div>
                          )}
-                        <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
+                        <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-4 gap-y-2 text-sm">
                              <div className="flex items-center gap-1">
                                 <Star className="w-4 h-4 text-yellow-400" />
                                 <span>4.9</span>
@@ -136,45 +136,40 @@ export default function MangaDetailPage() {
             </div>
         </div>
 
-        <div className="container mx-auto px-4 py-8">
-             <div className="grid grid-cols-1 md:grid-cols-12 gap-8">
-                <div className="col-span-1 md:col-span-3">
-                    {/* This is a spacer to align with the content below the cover image */}
-                </div>
-                 <div className="col-span-1 md:col-span-9">
-                    {chapters.length > 0 && (
-                        <Link href={`/manga/${manga.id}/chapter/${chapters[chapters.length - 1].id}`}>
-                            <Button size="lg" className="mb-8">
-                            <BookOpen className="mr-2 h-5 w-5" />
-                            Start Reading
-                            </Button>
-                        </Link>
-                    )}
+        <div className="container mx-auto px-4 py-8 mt-24 md:mt-8">
+             <div className="md:ml-[calc(250px+2rem)]">
+                {chapters.length > 0 && (
+                    <Link href={`/manga/${manga.id}/chapter/${chapters[chapters.length - 1].id}`}>
+                        <Button size="lg" className="mb-8">
+                        <BookOpen className="mr-2 h-5 w-5" />
+                        Start Reading
+                        </Button>
+                    </Link>
+                )}
 
-                    <h2 className="text-2xl font-bold mb-4">Chapters</h2>
-                    <Card>
-                    <CardContent className="p-2 md:p-4 space-y-2">
-                        {chapters.length > 0 ? (
-                        chapters.map((chapter) => (
-                            <Link
-                            key={chapter.id}
-                            href={`/manga/${manga.id}/chapter/${chapter.id}`}
-                            passHref
-                            >
-                            <div className="block p-3 md:p-4 rounded-md hover:bg-muted transition-colors cursor-pointer">
-                                <p className="font-medium">{chapter.name}</p>
-                                <p className="text-sm text-muted-foreground">{chapter.imageUrls.length} pages</p>
-                            </div>
-                            </Link>
-                        ))
-                        ) : (
-                        <div className="text-center py-10 text-muted-foreground">
-                            No chapters have been released yet.
+                <h2 className="text-2xl font-bold mb-4">Chapters</h2>
+                <Card>
+                <CardContent className="p-2 md:p-4 space-y-2">
+                    {chapters.length > 0 ? (
+                    chapters.map((chapter) => (
+                        <Link
+                        key={chapter.id}
+                        href={`/manga/${manga.id}/chapter/${chapter.id}`}
+                        passHref
+                        >
+                        <div className="block p-3 md:p-4 rounded-md hover:bg-muted transition-colors cursor-pointer">
+                            <p className="font-medium">{chapter.name}</p>
+                            <p className="text-sm text-muted-foreground">{chapter.imageUrls.length} pages</p>
                         </div>
-                        )}
-                    </CardContent>
-                    </Card>
-                </div>
+                        </Link>
+                    ))
+                    ) : (
+                    <div className="text-center py-10 text-muted-foreground">
+                        No chapters have been released yet.
+                    </div>
+                    )}
+                </CardContent>
+                </Card>
              </div>
         </div>
     </div>
