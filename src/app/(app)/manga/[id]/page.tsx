@@ -104,6 +104,12 @@ export default function MangaDetailPage() {
                          <h1 className="text-4xl md:text-6xl font-extrabold tracking-tighter text-white !leading-tight" style={{textShadow: '2px 2px 8px rgba(0,0,0,0.7)'}}>
                             {manga.title}
                         </h1>
+                         {categoryNames.length > 0 && (
+                            <div className="flex items-center gap-2 text-sm">
+                                <span className="font-semibold">Category |</span>
+                                <span className="text-foreground/80">{categoryNames.join(' + ')}</span>
+                            </div>
+                         )}
                         <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
                              <div className="flex items-center gap-1">
                                 <Star className="w-4 h-4 text-yellow-400" />
@@ -121,11 +127,6 @@ export default function MangaDetailPage() {
                                 <Download className="w-4 h-4" />
                                 <span>1.5M</span>
                             </div>
-                        </div>
-                        <div className="flex flex-wrap gap-2">
-                           {categoryNames.map(name => (
-                                <Badge key={name} variant="outline" className="bg-white/10 text-white border-white/20 backdrop-blur-sm">{name}</Badge>
-                            ))}
                         </div>
                          <p className="text-foreground/80 leading-relaxed line-clamp-3 md:line-clamp-2 max-w-3xl pt-2">
                             {manga.description}
