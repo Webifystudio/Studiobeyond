@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useEffect, useState } from 'react';
@@ -14,11 +15,12 @@ import {
 import { getSliders, type Slider } from '@/lib/firebase/sliders';
 import { Skeleton } from '@/components/ui/skeleton';
 import { BookOpen } from 'lucide-react';
-import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 export default function HeroSection() {
   const [sliders, setSliders] = useState<Slider[]>([]);
   const [loading, setLoading] = useState(true);
+  const router = useRouter();
 
   useEffect(() => {
     const fetchSliders = async () => {
@@ -33,6 +35,10 @@ export default function HeroSection() {
     };
     fetchSliders();
   }, []);
+
+  const handleReadNowClick = (url: string) => {
+    router.push(url);
+  };
 
   if (loading) {
     return (
@@ -81,11 +87,13 @@ export default function HeroSection() {
                         <p className="text-xs text-gray-300 md:text-sm line-clamp-2">
                           {slider.description}
                         </p>
-                        <Button asChild size="sm" className="mt-2 bg-primary hover:bg-primary/80 md:mt-4 md:h-10 md:px-4 md:py-2">
-                          <Link href={slider.redirectUrl} className="flex items-center gap-2">
-                            <BookOpen />
-                            Read Now
-                          </Link>
+                        <Button 
+                          size="sm" 
+                          className="mt-2 bg-primary hover:bg-primary/80 md:mt-4 md:h-10 md:px-4 md:py-2"
+                          onClick={() => handleReadNowClick(slider.redirectUrl)}
+                        >
+                          <BookOpen className="mr-2 h-4 w-4" />
+                          Read Now
                         </Button>
                       </div>
                     </div>
