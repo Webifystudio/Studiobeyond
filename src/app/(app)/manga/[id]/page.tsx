@@ -8,9 +8,8 @@ import Link from 'next/link';
 import { getManga, type Manga } from '@/lib/firebase/mangas';
 import { getChaptersForManga, type Chapter } from '@/lib/firebase/chapters';
 import { Skeleton } from '@/components/ui/skeleton';
-import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
-import { BookOpen, ChevronLeft, Star, Eye, ThumbsUp, Download } from 'lucide-react';
+import { BookOpen, Star, Eye, ThumbsUp, Download } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { getCategories, type Category } from '@/lib/firebase/categories';
 
@@ -178,29 +177,25 @@ export default function MangaDetailPage() {
         {/* Chapters Section */}
         <div className="container mx-auto px-4 py-8">
             <h2 className="text-2xl font-bold mb-4">Chapters</h2>
-            <Card>
-                <CardContent className="p-4">
-                    {chapters.length > 0 ? (
-                    <div className="flex flex-wrap gap-2">
-                    {chapters.map((chapter) => (
-                        <Link
-                            key={chapter.id}
-                            href={`/manga/${manga.id}/chapter/${chapter.id}`}
-                            passHref
-                        >
-                            <Button variant="outline" className="min-w-[80px]">
-                                {chapter.name}
-                            </Button>
-                        </Link>
-                    ))}
-                    </div>
-                    ) : (
-                    <div className="text-center py-10 text-muted-foreground">
-                        No chapters have been released yet.
-                    </div>
-                    )}
-                </CardContent>
-            </Card>
+            {chapters.length > 0 ? (
+            <div className="flex flex-wrap gap-2">
+            {chapters.map((chapter) => (
+                <Link
+                    key={chapter.id}
+                    href={`/manga/${manga.id}/chapter/${chapter.id}`}
+                    passHref
+                >
+                    <Button variant="outline" className="min-w-[80px]">
+                        {chapter.name}
+                    </Button>
+                </Link>
+            ))}
+            </div>
+            ) : (
+            <div className="text-center py-10 text-muted-foreground">
+                No chapters have been released yet.
+            </div>
+            )}
         </div>
     </div>
   );
