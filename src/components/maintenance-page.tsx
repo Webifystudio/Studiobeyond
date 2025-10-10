@@ -1,17 +1,10 @@
-
 import React from 'react';
-import Image from 'next/image';
+import { Settings } from 'lucide-react';
 
 export default function MaintenancePage() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center bg-background text-center p-4">
-      <Image
-        src="https://i.ibb.co/99Hsr3vs/d0d3745b-f627-4feb-951a-76b9b10e2003-removalai-preview-1.png"
-        alt="Maintenance"
-        width={200}
-        height={200}
-        className="animate-spin-slow"
-      />
+      <Settings className="h-24 w-24 animate-spin-slow text-muted-foreground" />
       <h1 className="mt-8 text-4xl font-bold tracking-tight text-foreground">
         Under Maintenance
       </h1>
