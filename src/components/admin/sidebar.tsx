@@ -1,3 +1,4 @@
+
 'use client';
 import React from 'react';
 import Link from 'next/link';
@@ -42,6 +43,7 @@ const menuItems = [
       subItems: [
         { label: 'General', href: '/admin/settings/general' },
         { label: 'API Keys', href: '/admin/settings/api-keys' },
+        { label: 'Status', href: '/admin/settings/status' },
     ]
   },
 ];

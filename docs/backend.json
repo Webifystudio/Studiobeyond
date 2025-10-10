@@ -46,6 +46,22 @@
           "description": "API key for the imgbb.com image hosting service."
         }
       }
+    },
+    "maintenanceStatus": {
+      "title": "Maintenance Status",
+      "description": "Configuration for website maintenance mode.",
+      "type": "object",
+      "properties": {
+        "isEnabled": {
+          "type": "boolean",
+          "description": "Whether maintenance mode is currently active."
+        },
+        "scheduledAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The scheduled date and time to enable maintenance mode."
+        }
+      }
     }
   },
   "auth": {
@@ -65,6 +81,12 @@
         "$ref": "#/entities/apiKey"
       },
       "description": "A single document to store API keys for various services."
+    },
+    "/config/maintenance": {
+      "schema": {
+        "$ref": "#/entities/maintenanceStatus"
+      },
+      "description": "A single document to store website maintenance status."
     }
   }
 }

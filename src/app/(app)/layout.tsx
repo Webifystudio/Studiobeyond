@@ -1,9 +1,29 @@
 
+'use server';
+
 import Footer from '@/components/footer';
 import Header from '@/components/header';
 import Sidebar from '@/components/sidebar';
+import MaintenancePage from '@/components/maintenance-page';
+import { getMaintenanceStatus } from '@/lib/firebase/status';
 
-export default function AppLayout({ children }: { children: React.ReactNode }) {
+export default async function AppLayout({ children }: { children: React.ReactNode }) {
+  const maintenanceStatus = await getMaintenanceStatus();
+  
+  const isMaintenanceMode = () => {
+    if (!maintenanceStatus) return false;
+    if (maintenanceStatus.isEnabled) return true;
+    if (maintenanceStatus.scheduledAt) {
+      const scheduledTime = maintenanceStatus.scheduledAt.toDate();
+      return new Date() >= scheduledTime;
+    }
+    return false;
+  };
+
+  if (isMaintenanceMode()) {
+    return <MaintenancePage />;
+  }
+
   return (
     <div className="min-h-screen bg-background flex flex-col">
       <Header />
