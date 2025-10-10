@@ -14,7 +14,6 @@ import {
 } from '@/components/ui/carousel';
 import { getSliders, type Slider } from '@/lib/firebase/sliders';
 import { Skeleton } from '@/components/ui/skeleton';
-import { BookOpen } from 'lucide-react';
 import { useRouter } from 'next/navigation';
 
 export default function HeroSection() {
@@ -92,7 +91,6 @@ export default function HeroSection() {
                           className="mt-2 bg-primary hover:bg-primary/80 md:mt-4 md:h-10 md:px-4 md:py-2"
                           onClick={() => handleReadNowClick(slider.redirectUrl)}
                         >
-                          <BookOpen className="mr-2 h-4 w-4" />
                           Read Now
                         </Button>
                       </div>
