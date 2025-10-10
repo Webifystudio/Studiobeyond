@@ -1,3 +1,4 @@
+
 import React from 'react';
 import Image from 'next/image';
 import { featuredManga } from '@/lib/data';
@@ -5,6 +6,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { Download, Eye, ThumbsUp, Star, Bookmark, BookOpen } from 'lucide-react';
+import Link from 'next/link';
 
 export default function FeaturedManga() {
   const item = featuredManga;
@@ -22,15 +24,17 @@ export default function FeaturedManga() {
         <div className="relative">
           <CardContent className="grid grid-cols-1 gap-6 p-4 md:grid-cols-3 md:p-8">
             <div className="col-span-1 flex items-center justify-center">
-              <div className="relative h-64 w-48 md:h-80 md:w-56">
-                <Image
-                  src={item.coverImageUrl}
-                  alt={item.title}
-                  fill
-                  className="rounded-lg object-cover shadow-2xl"
-                  data-ai-hint={item.coverImageHint}
-                />
-              </div>
+                <Link href={`/manga/${item.id}`} className="group">
+                    <div className="relative h-64 w-48 md:h-80 md:w-56">
+                        <Image
+                        src={item.coverImageUrl}
+                        alt={item.title}
+                        fill
+                        className="rounded-lg object-cover shadow-2xl transition-transform group-hover:scale-105"
+                        data-ai-hint={item.coverImageHint}
+                        />
+                    </div>
+                </Link>
             </div>
             <div className="col-span-1 flex flex-col justify-center space-y-4 md:col-span-2">
               <div className="flex items-center space-x-4 text-sm text-muted-foreground">
@@ -73,10 +77,12 @@ export default function FeaturedManga() {
                 ))}
               </div>
               <div className="pt-4">
-                <Button size="lg" className="gap-2 bg-primary hover:bg-primary/80">
-                  <BookOpen />
-                  Read Now
-                </Button>
+                <Link href={`/manga/${item.id}`}>
+                    <Button size="lg" className="gap-2 bg-primary hover:bg-primary/80">
+                    <BookOpen />
+                    Read Now
+                    </Button>
+                </Link>
               </div>
             </div>
           </CardContent>

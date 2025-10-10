@@ -1,3 +1,4 @@
+
 'use client';
 
 import { initializeFirebase } from '@/firebase';
@@ -5,6 +6,7 @@ import {
   addDoc,
   collection,
   getDocs,
+  getDoc,
   doc,
   updateDoc,
   serverTimestamp,
@@ -43,7 +45,7 @@ export const addChapter = async (mangaId: string, chapterData: ChapterData): Pro
   }
 };
 
-// Get all chapters for a specific manga
+// Get all chapters for a specific manga, sorted oldest first for reading order
 export const getChaptersForManga = async (mangaId: string): Promise<Chapter[]> => {
   try {
     const chaptersCollection = collection(firestore, 'mangas', mangaId, 'chapters');
@@ -58,6 +60,21 @@ export const getChaptersForManga = async (mangaId: string): Promise<Chapter[]> =
     throw new Error('Failed to get chapters');
   }
 };
+
+// Get a single chapter by ID
+export const getChapter = async (mangaId: string, chapterId: string): Promise<Chapter | null> => {
+    try {
+        const docRef = doc(firestore, 'mangas', mangaId, 'chapters', chapterId);
+        const docSnap = await getDoc(docRef);
+        if (docSnap.exists()) {
+            return { id: docSnap.id, ...docSnap.data() } as Chapter;
+        }
+        return null;
+    } catch (error) {
+        console.error('Error getting chapter:', error);
+        throw new Error('Failed to get chapter');
+    }
+}
 
 // Add image URLs to a chapter
 export const updateChapterImages = async (mangaId: string, chapterId: string, newImageUrls: string[]) => {
