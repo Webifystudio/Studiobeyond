@@ -1,3 +1,4 @@
+
 export { default as BookOpen } from './book-open';
 export { default as Clapperboard } from './clapperboard';
 export { default as Compass } from './compass';
@@ -33,3 +34,5 @@ export { default as CalendarIcon } from './calendar';
 export { default as ArrowDown } from './arrow-down';
 export { default as ArrowUp } from './arrow-up';
 export { default as FileText } from './file-text';
+export { default as Sun } from './sun';
+export { default as Moon } from './moon';
