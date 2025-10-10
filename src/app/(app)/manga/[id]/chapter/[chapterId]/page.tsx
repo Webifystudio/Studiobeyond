@@ -56,8 +56,8 @@ export default function ChapterReaderPage() {
   }
 
   return (
-    <div className="bg-muted/40 min-h-screen">
-      <header className="sticky top-0 z-10 bg-background/80 backdrop-blur-md p-2 flex items-center justify-between shadow-sm">
+    <div className="bg-muted/40 min-h-screen -mx-8 -mb-8">
+      <header className="sticky top-16 z-10 bg-background/80 backdrop-blur-md p-2 flex items-center justify-between shadow-sm">
         <Button variant="outline" size="sm" onClick={() => router.push(`/manga/${mangaId}`)}>
           <ChevronLeft className="mr-2 h-4 w-4" />
           Back to Chapters

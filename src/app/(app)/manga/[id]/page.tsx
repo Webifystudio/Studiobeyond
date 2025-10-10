@@ -81,7 +81,7 @@ export default function MangaDetailPage() {
 
   return (
     <div>
-        <div className="relative w-full h-[60vh] md:h-[50vh] text-white">
+        <div className="relative w-full h-[60vh] md:h-[50vh] text-white -mt-8 -mx-8">
             <Image
                 src={manga.coverImageUrl}
                 alt={`Background for ${manga.title}`}
