@@ -16,40 +16,7 @@ export interface NewRelease {
   imageHint: string;
 }
 
-export const newReleases: NewRelease[] = [
-  {
-    id: 'nr-1',
-    rank: 1,
-    title: 'Hell\'s Paradise',
-    subtitle: '2023',
-    imageUrl: 'https://picsum.photos/seed/hp/400/225',
-    imageHint: 'anime ninja',
-  },
-  {
-    id: 'nr-2',
-    rank: 2,
-    title: 'One Piece',
-    subtitle: '1999',
-    imageUrl: '/one-piece.jpg',
-    imageHint: 'pirate crew',
-  },
-  {
-    id: 'nr-3',
-    rank: 3,
-    title: 'Jujutsu Kaisen',
-    subtitle: '2020',
-    imageUrl: 'https://picsum.photos/seed/jjk/400/225',
-    imageHint: 'anime sorcerer',
-  },
-  {
-    id: 'nr-4',
-    rank: 4,
-    title: 'Darling in the Franxx',
-    subtitle: '2018',
-    imageUrl: '/darling-in-the-franxx.jpg',
-    imageHint: 'anime couple',
-  },
-];
+export const newReleases: NewRelease[] = [];
 
 
 export interface ContinueWatchingItem {

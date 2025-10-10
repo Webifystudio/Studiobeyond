@@ -83,6 +83,54 @@
         }
       },
       "required": ["name", "imageUrl", "createdAt"]
+    },
+    "manga": {
+      "title": "Manga",
+      "description": "A manga series with its details.",
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "The title of the manga."
+        },
+        "description": {
+          "type": "string",
+          "description": "A brief description of the manga."
+        },
+        "author": {
+          "type": "string",
+          "description": "The author of the manga."
+        },
+        "language": {
+          "type": "string",
+          "description": "The language of the manga."
+        },
+        "coverImageUrl": {
+          "type": "string",
+          "description": "The URL of the manga's cover image."
+        },
+        "categoryIds": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "An array of category IDs this manga belongs to."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "The date and time the manga was added."
+        }
+      },
+      "required": [
+        "title",
+        "description",
+        "author",
+        "language",
+        "coverImageUrl",
+        "categoryIds",
+        "createdAt"
+      ]
     }
   },
   "auth": {
@@ -110,10 +158,16 @@
       "description": "A single document to store website maintenance status."
     },
     "/categories/{categoryId}": {
-        "schema": {
-            "$ref": "#/entities/category"
-        },
-        "description": "Stores content categories."
+      "schema": {
+        "$ref": "#/entities/category"
+      },
+      "description": "Stores content categories."
+    },
+    "/mangas/{mangaId}": {
+      "schema": {
+        "$ref": "#/entities/manga"
+      },
+      "description": "Stores manga series details."
     }
   }
 }
