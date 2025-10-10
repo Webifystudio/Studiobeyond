@@ -1,28 +1,44 @@
-
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useState, useMemo } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { getCategories, type Category } from '@/lib/firebase/categories';
+import { getMangas, type Manga } from '@/lib/firebase/mangas';
 import { Skeleton } from '@/components/ui/skeleton';
 
 export default function CategoriesSection() {
   const [categories, setCategories] = useState<Category[]>([]);
+  const [mangas, setMangas] = useState<Manga[]>([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const fetchCategories = async () => {
+    const fetchData = async () => {
       try {
-        const categoriesData = await getCategories();
+        const [categoriesData, mangasData] = await Promise.all([
+          getCategories(),
+          getMangas(),
+        ]);
         setCategories(categoriesData);
+        setMangas(mangasData);
       } catch (error) {
-        console.error('Failed to fetch categories:', error);
+        console.error('Failed to fetch data:', error);
       } finally {
         setLoading(false);
       }
     };
-    fetchCategories();
+    fetchData();
   }, []);
+
+  const categoryCounts = useMemo(() => {
+    const counts = new Map<string, number>();
+    mangas.forEach(manga => {
+      manga.categoryIds?.forEach(catId => {
+        counts.set(catId, (counts.get(catId) || 0) + 1);
+      });
+    });
+    return counts;
+  }, [mangas]);
 
   if (loading) {
     return (
@@ -53,22 +69,27 @@ export default function CategoriesSection() {
   return (
     <section>
       <div className="flex gap-4 overflow-x-auto pb-4 md:grid md:grid-cols-4 md:overflow-x-visible md:pb-0">
-        {categories.map((category) => (
-          <div key={category.id} className="flex flex-shrink-0 items-center gap-3 md:flex-shrink">
-            <div className="relative h-12 w-12 shrink-0 md:h-16 md:w-16">
-              <Image
-                src={category.imageUrl}
-                alt={category.name}
-                fill
-                className="object-cover rounded-md"
-              />
-            </div>
-            <div>
-              <h3 className="whitespace-nowrap font-semibold text-sm md:text-base">{category.name}</h3>
-              <p className="text-xs text-muted-foreground">100+ titles</p>
-            </div>
-          </div>
-        ))}
+        {categories.map((category) => {
+          const count = categoryCounts.get(category.id) || 0;
+          return (
+            <Link key={category.id} href={`/category/${category.id}`} className="group">
+              <div className="flex flex-shrink-0 items-center gap-3 md:flex-shrink">
+                <div className="relative h-12 w-12 shrink-0 md:h-16 md:w-16">
+                  <Image
+                    src={category.imageUrl}
+                    alt={category.name}
+                    fill
+                    className="object-cover rounded-md transition-transform group-hover:scale-110"
+                  />
+                </div>
+                <div>
+                  <h3 className="whitespace-nowrap font-semibold text-sm md:text-base group-hover:text-primary">{category.name}</h3>
+                  <p className="text-xs text-muted-foreground">{count} title{count !== 1 ? 's' : ''}</p>
+                </div>
+              </div>
+            </Link>
+          );
+        })}
       </div>
     </section>
   );
