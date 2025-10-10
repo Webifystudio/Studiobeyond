@@ -79,8 +79,10 @@ export default function FeaturedManga() {
               <div className="pt-4">
                 <Link href={`/manga/${item.id}`}>
                     <Button size="lg" className="gap-2 bg-primary hover:bg-primary/80">
-                    <BookOpen />
-                    Read Now
+                      <>
+                        <BookOpen />
+                        Read Now
+                      </>
                     </Button>
                 </Link>
               </div>

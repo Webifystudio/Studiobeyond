@@ -43,11 +43,13 @@ export default function ProtectedAdminLayout({ children }: { children: React.Rea
     );
   }
 
-  if (loading) {
+  if (loading && pathname !== '/admin/login') {
     return (
       <div className="flex min-h-screen items-center justify-center">
-        <div className="space-y-4">
+        <div className="space-y-4 p-4">
+           <div className='flex justify-center'>
             <Skeleton className="h-12 w-12 rounded-full" />
+           </div>
             <Skeleton className="h-4 w-[250px]" />
             <Skeleton className="h-4 w-[200px]" />
         </div>
@@ -55,11 +57,11 @@ export default function ProtectedAdminLayout({ children }: { children: React.Rea
     );
   }
 
-  if (!user && pathname === '/admin/login') {
-    return <>{children}</>;
+  if (!user && pathname !== '/admin/login') {
+    return null; // Don't render anything while redirecting
   }
   
-  if (user) {
+  if (user || pathname === '/admin/login') {
      return <AdminLayout>{children}</AdminLayout>;
   }
 

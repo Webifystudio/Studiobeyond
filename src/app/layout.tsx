@@ -4,6 +4,7 @@ import { ThemeProvider } from '@/components/theme-provider';
 import { Toaster } from '@/components/ui/toaster';
 import { WatchlistProvider } from '@/context/watchlist-context';
 import { AdminAuthProvider } from '@/context/admin-auth-context';
+import { UserAuthProvider } from '@/context/auth-context';
 import { FirebaseClientProvider } from '@/firebase/client-provider';
 import './globals.css';
 import { Poppins } from 'next/font/google';
@@ -31,10 +32,12 @@ export default function RootLayout({
         <ThemeProvider defaultTheme="dark" storageKey="vivid-theme">
           <FirebaseClientProvider>
             <AdminAuthProvider>
-              <WatchlistProvider>
-                {children}
-                <Toaster />
-              </WatchlistProvider>
+              <UserAuthProvider>
+                <WatchlistProvider>
+                  {children}
+                  <Toaster />
+                </WatchlistProvider>
+              </UserAuthProvider>
             </AdminAuthProvider>
           </FirebaseClientProvider>
         </ThemeProvider>

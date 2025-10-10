@@ -1,3 +1,4 @@
+
 'use client';
 import React from 'react';
 import Link from 'next/link';
@@ -88,10 +89,10 @@ export default function AdminSidebar({ className }: { className?: string }) {
                     'bg-muted text-foreground': item.subItems.some(sub => pathname.startsWith(sub.href))
                   })}
                 >
-                   <div className="flex items-center gap-3">
+                   <span className="flex items-center gap-3">
                      <item.icon className="h-5 w-5" />
                      <span>{item.label}</span>
-                   </div>
+                   </span>
                 </AccordionTrigger>
                 <AccordionContent className="pl-8 pt-1 pb-0 space-y-1">
                   {item.subItems.map((subItem, subIndex) => (

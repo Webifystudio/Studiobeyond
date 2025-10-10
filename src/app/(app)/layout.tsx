@@ -14,8 +14,16 @@ export default async function AppLayout({ children }: { children: React.ReactNod
     if (!maintenanceStatus) return false;
     if (maintenanceStatus.isEnabled) return true;
     if (maintenanceStatus.scheduledAt) {
-      const scheduledTime = maintenanceStatus.scheduledAt.toDate();
-      return new Date() >= scheduledTime;
+      try {
+        // Ensure scheduledAt is a valid object with toDate method
+        if (maintenanceStatus.scheduledAt && typeof maintenanceStatus.scheduledAt.toDate === 'function') {
+          const scheduledTime = maintenanceStatus.scheduledAt.toDate();
+          return new Date() >= scheduledTime;
+        }
+      } catch (error) {
+        console.error("Error converting Firestore Timestamp:", error);
+        return false;
+      }
     }
     return false;
   };
