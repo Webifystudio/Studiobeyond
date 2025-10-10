@@ -98,7 +98,7 @@ export default function MangaDetailPage() {
   return (
     <div className="w-full">
         {/* Hero Section */}
-        <div className="relative w-full text-white pt-12 pb-12 md:pt-24 md:pb-16 -mt-8">
+        <div className="relative w-full text-white pt-12 pb-12 md:pt-24 md:pb-16">
             <div className="absolute inset-0 overflow-hidden">
                 <Image
                     src={manga.coverImageUrl}
@@ -179,32 +179,29 @@ export default function MangaDetailPage() {
         <div className="container mx-auto px-4 py-8">
             <h2 className="text-2xl font-bold mb-4">Chapters</h2>
             <Card>
-            <CardContent className="p-2 md:p-4">
-                {chapters.length > 0 ? (
-                <div className="divide-y divide-border">
-                {chapters.map((chapter) => (
-                    <Link
-                    key={chapter.id}
-                    href={`/manga/${manga.id}/chapter/${chapter.id}`}
-                    passHref
-                    >
-                    <div className="block p-3 md:p-4 hover:bg-muted transition-colors cursor-pointer rounded-md">
-                        <p className="font-medium">{chapter.name}</p>
-                        <p className="text-sm text-muted-foreground">{chapter.imageUrls.length} pages</p>
+                <CardContent className="p-4">
+                    {chapters.length > 0 ? (
+                    <div className="flex flex-wrap gap-2">
+                    {chapters.map((chapter) => (
+                        <Link
+                            key={chapter.id}
+                            href={`/manga/${manga.id}/chapter/${chapter.id}`}
+                            passHref
+                        >
+                            <Button variant="outline" className="min-w-[80px]">
+                                {chapter.name}
+                            </Button>
+                        </Link>
+                    ))}
                     </div>
-                    </Link>
-                ))}
-                </div>
-                ) : (
-                <div className="text-center py-10 text-muted-foreground">
-                    No chapters have been released yet.
-                </div>
-                )}
-            </CardContent>
+                    ) : (
+                    <div className="text-center py-10 text-muted-foreground">
+                        No chapters have been released yet.
+                    </div>
+                    )}
+                </CardContent>
             </Card>
         </div>
     </div>
   );
 }
-
-    

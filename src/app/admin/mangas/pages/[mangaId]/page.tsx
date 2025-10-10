@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState, useEffect, useCallback } from 'react';
@@ -34,7 +35,7 @@ export default function ManageMangaPages() {
   const [chapters, setChapters] = useState<Chapter[]>([]);
   const [loading, setLoading] = useState(true);
   const [isAddChapterOpen, setIsAddChapterOpen] = useState(false);
-  const [newChapterName, setNewChapterName] = useState('');
+  const [newChapterNumber, setNewChapterNumber] = useState('');
   const [isCreatingChapter, setIsCreatingChapter] = useState(false);
   const [isUploadDialogOpen, setIsUploadDialogOpen] = useState(false);
   const [selectedChapter, setSelectedChapter] = useState<Chapter | null>(null);
@@ -69,15 +70,15 @@ export default function ManageMangaPages() {
   }, [fetchMangaAndChapters]);
 
   const handleAddChapter = async () => {
-    if (!newChapterName.trim()) {
-      toast({ variant: 'destructive', title: 'Error', description: 'Chapter name cannot be empty.' });
+    if (!newChapterNumber.trim()) {
+      toast({ variant: 'destructive', title: 'Error', description: 'Chapter number cannot be empty.' });
       return;
     }
     setIsCreatingChapter(true);
     try {
-      await addChapter(mangaId, { name: newChapterName });
-      toast({ title: 'Success', description: `Chapter "${newChapterName}" has been created.` });
-      setNewChapterName('');
+      await addChapter(mangaId, { name: newChapterNumber });
+      toast({ title: 'Success', description: `Chapter "${newChapterNumber}" has been created.` });
+      setNewChapterNumber('');
       setIsAddChapterOpen(false);
       await fetchMangaAndChapters(); // Refresh chapters
     } catch (error) {
@@ -156,7 +157,7 @@ export default function ManageMangaPages() {
                 {chapters.map((chapter) => (
                     <div key={chapter.id} className="flex items-center justify-between rounded-md border p-3">
                     <div>
-                        <p className="font-medium">{chapter.name}</p>
+                        <p className="font-medium">Chapter {chapter.name}</p>
                         <p className="text-sm text-muted-foreground">
                         {chapter.imageUrls.length} page(s) | Created on {format(chapter.createdAt.toDate(), 'PPP')}
                         </p>
@@ -189,18 +190,19 @@ export default function ManageMangaPages() {
           <DialogHeader>
             <DialogTitle>Add New Chapter</DialogTitle>
             <DialogDescription>
-              Enter the name for the new chapter (e.g., "Chapter 1" or "The Beginning").
+              Enter the number for the new chapter (e.g., "1", "2.5", "10").
             </DialogDescription>
           </DialogHeader>
           <div className="grid gap-4 py-4">
             <div className="grid grid-cols-4 items-center gap-4">
-              <Label htmlFor="chapter-name" className="text-right">Name</Label>
+              <Label htmlFor="chapter-number" className="text-right">Number</Label>
               <Input
-                id="chapter-name"
-                value={newChapterName}
-                onChange={(e) => setNewChapterName(e.target.value)}
+                id="chapter-number"
+                type="number"
+                value={newChapterNumber}
+                onChange={(e) => setNewChapterNumber(e.target.value)}
                 className="col-span-3"
-                placeholder="Chapter name"
+                placeholder="Chapter number"
               />
             </div>
           </div>
