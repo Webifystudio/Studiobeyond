@@ -1,4 +1,5 @@
 
+
 export interface Content {
   id: string;
   title: string;
@@ -29,62 +30,7 @@ export interface ContinueWatchingItem {
   timeLeft: string;
 }
 
-export const continueWatching: ContinueWatchingItem[] = [
-    {
-    id: 'cw-1',
-    title: 'Attack on Titan',
-    subtitle: 'S4, E25',
-    imageUrl: 'https://picsum.photos/seed/aot/400/225',
-    imageHint: 'anime titans',
-    progress: 75,
-    timeLeft: '10m left',
-  },
-  {
-    id: 'cw-2',
-    title: 'My Hero Academia',
-    subtitle: 'S6, E12',
-    imageUrl: '/my-hero-academia.jpg',
-    imageHint: 'anime superhero',
-    progress: 40,
-    timeLeft: '25m left',
-  },
-  {
-    id: 'cw-3',
-    title: 'Chainsaw Man',
-    subtitle: 'S1, E8',
-    imageUrl: '/chainsaw-man.jpg',
-    imageHint: 'anime devil',
-    progress: 90,
-    timeLeft: '3m left',
-  },
-    {
-    id: 'cw-4',
-    title: 'Spy x Family',
-    subtitle: 'S2, E1',
-    imageUrl: 'https://picsum.photos/seed/spy/400/225',
-    imageHint: 'anime family',
-    progress: 15,
-    timeLeft: '35m left',
-  },
-   {
-    id: 'cw-5',
-    title: 'Cyberpunk: Edgerunners',
-    subtitle: 'S1, E9',
-    imageUrl: 'https://picsum.photos/seed/cyber/400/225',
-    imageHint: 'cyberpunk anime',
-    progress: 60,
-    timeLeft: '15m left',
-  },
-  {
-    id: 'cw-6',
-    title: 'Vinland Saga',
-    subtitle: 'S2, E20',
-    imageUrl: 'https://picsum.photos/seed/vinland/400/225',
-    imageHint: 'viking anime',
-    progress: 50,
-    timeLeft: '20m left',
-  },
-]
+export const continueWatching: ContinueWatchingItem[] = []
 
 export interface RecentlyReadItem {
   id: string;
@@ -96,41 +42,4 @@ export interface RecentlyReadItem {
   likes: string;
 }
 
-export const recentlyRead: RecentlyReadItem[] = [
-  {
-    id: 'rr-1',
-    title: 'Demon Slayer',
-    imageUrl: 'https://picsum.photos/seed/ds-rr/400/225',
-    imageHint: 'anime fight',
-    rating: 4.8,
-    views: '1.2M',
-    likes: '800k',
-  },
-  {
-    id: 'rr-2',
-    title: 'Fire Punch',
-    imageUrl: 'https://picsum.photos/seed/fp-rr/400/225',
-    imageHint: 'dystopian anime',
-    rating: 4.6,
-    views: '950k',
-    likes: '650k',
-  },
-  {
-    id: 'rr-3',
-    title: 'Pray for the Best',
-    imageUrl: 'https://picsum.photos/seed/pftb-rr/400/225',
-    imageHint: 'fantasy battle',
-    rating: 4.9,
-    views: '2.1M',
-    likes: '1.5M',
-  },
-  {
-    id: 'rr-4',
-    title: 'Rolling Stone',
-    imageUrl: 'https://picsum.photos/seed/rs-rr/400/225',
-    imageHint: 'rock and roll anime',
-    rating: 4.5,
-    views: '780k',
-    likes: '500k',
-  },
-];
+export const recentlyRead: RecentlyReadItem[] = [];

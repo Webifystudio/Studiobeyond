@@ -19,6 +19,7 @@ import {
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { Carousel, CarouselContent, CarouselItem, type CarouselApi } from '@/components/ui/carousel';
 import { cn } from '@/lib/utils';
+import { addMangaToHistory } from '@/lib/utils';
 
 type ReadingMode = 'vertical' | 'horizontal';
 
@@ -39,6 +40,14 @@ export default function ChapterReaderPage() {
 
   const uiTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const lastScrollY = useRef(0);
+
+  useEffect(() => {
+    if (mangaId) {
+        addMangaToHistory(mangaId as string, 'continueReading', 3);
+        addMangaToHistory(mangaId as string, 'recentlyRead', 10);
+    }
+  }, [mangaId]);
+
 
   const hideUiWithDelay = useCallback(() => {
     if (uiTimeoutRef.current) {
