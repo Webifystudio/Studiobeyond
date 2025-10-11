@@ -34,80 +34,117 @@ export async function POST(request: Request) {
                 <title>New Chapter Alert</title>
                 <style>
                     @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap');
+                    
                     body {
                         margin: 0;
                         padding: 0;
                         font-family: 'Poppins', Arial, sans-serif;
-                        background-color: #1a1a1a;
+                        background-color: #121212;
+                        color: #ffffff;
                     }
-                    .container {
-                        width: 100%;
+                    .email-container {
                         max-width: 600px;
                         margin: 0 auto;
-                        padding: 40px 20px;
-                        background: radial-gradient(circle, #4a2d3c 0%, #1e1e1e 70%);
+                        background: #1a1a1a;
+                        padding: 20px;
                     }
-                    .card {
-                        background-color: #ffffff;
-                        color: #121212;
-                        border-radius: 12px;
-                        padding: 40px;
+                    .header {
+                        padding: 20px;
                         text-align: center;
-                        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+                        border-bottom: 1px solid #333;
                     }
-                    h1 {
-                        font-size: 28px;
+                    .header h1 {
+                        margin: 0;
+                        font-size: 24px;
                         font-weight: 700;
-                        margin: 0 0 10px;
-                        color: #121212;
+                        color: hsl(38, 92%, 50%); /* Primary color */
                     }
-                    p {
+                    .content {
+                        padding: 30px 20px;
+                        text-align: center;
+                    }
+                    .content h2 {
+                        font-size: 28px;
+                        font-weight: 600;
+                        margin-top: 0;
+                        margin-bottom: 15px;
+                    }
+                    .content p {
                         font-size: 16px;
                         line-height: 1.6;
-                        margin: 0 0 20px;
-                        color: #4A5568;
+                        color: #b3b3b3;
+                        margin-bottom: 25px;
                     }
-                    .manga-title {
+                    .manga-info {
+                        background-color: #242424;
+                        border-radius: 8px;
+                        padding: 20px;
+                        margin-bottom: 30px;
+                    }
+                    .manga-info .title {
                         font-size: 20px;
                         font-weight: 600;
-                        color: #D9534F; /* Red accent color */
-                        margin-bottom: 30px;
+                        color: #ffffff;
+                        margin: 0;
+                    }
+                    .manga-info .chapter {
+                        font-size: 16px;
+                        color: #b3b3b3;
+                        margin: 5px 0 0;
+                    }
+                    .button-wrapper {
+                        margin-top: 30px;
                     }
                     .button {
                         display: inline-block;
-                        padding: 14px 28px;
+                        padding: 14px 32px;
                         font-size: 16px;
                         font-weight: 600;
-                        color: #ffffff;
-                        background-color: #D9534F;
+                        color: #000000;
+                        background-color: hsl(38, 92%, 50%); /* Primary color */
                         border-radius: 8px;
                         text-decoration: none;
                         transition: background-color 0.3s;
                     }
                     .button:hover {
-                        background-color: #C9302C;
+                        background-color: hsl(38, 92%, 60%);
                     }
                     .footer {
-                        margin-top: 30px;
+                        text-align: center;
+                        padding: 20px;
                         font-size: 12px;
-                        color: #A0AEC0;
+                        color: #666;
+                        border-top: 1px solid #333;
+                    }
+                    .footer a {
+                        color: hsl(38, 92%, 50%);
+                        text-decoration: none;
                     }
                 </style>
             </head>
             <body>
-                <div class="container">
-                    <div class="card">
-                        <h1>New Chapter Released!</h1>
-                        <p>A new chapter of your favorite manga is now available.</p>
-                        <div class="manga-title">
-                            ${mangaTitle} - Chapter ${chapterName}
+                <div class="email-container">
+                    <div class="header">
+                        <h1>Beyond Manga</h1>
+                    </div>
+                    <div class="content">
+                        <h2>New Chapter Released!</h2>
+                        <p>A new chapter of a manga you're subscribed to is now available to read.</p>
+                        
+                        <div class="manga-info">
+                            <h3 class="title">${mangaTitle}</h3>
+                            <p class="chapter">Chapter ${chapterName}</p>
                         </div>
-                        <a href="${mangaUrl}" class="button">
-                            Read Now
-                        </a>
-                        <div class="footer">
-                            <p>Happy reading!<br>&copy; ${new Date().getFullYear()} Beyond Manga. All rights reserved.</p>
+
+                        <div class="button-wrapper">
+                            <a href="${mangaUrl}" class="button">
+                                Read Now
+                            </a>
                         </div>
+                    </div>
+                    <div class="footer">
+                        <p>&copy; ${new Date().getFullYear()} Beyond Manga. All Rights Reserved.</p>
+                        <p>You are receiving this email because you subscribed to this manga.</p>
                     </div>
                 </div>
             </body>
