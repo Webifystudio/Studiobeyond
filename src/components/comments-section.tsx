@@ -9,7 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Skeleton } from '@/components/ui/skeleton';
 import { formatDistanceToNow } from 'date-fns';
-import { Separator } from './ui/separator';
+import { Heart } from 'lucide-react';
 
 interface CommentsSectionProps {
   mangaId: string;
@@ -62,28 +62,48 @@ export default function CommentsSection({ mangaId }: CommentsSectionProps) {
     return name ? name.substring(0, 1).toUpperCase() : 'A';
   }
 
+  const formatTime = (date: Date) => {
+      const distance = formatDistanceToNow(date);
+      // formatDistanceToNow returns "about X hours", "X days", etc.
+      // We want to shorten it to "Xh", "Xd", etc.
+      if (distance.includes('less than a minute')) return '1m';
+      const parts = distance.replace('about ', '').split(' ');
+      if (parts.length < 2) return distance;
+      const value = parts[0];
+      const unit = parts[1];
+      if (unit.startsWith('minute')) return `${value}m`;
+      if (unit.startsWith('hour')) return `${value}h`;
+      if (unit.startsWith('day')) return `${value}d`;
+      if (unit.startsWith('month')) return `${value}mo`;
+      if (unit.startsWith('year')) return `${value}y`;
+      return distance;
+  }
+
   return (
-    <div className="space-y-8">
+    <div className="space-y-6">
       <h2 className="text-2xl font-bold">Comments ({comments.length})</h2>
       
       {user ? (
         <div className="flex flex-col gap-4">
-          <div className="flex gap-4">
+          <div className="flex items-start gap-4">
             <Avatar>
                 <AvatarImage src={user.photoURL || undefined} />
                 <AvatarFallback>{getInitials(user.displayName || user.email || '')}</AvatarFallback>
             </Avatar>
-            <Textarea
-              value={newComment}
-              onChange={(e) => setNewComment(e.target.value)}
-              placeholder="Write a comment..."
-              className="w-full"
-              rows={3}
-            />
+            <div className='w-full space-y-2'>
+              <Textarea
+                value={newComment}
+                onChange={(e) => setNewComment(e.target.value)}
+                placeholder="Add a comment..."
+                className="w-full"
+                rows={2}
+              />
+               <Button onClick={handleSubmitComment} disabled={submitting || !newComment.trim()} className="self-end float-right">
+                {submitting ? 'Posting...' : 'Post'}
+              </Button>
+            </div>
           </div>
-          <Button onClick={handleSubmitComment} disabled={submitting || !newComment.trim()} className="self-end">
-            {submitting ? 'Submitting...' : 'Submit Comment'}
-          </Button>
+         
         </div>
       ) : (
         <div className="text-center py-4 border rounded-lg bg-muted/50">
@@ -91,37 +111,39 @@ export default function CommentsSection({ mangaId }: CommentsSectionProps) {
         </div>
       )}
 
-      <div className="space-y-6">
+      <div className="space-y-4">
         {loading ? (
           Array.from({ length: 3 }).map((_, i) => (
-            <div key={i} className="flex gap-3">
+            <div key={i} className="flex items-start gap-3 p-2">
               <Skeleton className="h-10 w-10 rounded-full" />
               <div className="flex-1 space-y-2">
                 <Skeleton className="h-4 w-1/4" />
                 <Skeleton className="h-4 w-3/4" />
+                 <Skeleton className="h-3 w-1/3" />
               </div>
             </div>
           ))
         ) : comments.length > 0 ? (
-          comments.map((comment, index) => (
-            <React.Fragment key={comment.id}>
-              <div className="flex items-start gap-4">
-                <Avatar>
-                  <AvatarImage src={comment.photoURL || undefined} />
-                  <AvatarFallback>{getInitials(comment.displayName)}</AvatarFallback>
-                </Avatar>
-                <div className="flex-1">
-                  <div className="flex items-center gap-2">
-                    <p className="font-semibold">{comment.displayName}</p>
-                    <p className="text-xs text-muted-foreground">
-                      {formatDistanceToNow(comment.createdAt.toDate(), { addSuffix: true })}
-                    </p>
-                  </div>
-                  <p className="text-sm text-foreground/90 mt-1">{comment.text}</p>
+          comments.map((comment) => (
+            <div key={comment.id} className="flex items-start gap-4">
+              <Avatar className="h-10 w-10">
+                <AvatarImage src={comment.photoURL || undefined} />
+                <AvatarFallback>{getInitials(comment.displayName)}</AvatarFallback>
+              </Avatar>
+              <div className="flex-1">
+                <div>
+                  <span className="font-semibold text-sm">{comment.displayName}</span>
+                  <span className="ml-2 text-sm text-foreground/90">{comment.text}</span>
+                </div>
+                <div className="flex items-center gap-4 text-xs text-muted-foreground mt-1">
+                  <span>{formatTime(comment.createdAt.toDate())}</span>
+                  <button className='font-semibold'>Reply</button>
                 </div>
               </div>
-              {index < comments.length - 1 && <Separator />}
-            </React.Fragment>
+              <Button variant="ghost" size="icon" className="h-8 w-8 self-center">
+                <Heart className="h-4 w-4" />
+              </Button>
+            </div>
           ))
         ) : (
           <div className="text-center py-8">
