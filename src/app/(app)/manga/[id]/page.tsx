@@ -349,14 +349,12 @@ export default function MangaDetailPage() {
                             ) : (
                                 <>
                                     {firstChapterId && (
-                                        <Button asChild size="lg">
-                                            <Link href={`/manga/${mangaId}/chapter/${firstChapterId}`}>
-                                                <>
-                                                    <BookOpen className="mr-2 h-5 w-5" />
-                                                    <span>Read First Chapter</span>
-                                                </>
-                                            </Link>
-                                        </Button>
+                                        <Link href={`/manga/${mangaId}/chapter/${firstChapterId}`} passHref>
+                                            <Button size="lg">
+                                                <BookOpen className="mr-2 h-5 w-5" />
+                                                <span>Read First Chapter</span>
+                                            </Button>
+                                        </Link>
                                     )}
                                     <Button 
                                         variant={isSubscribed ? 'secondary' : 'outline'}
@@ -427,7 +425,5 @@ export default function MangaDetailPage() {
     </div>
   );
 }
-
-    
 
     
