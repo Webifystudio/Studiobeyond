@@ -351,8 +351,10 @@ export default function MangaDetailPage() {
                                     {firstChapterId && (
                                         <Button asChild size="lg">
                                             <Link href={`/manga/${mangaId}/chapter/${firstChapterId}`}>
-                                                <BookOpen className="mr-2 h-5 w-5" />
-                                                <span>Read First Chapter</span>
+                                                <>
+                                                    <BookOpen className="mr-2 h-5 w-5" />
+                                                    <span>Read First Chapter</span>
+                                                </>
                                             </Link>
                                         </Button>
                                     )}
@@ -425,5 +427,7 @@ export default function MangaDetailPage() {
     </div>
   );
 }
+
+    
 
     
