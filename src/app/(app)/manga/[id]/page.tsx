@@ -15,6 +15,7 @@ import { getCategories, type Category } from '@/lib/firebase/categories';
 import { useUserAuth } from '@/context/auth-context';
 import { useToast } from '@/hooks/use-toast';
 import { addLike, removeLike, hasUserLikedManga, getLikeCountForManga } from '@/lib/firebase/likes';
+import { addOrUpdateRating, getUserRatingForManga, getAverageRatingForManga } from '@/lib/firebase/ratings';
 import CommentsSection from '@/components/comments-section';
 
 export default function MangaDetailPage() {
@@ -28,25 +29,36 @@ export default function MangaDetailPage() {
   const [chapters, setChapters] = useState<Chapter[]>([]);
   const [categories, setCategories] = useState<Category[]>([]);
   const [loading, setLoading] = useState(true);
+  
   const [isLiked, setIsLiked] = useState(false);
   const [likeCount, setLikeCount] = useState(0);
   const [likeLoading, setLikeLoading] = useState(false);
 
-  const fetchLikeStatus = useCallback(async () => {
-    if (user && mangaId) {
-      setLikeLoading(true);
-      const liked = await hasUserLikedManga(mangaId, user.uid);
-      setIsLiked(liked);
-      setLikeLoading(false);
-    }
-  }, [user, mangaId]);
+  const [userRating, setUserRating] = useState<number | null>(null);
+  const [avgRating, setAvgRating] = useState({ average: 0, count: 0 });
+  const [ratingLoading, setRatingLoading] = useState(false);
 
-  const fetchLikeCount = useCallback(async () => {
+  const fetchLikeData = useCallback(async () => {
     if (mangaId) {
+      if (user) {
+        const liked = await hasUserLikedManga(mangaId, user.uid);
+        setIsLiked(liked);
+      }
       const count = await getLikeCountForManga(mangaId);
       setLikeCount(count);
     }
-  }, [mangaId]);
+  }, [mangaId, user]);
+
+  const fetchRatingData = useCallback(async () => {
+    if (mangaId) {
+      if (user) {
+        const rating = await getUserRatingForManga(mangaId, user.uid);
+        setUserRating(rating);
+      }
+      const avg = await getAverageRatingForManga(mangaId);
+      setAvgRating(avg);
+    }
+  }, [mangaId, user]);
 
   useEffect(() => {
     if (!mangaId) return;
@@ -83,6 +95,10 @@ export default function MangaDetailPage() {
         setManga(mangaData);
         setChapters(chaptersData);
         setCategories(categoriesData);
+
+        // Set initial rating from fetched manga data
+        setAvgRating({ average: mangaData.averageRating || 0, count: mangaData.ratingCount || 0 });
+
       } catch (error) {
         console.error('Error fetching manga details:', error);
       } finally {
@@ -91,12 +107,9 @@ export default function MangaDetailPage() {
     };
 
     fetchData();
-    fetchLikeCount();
-  }, [mangaId, router, fetchLikeCount]);
-
-  useEffect(() => {
-    fetchLikeStatus();
-  }, [user, fetchLikeStatus]);
+    fetchLikeData();
+    fetchRatingData();
+  }, [mangaId, router, fetchLikeData, fetchRatingData]);
 
   const handleLike = async () => {
     if (!user) {
@@ -129,6 +142,39 @@ export default function MangaDetailPage() {
       setLikeLoading(false);
     }
   }
+
+  const handleRating = async (newRating: number) => {
+    if (!user) {
+      toast({
+        title: 'Authentication Required',
+        description: 'You must be logged in to rate a manga.',
+        variant: 'destructive'
+      });
+      return;
+    }
+    setRatingLoading(true);
+    try {
+      await addOrUpdateRating(mangaId, user.uid, newRating);
+      setUserRating(newRating);
+      // Refetch average rating to show updated value
+      const updatedAvg = await getAverageRatingForManga(mangaId);
+      setAvgRating(updatedAvg);
+      toast({
+        title: 'Rating Submitted',
+        description: `You rated this manga ${newRating} star(s).`
+      })
+    } catch (error) {
+       console.error('Error submitting rating:', error);
+       toast({
+        title: 'Error',
+        description: 'There was an issue submitting your rating.',
+        variant: 'destructive'
+      });
+    } finally {
+      setRatingLoading(false);
+    }
+  }
+
 
   const getCategoryNames = (categoryIds: string[]) => {
     if (!categoryIds || !categories) return [];
@@ -212,11 +258,11 @@ export default function MangaDetailPage() {
                         </h1>
                         
                         <div className="flex flex-wrap items-center justify-center md:justify-start gap-x-6 gap-y-2 text-sm text-foreground/80">
-                             <div className="flex items-center gap-1.5" title="Rating">
+                            <div className="flex items-center gap-1.5" title="Average Rating">
                                 <Star className="w-4 h-4 text-yellow-400" />
-                                <span>4.9</span>
+                                <span>{avgRating.average.toFixed(1)} ({avgRating.count})</span>
                             </div>
-                             <div className="flex items-center gap-1.5" title="Views">
+                            <div className="flex items-center gap-1.5" title="Views">
                                 <Eye className="w-4 h-4" />
                                 <span>{formatViews(manga.viewCount)}</span>
                             </div>
@@ -255,6 +301,23 @@ export default function MangaDetailPage() {
                     </div>
                 </div>
             </div>
+        </div>
+        
+        {/* Rating Section */}
+        <div className="container mx-auto px-4 py-8">
+            <h2 className="text-2xl font-bold mb-4">Rate this Manga</h2>
+            <div className="flex items-center gap-2">
+                {[1, 2, 3, 4, 5].map((star) => (
+                    <button key={star} onClick={() => handleRating(star)} disabled={ratingLoading}>
+                        <Star 
+                            className="w-8 h-8 transition-colors"
+                            fill={star <= (userRating || 0) ? 'hsl(var(--primary))' : 'none'}
+                            color={star <= (userRating || 0) ? 'hsl(var(--primary))' : 'currentColor'}
+                        />
+                    </button>
+                ))}
+            </div>
+            {userRating && <p className="text-sm text-muted-foreground mt-2">You rated this {userRating} star(s).</p>}
         </div>
 
         {/* Chapters Section */}

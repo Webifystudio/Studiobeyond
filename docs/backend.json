@@ -120,6 +120,14 @@
           "type": "number",
           "description": "The number of times the manga has been viewed."
         },
+        "averageRating": {
+          "type": "number",
+          "description": "The average user rating for the manga."
+        },
+        "ratingCount": {
+          "type": "number",
+          "description": "The total number of ratings for the manga."
+        },
         "createdAt": {
           "type": "string",
           "format": "date-time",
@@ -196,6 +204,25 @@
       },
       "required": ["userId", "text", "createdAt"]
     },
+    "rating": {
+      "title": "Rating",
+      "description": "Represents a user's rating on a manga.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "rating": {
+            "type": "number",
+            "description": "A rating from 1 to 5."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "rating", "createdAt"]
+    },
     "userProfile": {
       "title": "User Profile",
       "description": "Public profile information for a user.",
@@ -264,6 +291,12 @@
         "$ref": "#/entities/comment"
       },
       "description": "Stores comments for a specific manga."
+    },
+    "/mangas/{mangaId}/ratings/{userId}": {
+      "schema": {
+        "$ref": "#/entities/rating"
+      },
+      "description": "Stores user ratings for a manga. The document ID is the user ID."
     },
     "/users/{userId}": {
       "schema": {

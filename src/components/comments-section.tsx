@@ -9,6 +9,7 @@ import { Button } from '@/components/ui/button';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Skeleton } from '@/components/ui/skeleton';
 import { formatDistanceToNow } from 'date-fns';
+import { Separator } from './ui/separator';
 
 interface CommentsSectionProps {
   mangaId: string;
@@ -62,29 +63,35 @@ export default function CommentsSection({ mangaId }: CommentsSectionProps) {
   }
 
   return (
-    <div className="space-y-6">
-      <h2 className="text-2xl font-bold">Comments</h2>
+    <div className="space-y-8">
+      <h2 className="text-2xl font-bold">Comments ({comments.length})</h2>
       
       {user ? (
-        <div className="flex flex-col gap-2">
-          <Textarea
-            value={newComment}
-            onChange={(e) => setNewComment(e.target.value)}
-            placeholder="Write a comment..."
-            className="w-full"
-            rows={3}
-          />
+        <div className="flex flex-col gap-4">
+          <div className="flex gap-4">
+            <Avatar>
+                <AvatarImage src={user.photoURL || undefined} />
+                <AvatarFallback>{getInitials(user.displayName || user.email || '')}</AvatarFallback>
+            </Avatar>
+            <Textarea
+              value={newComment}
+              onChange={(e) => setNewComment(e.target.value)}
+              placeholder="Write a comment..."
+              className="w-full"
+              rows={3}
+            />
+          </div>
           <Button onClick={handleSubmitComment} disabled={submitting || !newComment.trim()} className="self-end">
             {submitting ? 'Submitting...' : 'Submit Comment'}
           </Button>
         </div>
       ) : (
-        <div className="text-center py-4 border rounded-lg">
+        <div className="text-center py-4 border rounded-lg bg-muted/50">
           <p className="text-muted-foreground">You must be logged in to leave a comment.</p>
         </div>
       )}
 
-      <div className="space-y-4">
+      <div className="space-y-6">
         {loading ? (
           Array.from({ length: 3 }).map((_, i) => (
             <div key={i} className="flex gap-3">
@@ -96,22 +103,25 @@ export default function CommentsSection({ mangaId }: CommentsSectionProps) {
             </div>
           ))
         ) : comments.length > 0 ? (
-          comments.map(comment => (
-            <div key={comment.id} className="flex items-start gap-4">
-              <Avatar>
-                <AvatarImage src={comment.photoURL || undefined} />
-                <AvatarFallback>{getInitials(comment.displayName)}</AvatarFallback>
-              </Avatar>
-              <div className="flex-1">
-                <div className="flex items-center gap-2">
-                  <p className="font-semibold">{comment.displayName}</p>
-                  <p className="text-xs text-muted-foreground">
-                    {formatDistanceToNow(comment.createdAt.toDate(), { addSuffix: true })}
-                  </p>
+          comments.map((comment, index) => (
+            <React.Fragment key={comment.id}>
+              <div className="flex items-start gap-4">
+                <Avatar>
+                  <AvatarImage src={comment.photoURL || undefined} />
+                  <AvatarFallback>{getInitials(comment.displayName)}</AvatarFallback>
+                </Avatar>
+                <div className="flex-1">
+                  <div className="flex items-center gap-2">
+                    <p className="font-semibold">{comment.displayName}</p>
+                    <p className="text-xs text-muted-foreground">
+                      {formatDistanceToNow(comment.createdAt.toDate(), { addSuffix: true })}
+                    </p>
+                  </div>
+                  <p className="text-sm text-foreground/90 mt-1">{comment.text}</p>
                 </div>
-                <p className="text-sm text-foreground/90">{comment.text}</p>
               </div>
-            </div>
+              {index < comments.length - 1 && <Separator />}
+            </React.Fragment>
           ))
         ) : (
           <div className="text-center py-8">

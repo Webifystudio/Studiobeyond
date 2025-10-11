@@ -28,6 +28,8 @@ export interface MangaData {
   coverImageUrl: string;
   categoryIds: string[];
   viewCount?: number;
+  averageRating?: number;
+  ratingCount?: number;
 }
 
 export interface Manga extends MangaData {
@@ -36,11 +38,13 @@ export interface Manga extends MangaData {
 }
 
 // Add a new manga
-export const addManga = async (mangaData: Omit<MangaData, 'viewCount'>) => {
+export const addManga = async (mangaData: Omit<MangaData, 'viewCount' | 'averageRating' | 'ratingCount'>) => {
   try {
     const docRef = await addDoc(mangasCollection, {
       ...mangaData,
       viewCount: 0,
+      averageRating: 0,
+      ratingCount: 0,
       createdAt: serverTimestamp(),
     });
     return docRef.id;
