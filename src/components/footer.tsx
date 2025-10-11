@@ -22,7 +22,7 @@ export default function Footer() {
   return (
     <footer
       className="relative bg-cover bg-center bg-no-repeat text-white"
-      style={{ backgroundImage: "url('https://i.ibb.co/qYNQbj4/images-1.jpg')" }}
+      style={{ backgroundImage: "url('https://i.ibb.co/xqyphWq9/images-1.jpg')" }}
     >
       <div className="absolute inset-0 bg-black/70" />
       <div className="relative container mx-auto px-4 py-8">
