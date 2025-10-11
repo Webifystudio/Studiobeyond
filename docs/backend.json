@@ -240,6 +240,21 @@
         }
       },
       "required": ["displayName"]
+    },
+    "subscription": {
+      "title": "Subscription",
+      "description": "Represents a user's subscription to a manga for notifications.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "createdAt"]
     }
   },
   "auth": {
@@ -302,6 +317,12 @@
       },
       "description": "Stores user ratings for a manga. The document ID is the user ID."
     },
+    "/mangas/{mangaId}/subscriptions/{userId}": {
+      "schema": {
+        "$ref": "#/entities/subscription"
+      },
+      "description": "Stores user subscriptions for manga notifications. The document ID is the user ID."
+    },
     "/users/{userId}": {
       "schema": {
         "$ref": "#/entities/userProfile"
@@ -310,5 +331,3 @@
     }
   }
 }
-
-    

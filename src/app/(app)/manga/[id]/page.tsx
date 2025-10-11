@@ -9,13 +9,14 @@ import { getManga, incrementMangaViewCount, type Manga } from '@/lib/firebase/ma
 import { getChaptersForManga, type Chapter } from '@/lib/firebase/chapters';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Button } from '@/components/ui/button';
-import { BookOpen, Star, Eye, ThumbsUp, Download } from 'lucide-react';
+import { BookOpen, Star, Eye, ThumbsUp, Download, Bell } from 'lucide-react';
 import { Badge } from '@/components/ui/badge';
 import { getCategories, type Category } from '@/lib/firebase/categories';
 import { useUserAuth } from '@/context/auth-context';
 import { useToast } from '@/hooks/use-toast';
 import { addLike, removeLike, hasUserLikedManga, getLikeCountForManga } from '@/lib/firebase/likes';
 import { addOrUpdateRating, getUserRatingForManga, getAverageRatingForManga } from '@/lib/firebase/ratings';
+import { addSubscription, removeSubscription, hasUserSubscribed } from '@/lib/firebase/subscriptions';
 import CommentsSection from '@/components/comments-section';
 
 export default function MangaDetailPage() {
@@ -38,12 +39,15 @@ export default function MangaDetailPage() {
   const [avgRating, setAvgRating] = useState({ average: 0, count: 0 });
   const [ratingLoading, setRatingLoading] = useState(false);
 
+  const [isSubscribed, setIsSubscribed] = useState(false);
+  const [subscriptionLoading, setSubscriptionLoading] = useState(false);
+
   const fetchLikeData = useCallback(async () => {
+    if (mangaId && user) {
+      const liked = await hasUserLikedManga(mangaId, user.uid);
+      setIsLiked(liked);
+    }
     if (mangaId) {
-      if (user) {
-        const liked = await hasUserLikedManga(mangaId, user.uid);
-        setIsLiked(liked);
-      }
       const count = await getLikeCountForManga(mangaId);
       setLikeCount(count);
     }
@@ -57,6 +61,13 @@ export default function MangaDetailPage() {
       }
       const avg = await getAverageRatingForManga(mangaId);
       setAvgRating(avg);
+    }
+  }, [mangaId, user]);
+  
+  const fetchSubscriptionData = useCallback(async () => {
+    if (mangaId && user) {
+        const subscribed = await hasUserSubscribed(mangaId, user.uid);
+        setIsSubscribed(subscribed);
     }
   }, [mangaId, user]);
 
@@ -109,7 +120,8 @@ export default function MangaDetailPage() {
     fetchData();
     fetchLikeData();
     fetchRatingData();
-  }, [mangaId, router, fetchLikeData, fetchRatingData]);
+    fetchSubscriptionData();
+  }, [mangaId, router, fetchLikeData, fetchRatingData, fetchSubscriptionData]);
 
   const handleLike = async () => {
     if (!user) {
@@ -174,6 +186,44 @@ export default function MangaDetailPage() {
       setRatingLoading(false);
     }
   }
+  
+  const handleSubscription = async () => {
+    if (!user) {
+        toast({
+            title: 'Authentication Required',
+            description: 'You must be logged in to subscribe.',
+            variant: 'destructive'
+        });
+        return;
+    }
+    setSubscriptionLoading(true);
+    try {
+        if (isSubscribed) {
+            await removeSubscription(mangaId, user.uid);
+            setIsSubscribed(false);
+            toast({
+                title: 'Unsubscribed',
+                description: `You will no longer receive notifications for ${manga?.title}.`
+            });
+        } else {
+            await addSubscription(mangaId, user.uid);
+            setIsSubscribed(true);
+            toast({
+                title: 'Subscribed!',
+                description: `You'll be notified at ${user.email} when new chapters are released.`
+            });
+        }
+    } catch (error) {
+        console.error('Error updating subscription', error);
+        toast({
+            title: 'Error',
+            description: 'There was an issue with your subscription.',
+            variant: 'destructive'
+        });
+    } finally {
+        setSubscriptionLoading(false);
+    }
+  };
 
 
   const getCategoryNames = (categoryIds: string[]) => {
@@ -297,6 +347,15 @@ export default function MangaDetailPage() {
                                     </Button>
                                 </Link>
                             )}
+                            <Button 
+                                variant={isSubscribed ? 'secondary' : 'outline'}
+                                size="lg" 
+                                onClick={handleSubscription}
+                                loading={subscriptionLoading}
+                            >
+                                <Bell className="mr-2 h-5 w-5" />
+                                {isSubscribed ? 'Subscribed' : 'Subscribe'}
+                            </Button>
                          </div>
                     </div>
                 </div>
