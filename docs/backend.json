@@ -132,6 +132,10 @@
           "type": "string",
           "format": "date-time",
           "description": "The date and time the manga was added."
+        },
+        "horizontalReadingEnabled": {
+            "type": "boolean",
+            "description": "Whether horizontal reading mode is enabled for this manga."
         }
       },
       "required": [
@@ -306,3 +310,5 @@
     }
   }
 }
+
+    

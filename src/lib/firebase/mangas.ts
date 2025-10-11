@@ -30,6 +30,7 @@ export interface MangaData {
   viewCount?: number;
   averageRating?: number;
   ratingCount?: number;
+  horizontalReadingEnabled?: boolean;
 }
 
 export interface Manga extends MangaData {
@@ -38,13 +39,14 @@ export interface Manga extends MangaData {
 }
 
 // Add a new manga
-export const addManga = async (mangaData: Omit<MangaData, 'viewCount' | 'averageRating' | 'ratingCount'>) => {
+export const addManga = async (mangaData: Omit<MangaData, 'viewCount' | 'averageRating' | 'ratingCount' | 'horizontalReadingEnabled'>) => {
   try {
     const docRef = await addDoc(mangasCollection, {
       ...mangaData,
       viewCount: 0,
       averageRating: 0,
       ratingCount: 0,
+      horizontalReadingEnabled: false,
       createdAt: serverTimestamp(),
     });
     return docRef.id;
@@ -121,3 +123,5 @@ export const deleteManga = async (id: string) => {
     throw new Error('Failed to delete manga');
   }
 };
+
+    

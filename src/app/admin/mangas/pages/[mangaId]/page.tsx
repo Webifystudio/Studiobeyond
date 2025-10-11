@@ -7,7 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Button } from '@/components/ui/button';
 import { Skeleton } from '@/components/ui/skeleton';
 import { useToast } from '@/hooks/use-toast';
-import { getManga, type Manga } from '@/lib/firebase/mangas';
+import { getManga, updateManga, type Manga } from '@/lib/firebase/mangas';
 import { getChaptersForManga, addChapter, type Chapter } from '@/lib/firebase/chapters';
 import { PlusCircle, FileImage, BookOpen } from 'lucide-react';
 import Image from 'next/image';
@@ -22,6 +22,7 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
+import { Switch } from '@/components/ui/switch';
 import UploadChapterDialog from '@/components/admin/upload-chapter-dialog';
 
 export default function ManageMangaPages() {
@@ -89,6 +90,26 @@ export default function ManageMangaPages() {
     }
   };
 
+  const handleHorizontalReadingToggle = async (checked: boolean) => {
+    if (!manga) return;
+
+    try {
+      await updateManga(manga.id, { horizontalReadingEnabled: checked });
+      setManga(prev => prev ? { ...prev, horizontalReadingEnabled: checked } : null);
+      toast({
+        title: 'Setting Updated',
+        description: `Horizontal reading has been ${checked ? 'enabled' : 'disabled'}.`
+      });
+    } catch (error) {
+      console.error('Error updating horizontal reading setting:', error);
+      toast({
+        variant: 'destructive',
+        title: 'Error',
+        description: 'Failed to update setting.'
+      });
+    }
+  };
+
   const openUploadDialog = (chapter: Chapter) => {
     setSelectedChapter(chapter);
     setIsUploadDialogOpen(true);
@@ -98,7 +119,7 @@ export default function ManageMangaPages() {
     <div className="space-y-6">
       <Card>
         <CardHeader>
-          <CardTitle>Manage Chapters</CardTitle>
+          <CardTitle>Manage Chapters & Settings</CardTitle>
           <CardDescription>Add, view, and manage chapters and pages for the selected manga.</CardDescription>
         </CardHeader>
         <CardContent>
@@ -127,6 +148,14 @@ export default function ManageMangaPages() {
                 <h2 className="text-2xl font-bold">{manga.title}</h2>
                 <p className="text-sm text-muted-foreground">by {manga.author}</p>
                 <p className="mt-2 text-sm">{manga.description}</p>
+                <div className="mt-4 flex items-center space-x-2">
+                  <Switch
+                    id="horizontal-reading"
+                    checked={manga.horizontalReadingEnabled || false}
+                    onCheckedChange={handleHorizontalReadingToggle}
+                  />
+                  <Label htmlFor="horizontal-reading">Allow Horizontal Reading</Label>
+                </div>
               </div>
             </div>
           ) : null}
@@ -226,3 +255,5 @@ export default function ManageMangaPages() {
     </div>
   );
 }
+
+    
