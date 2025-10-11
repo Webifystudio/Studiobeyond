@@ -1,3 +1,4 @@
+'use client';
 
 import type { Metadata } from 'next';
 import { ThemeProvider } from '@/components/theme-provider';
@@ -16,16 +17,18 @@ const poppins = Poppins({
   variable: '--font-poppins',
 });
 
-export const metadata: Metadata = {
-  title: 'Vivid',
-  description: 'Your next-generation streaming experience.',
-};
+// Metadata can still be defined in a client component layout
+// export const metadata: Metadata = {
+//   title: 'Vivid',
+//   description: 'Your next-generation streaming experience.',
+// };
 
 export default function RootLayout({
   children,
 }: Readonly<{
   children: React.ReactNode;
 }>) {
+
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={cn('font-body antialiased', poppins.variable)}>
