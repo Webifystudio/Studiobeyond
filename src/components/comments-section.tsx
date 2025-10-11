@@ -46,7 +46,7 @@ export default function CommentsSection({ mangaId }: CommentsSectionProps) {
       await addComment(mangaId, {
         userId: user.uid,
         text: newComment,
-        displayName: user.displayName || user.email?.split('@')[0] || 'Anonymous',
+        displayName: user.displayName || 'Anonymous',
         photoURL: user.photoURL,
       });
       setNewComment('');
@@ -88,7 +88,7 @@ export default function CommentsSection({ mangaId }: CommentsSectionProps) {
           <div className="flex items-start gap-4">
             <Avatar>
                 <AvatarImage src={user.photoURL || undefined} />
-                <AvatarFallback>{getInitials(user.displayName || user.email || '')}</AvatarFallback>
+                <AvatarFallback>{getInitials(user.displayName || '')}</AvatarFallback>
             </Avatar>
             <div className='w-full space-y-2'>
               <Textarea

@@ -9,30 +9,45 @@ import {
   signInWithEmailAndPassword, 
   createUserWithEmailAndPassword,
   signOut as firebaseSignOut, 
+  updateProfile,
   User 
 } from 'firebase/auth';
 import { initializeFirebase } from '@/firebase';
-import { createUserProfile } from '@/lib/firebase/users';
+import { createUserProfile, getUserProfile, type UserProfile } from '@/lib/firebase/users';
+
+interface AppUser extends User {
+    displayName: string;
+    photoURL: string | null;
+}
 
 interface UserAuthContextType {
-  user: User | null;
+  user: AppUser | null;
   loading: boolean;
   signIn: (email: string, pass: string) => Promise<void>;
-  signUp: (email: string, pass: string) => Promise<void>;
+  signUp: (email: string, pass: string, displayName: string) => Promise<void>;
   signOut: () => void;
 }
 
 const UserAuthContext = createContext<UserAuthContextType | undefined>(undefined);
 
 export const UserAuthProvider = ({ children }: { children: ReactNode }) => {
-  const [user, setUser] = useState<User | null>(null);
+  const [user, setUser] = useState<AppUser | null>(null);
   const [loading, setLoading] = useState(true);
   const router = useRouter();
   const { auth } = initializeFirebase();
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (currentUser) => {
-      setUser(currentUser);
+    const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
+      if (currentUser) {
+          const profile = await getUserProfile(currentUser.uid);
+          setUser({
+              ...currentUser,
+              displayName: profile?.displayName || currentUser.displayName || '',
+              photoURL: profile?.photoURL || currentUser.photoURL || null
+          } as AppUser);
+      } else {
+          setUser(null);
+      }
       setLoading(false);
     });
 
@@ -42,21 +57,27 @@ export const UserAuthProvider = ({ children }: { children: ReactNode }) => {
   const signIn = async (email: string, pass: string) => {
     setLoading(true);
     await signInWithEmailAndPassword(auth, email, pass);
+    // onAuthStateChanged will handle the rest
     setLoading(false);
   };
 
-  const signUp = async (email: string, pass: string) => {
+  const signUp = async (email: string, pass: string, displayName: string) => {
     setLoading(true);
     const userCredential = await createUserWithEmailAndPassword(auth, email, pass);
     const newUser = userCredential.user;
+    
     if (newUser) {
-      await createUserProfile({
+      await updateProfile(newUser, { displayName });
+
+      const profileData: UserProfile = {
         uid: newUser.uid,
         email: newUser.email,
-        displayName: newUser.email?.split('@')[0] || 'New User',
+        displayName: displayName,
         photoURL: newUser.photoURL
-      });
+      };
+      await createUserProfile(profileData);
     }
+    // onAuthStateChanged will set the user state
     setLoading(false);
   };
 

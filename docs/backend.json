@@ -201,12 +201,18 @@
         "text": {
           "type": "string"
         },
+        "displayName": {
+          "type": "string"
+        },
+        "photoURL": {
+          "type": "string"
+        },
         "createdAt": {
           "type": "string",
           "format": "date-time"
         }
       },
-      "required": ["userId", "text", "createdAt"]
+      "required": ["userId", "text", "createdAt", "displayName"]
     },
     "rating": {
       "title": "Rating",
@@ -235,11 +241,15 @@
         "displayName": {
           "type": "string"
         },
+        "email": {
+          "type": "string",
+          "format": "email"
+        },
         "photoURL": {
           "type": "string"
         }
       },
-      "required": ["displayName"]
+      "required": ["displayName", "email"]
     },
     "subscription": {
       "title": "Subscription",
