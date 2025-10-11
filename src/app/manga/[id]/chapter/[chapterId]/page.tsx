@@ -162,7 +162,7 @@ export default function ChapterReaderPage() {
   }
 
   return (
-    <div className="bg-black min-h-screen -mx-8 -my-16 text-white" onClick={toggleUi}>
+    <div className="bg-black min-h-screen text-white" onClick={toggleUi}>
         <div 
           className={cn(
             "fixed inset-x-0 top-0 z-50 p-2 transition-opacity duration-300 ease-in-out",
