@@ -22,6 +22,17 @@
         "imgbb": { "type": "string", "description": "API key for the imgbb.com image hosting service." }
       }
     },
+    "socialLinks": {
+      "title": "Social Links",
+      "description": "Stores URLs for social media profiles.",
+      "type": "object",
+      "properties": {
+        "youtube": { "type": "string", "format": "uri" },
+        "instagram": { "type": "string", "format": "uri" },
+        "discord": { "type": "string", "format": "uri" },
+        "linkedin": { "type": "string", "format": "uri" }
+      }
+    },
     "maintenanceStatus": {
       "title": "Maintenance Status",
       "description": "Configuration for website maintenance mode.",
@@ -151,6 +162,7 @@
   "firestore": {
     "/sliders/{sliderId}": { "schema": { "$ref": "#/entities/slider" }, "description": "Stores individual slider items." },
     "/config/apiKeys": { "schema": { "$ref": "#/entities/apiKey" }, "description": "A single document to store API keys for various services." },
+    "/config/socials": { "schema": { "$ref": "#/entities/socialLinks" }, "description": "A single document to store social media links." },
     "/config/maintenance": { "schema": { "$ref": "#/entities/maintenanceStatus" }, "description": "A single document to store website maintenance status." },
     "/categories/{categoryId}": { "schema": { "$ref": "#/entities/category" }, "description": "Stores content categories." },
     "/mangas/{mangaId}": { "schema": { "$ref": "#/entities/manga" }, "description": "Stores manga series details." },

@@ -36,3 +36,5 @@ export { default as ArrowUp } from './arrow-up';
 export { default as FileText } from './file-text';
 export { default as Sun } from './sun';
 export { default as Moon } from './moon';
+export { default as Youtube } from './youtube';
+export { default as Discord } from './discord';
