@@ -5,7 +5,7 @@ import React, { useState, useEffect, useCallback } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
-import { getManga, type Manga } from '@/lib/firebase/mangas';
+import { getManga, incrementMangaViewCount, type Manga } from '@/lib/firebase/mangas';
 import { getChaptersForManga, type Chapter } from '@/lib/firebase/chapters';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Button } from '@/components/ui/button';
@@ -46,6 +46,21 @@ export default function MangaDetailPage() {
       const count = await getLikeCountForManga(mangaId);
       setLikeCount(count);
     }
+  }, [mangaId]);
+
+  useEffect(() => {
+    if (!mangaId) return;
+
+    const recordView = async () => {
+      const viewedMangasStr = localStorage.getItem('viewedMangas');
+      const viewedMangas = viewedMangasStr ? JSON.parse(viewedMangasStr) : [];
+      if (!viewedMangas.includes(mangaId)) {
+        await incrementMangaViewCount(mangaId);
+        viewedMangas.push(mangaId);
+        localStorage.setItem('viewedMangas', JSON.stringify(viewedMangas));
+      }
+    };
+    recordView();
   }, [mangaId]);
 
   useEffect(() => {
@@ -118,6 +133,12 @@ export default function MangaDetailPage() {
   const getCategoryNames = (categoryIds: string[]) => {
     if (!categoryIds || !categories) return [];
     return categoryIds.map(id => categories.find(cat => cat.id === id)?.name).filter(Boolean) as string[];
+  };
+
+  const formatViews = (views: number = 0) => {
+    if (views >= 1000000) return `${(views / 1000000).toFixed(1)}M`;
+    if (views >= 1000) return `${(views / 1000).toFixed(1)}K`;
+    return views.toString();
   };
 
   if (loading) {
@@ -197,7 +218,7 @@ export default function MangaDetailPage() {
                             </div>
                              <div className="flex items-center gap-1.5" title="Views">
                                 <Eye className="w-4 h-4" />
-                                <span>5.2M</span>
+                                <span>{formatViews(manga.viewCount)}</span>
                             </div>
                             <Button variant="ghost" size="sm" onClick={handleLike} disabled={likeLoading} className="flex items-center gap-1.5 px-2" title="Likes">
                                 <ThumbsUp className="w-4 h-4" color={isLiked ? 'hsl(var(--primary))' : 'currentColor'}/>

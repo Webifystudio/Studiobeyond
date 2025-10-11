@@ -14,6 +14,7 @@ import {
   query,
   orderBy,
   Timestamp,
+  increment,
 } from 'firebase/firestore';
 
 const { firestore } = initializeFirebase();
@@ -26,6 +27,7 @@ export interface MangaData {
   language: string;
   coverImageUrl: string;
   categoryIds: string[];
+  viewCount?: number;
 }
 
 export interface Manga extends MangaData {
@@ -34,16 +36,30 @@ export interface Manga extends MangaData {
 }
 
 // Add a new manga
-export const addManga = async (mangaData: MangaData) => {
+export const addManga = async (mangaData: Omit<MangaData, 'viewCount'>) => {
   try {
     const docRef = await addDoc(mangasCollection, {
       ...mangaData,
+      viewCount: 0,
       createdAt: serverTimestamp(),
     });
     return docRef.id;
   } catch (error) {
     console.error('Error adding manga: ', error);
     throw new Error('Failed to add manga');
+  }
+};
+
+// Increment manga view count
+export const incrementMangaViewCount = async (mangaId: string) => {
+  try {
+    const docRef = doc(firestore, 'mangas', mangaId);
+    await updateDoc(docRef, {
+      viewCount: increment(1),
+    });
+  } catch (error) {
+    console.error('Error incrementing view count:', error);
+    // We don't throw an error here to prevent blocking UI for non-critical failures
   }
 };
 

@@ -116,6 +116,10 @@
           },
           "description": "An array of category IDs this manga belongs to."
         },
+        "viewCount": {
+          "type": "number",
+          "description": "The number of times the manga has been viewed."
+        },
         "createdAt": {
           "type": "string",
           "format": "date-time",
