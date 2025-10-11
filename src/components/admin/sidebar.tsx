@@ -37,6 +37,11 @@ const menuItems = [
         { label: 'Pages', href: '/admin/mangas/pages' },
     ]
   },
+  {
+    icon: Users,
+    label: 'Subscribers',
+    href: '/admin/subscribers'
+  },
   { 
     icon: Users, 
     label: 'Roles',

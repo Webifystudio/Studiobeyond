@@ -7,6 +7,8 @@ import {
   setDoc,
   deleteDoc,
   getDoc,
+  getDocs,
+  collection,
   serverTimestamp,
 } from 'firebase/firestore';
 
@@ -45,3 +47,14 @@ export const hasUserSubscribed = async (mangaId: string, userId: string): Promis
     return false;
   }
 };
+
+export const getSubscribersForManga = async (mangaId: string): Promise<string[]> => {
+    try {
+        const subscribersCollection = collection(firestore, 'mangas', mangaId, 'subscriptions');
+        const querySnapshot = await getDocs(subscribersCollection);
+        return querySnapshot.docs.map(doc => doc.id);
+    } catch (error) {
+        console.error('Error getting subscribers for manga: ', error);
+        return [];
+    }
+}

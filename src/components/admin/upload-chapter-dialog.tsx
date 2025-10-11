@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState } from 'react';
@@ -18,6 +19,8 @@ import type { Manga } from '@/lib/firebase/mangas';
 import type { Chapter } from '@/lib/firebase/chapters';
 import { updateChapterImages } from '@/lib/firebase/chapters';
 import { ScrollArea } from '../ui/scroll-area';
+import { getSubscribersForManga } from '@/lib/firebase/subscriptions';
+import { getUserProfile } from '@/lib/firebase/users';
 
 interface UploadChapterDialogProps {
   isOpen: boolean;
@@ -59,6 +62,37 @@ export default function UploadChapterDialog({
       );
     }
   };
+
+  const sendNotifications = async () => {
+    try {
+      const subscriberIds = await getSubscribersForManga(manga.id);
+      if (subscriberIds.length === 0) return;
+
+      const subscriberEmails: string[] = [];
+      for (const userId of subscriberIds) {
+        const userProfile = await getUserProfile(userId);
+        if (userProfile?.email) {
+          subscriberEmails.push(userProfile.email);
+        }
+      }
+
+      if (subscriberEmails.length > 0) {
+        await axios.post('/api/send-email', {
+          emails: subscriberEmails,
+          mangaTitle: manga.title,
+          chapterName: chapter.name,
+          mangaUrl: `${window.location.origin}/manga/${manga.id}`
+        });
+      }
+    } catch (error) {
+      console.error('Failed to send notifications:', error);
+      toast({
+        variant: 'destructive',
+        title: 'Notification Error',
+        description: 'Chapter was uploaded, but failed to send notifications.',
+      });
+    }
+  }
 
   const handleUpload = async () => {
     if (files.length === 0) {
@@ -120,6 +154,10 @@ export default function UploadChapterDialog({
         title: 'Upload Successful',
         description: `${uploadedUrls.length} page(s) have been added to ${chapter.name}.`,
       });
+      
+      // Send notifications after successful upload and db update
+      await sendNotifications();
+
       onUploadComplete();
     } catch (error) {
         console.error('Failed to save URLs to Firestore:', error);
