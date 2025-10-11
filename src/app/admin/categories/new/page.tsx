@@ -14,6 +14,7 @@ import { useToast } from '@/hooks/use-toast';
 import { useRouter } from 'next/navigation';
 import axios from 'axios';
 import { addCategory } from '@/lib/firebase/categories';
+import { useAdminAuth } from '@/context/admin-auth-context';
 
 const categoryFormSchema = z.object({
   name: z.string().min(1, 'Category name is required'),
@@ -23,11 +24,18 @@ const categoryFormSchema = z.object({
 type CategoryFormValues = z.infer<typeof categoryFormSchema>;
 
 export default function AddCategoryPage() {
+  const { hasPermission } = useAdminAuth();
+  const router = useRouter();
+
+  if (!hasPermission('canManageCategories')) {
+    router.replace('/admin');
+    return null;
+  }
+
   const [loading, setLoading] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
   const { toast } = useToast();
-  const router = useRouter();
 
   const form = useForm<CategoryFormValues>({
     resolver: zodResolver(categoryFormSchema),

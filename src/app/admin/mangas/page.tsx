@@ -23,8 +23,18 @@ import { useToast } from '@/hooks/use-toast';
 import { getMangas, deleteManga, type Manga } from '@/lib/firebase/mangas';
 import { Pencil, Trash2, PlusCircle } from 'lucide-react';
 import { format } from 'date-fns';
+import { useAdminAuth } from '@/context/admin-auth-context';
+import { useRouter } from 'next/navigation';
 
 export default function MangasListPage() {
+  const { hasPermission } = useAdminAuth();
+  const router = useRouter();
+
+  if (!hasPermission('canManageMangas')) {
+    router.replace('/admin');
+    return null;
+  }
+  
   const [mangas, setMangas] = useState<Manga[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);

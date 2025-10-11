@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useState } from 'react';
@@ -14,6 +15,7 @@ import { addSlider } from '@/lib/firebase/sliders';
 import { useRouter } from 'next/navigation';
 import axios from 'axios';
 import { Progress } from '@/components/ui/progress';
+import { useAdminAuth } from '@/context/admin-auth-context';
 
 const sliderFormSchema = z.object({
   title: z.string().min(1, 'Title is required'),
@@ -25,11 +27,18 @@ const sliderFormSchema = z.object({
 type SliderFormValues = z.infer<typeof sliderFormSchema>;
 
 export default function AddSliderPage() {
+  const { hasPermission } = useAdminAuth();
+  const router = useRouter();
+
+  if (!hasPermission('canManageSliders')) {
+    router.replace('/admin');
+    return null;
+  }
+
   const [loading, setLoading] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
   const { toast } = useToast();
-  const router = useRouter();
   
   const form = useForm<SliderFormValues>({
     resolver: zodResolver(sliderFormSchema),

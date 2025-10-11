@@ -1,3 +1,4 @@
+
 'use client';
 
 import React, { useEffect, useState } from 'react';
@@ -11,8 +12,18 @@ import { Skeleton } from '@/components/ui/skeleton';
 import { getMangas, type Manga } from '@/lib/firebase/mangas';
 import { FileImage, Search } from 'lucide-react';
 import { format } from 'date-fns';
+import { useAdminAuth } from '@/context/admin-auth-context';
+import { useRouter } from 'next/navigation';
 
 export default function MangaPagesListPage() {
+  const { hasPermission } = useAdminAuth();
+  const router = useRouter();
+  
+  if (!hasPermission('canManageMangas')) {
+    router.replace('/admin');
+    return null;
+  }
+  
   const [mangas, setMangas] = useState<Manga[]>([]);
   const [filteredMangas, setFilteredMangas] = useState<Manga[]>([]);
   const [loading, setLoading] = useState(true);

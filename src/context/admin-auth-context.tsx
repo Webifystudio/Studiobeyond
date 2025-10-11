@@ -1,34 +1,49 @@
 
 'use client';
 
-import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import React, { createContext, useContext, useState, useEffect, ReactNode, useCallback } from 'react';
 import { useRouter } from 'next/navigation';
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut as firebaseSignOut, User } from 'firebase/auth';
 import { initializeFirebase } from '@/firebase';
+import { getRole, type RoleData, type PermissionId } from '@/lib/firebase/roles';
 
-const ADMIN_EMAIL = 'clixforbusiness@gmail.com';
+const ADMIN_EMAIL_SUFFIX = '@gmail.com'; // More generic check if needed
 
 interface AdminAuthContextType {
   user: User | null;
   loading: boolean;
+  role: RoleData | null;
   signIn: (email: string, pass: string) => Promise<boolean>;
   signOut: () => void;
+  hasPermission: (permission: PermissionId) => boolean;
 }
 
 const AdminAuthContext = createContext<AdminAuthContextType | undefined>(undefined);
 
 export const AdminAuthProvider = ({ children }: { children: ReactNode }) => {
   const [user, setUser] = useState<User | null>(null);
+  const [role, setRole] = useState<RoleData | null>(null);
   const [loading, setLoading] = useState(true);
   const router = useRouter();
   const { auth } = initializeFirebase();
 
   useEffect(() => {
-    const unsubscribe = onAuthStateChanged(auth, (user) => {
-      if (user && user.email === ADMIN_EMAIL) {
-        setUser(user);
+    const unsubscribe = onAuthStateChanged(auth, async (user) => {
+      if (user) {
+        // Fetch the user's role from Firestore
+        const userRole = await getRole(user.uid);
+        // Only grant access if the user has a role defined.
+        if (userRole) {
+          setUser(user);
+          setRole(userRole);
+        } else {
+          // If no role, treat as unauthorized for the admin panel
+          setUser(null);
+          setRole(null);
+        }
       } else {
         setUser(null);
+        setRole(null);
       }
       setLoading(false);
     });
@@ -38,15 +53,9 @@ export const AdminAuthProvider = ({ children }: { children: ReactNode }) => {
 
   const signIn = async (email: string, pass: string): Promise<boolean> => {
     setLoading(true);
-    if (email.toLowerCase() !== ADMIN_EMAIL) {
-        // This should be handled in the component calling signIn to show an error message.
-        console.error('Invalid credentials. Only the admin can log in.');
-        setLoading(false);
-        return false;
-    }
     try {
       await signInWithEmailAndPassword(auth, email, pass);
-      // onAuthStateChanged will handle setting the user
+      // onAuthStateChanged will handle setting the user and role
       setLoading(false);
       return true;
     } catch (error) {
@@ -60,14 +69,21 @@ export const AdminAuthProvider = ({ children }: { children: ReactNode }) => {
     try {
       await firebaseSignOut(auth);
       setUser(null);
+      setRole(null);
       router.push('/admin/login');
     } catch (error) {
       console.error('Error signing out:', error);
     }
   };
 
+  const hasPermission = useCallback((permission: PermissionId): boolean => {
+    if (!role) return false;
+    if (role.isAdministrator) return true;
+    return role[permission] || false;
+  }, [role]);
+
   return (
-    <AdminAuthContext.Provider value={{ user, loading, signIn, signOut }}>
+    <AdminAuthContext.Provider value={{ user, loading, role, signIn, signOut, hasPermission }}>
       {children}
     </AdminAuthContext.Provider>
   );

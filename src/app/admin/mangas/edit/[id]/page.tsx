@@ -18,6 +18,7 @@ import { useRouter, useParams } from 'next/navigation';
 import axios from 'axios';
 import { getManga, updateManga } from '@/lib/firebase/mangas';
 import { getCategories, type Category } from '@/lib/firebase/categories';
+import { useAdminAuth } from '@/context/admin-auth-context';
 
 const mangaFormSchema = z.object({
   title: z.string().min(1, 'Title is required'),
@@ -33,13 +34,20 @@ const mangaFormSchema = z.object({
 type MangaFormValues = z.infer<typeof mangaFormSchema>;
 
 export default function EditMangaPage() {
+  const { hasPermission } = useAdminAuth();
+  const router = useRouter();
+
+  if (!hasPermission('canManageMangas')) {
+    router.replace('/admin');
+    return null;
+  }
+  
   const [loading, setLoading] = useState(false);
   const [fetching, setFetching] = useState(true);
   const [uploading, setUploading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
   const [categories, setCategories] = useState<Category[]>([]);
   const { toast } = useToast();
-  const router = useRouter();
   const params = useParams();
   const mangaId = params.id as string;
 

@@ -6,45 +6,20 @@
       "description": "A slider item for the hero carousel.",
       "type": "object",
       "properties": {
-        "title": {
-          "type": "string",
-          "description": "The title of the slider."
-        },
-        "description": {
-          "type": "string",
-          "description": "The description of the slider."
-        },
-        "redirectUrl": {
-          "type": "string",
-          "description": "The URL to redirect to when the slider is clicked."
-        },
-        "imageUrl": {
-          "type": "string",
-          "description": "The URL of the background image for the slider."
-        },
-        "createdAt": {
-          "type": "string",
-          "format": "date-time",
-          "description": "The date and time the slider was created."
-        }
+        "title": { "type": "string", "description": "The title of the slider." },
+        "description": { "type": "string", "description": "The description of the slider." },
+        "redirectUrl": { "type": "string", "description": "The URL to redirect to when the slider is clicked." },
+        "imageUrl": { "type": "string", "description": "The URL of the background image for the slider." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "The date and time the slider was created." }
       },
-      "required": [
-        "title",
-        "description",
-        "redirectUrl",
-        "imageUrl",
-        "createdAt"
-      ]
+      "required": ["title", "description", "redirectUrl", "imageUrl", "createdAt"]
     },
     "apiKey": {
       "title": "API Key",
       "description": "Stores API keys for third-party services.",
       "type": "object",
       "properties": {
-        "imgbb": {
-          "type": "string",
-          "description": "API key for the imgbb.com image hosting service."
-        }
+        "imgbb": { "type": "string", "description": "API key for the imgbb.com image hosting service." }
       }
     },
     "maintenanceStatus": {
@@ -52,15 +27,8 @@
       "description": "Configuration for website maintenance mode.",
       "type": "object",
       "properties": {
-        "isEnabled": {
-          "type": "boolean",
-          "description": "Whether maintenance mode is currently active."
-        },
-        "scheduledAt": {
-          "type": "string",
-          "format": "date-time",
-          "description": "The scheduled date and time to enable maintenance mode."
-        }
+        "isEnabled": { "type": "boolean", "description": "Whether maintenance mode is currently active." },
+        "scheduledAt": { "type": "string", "format": "date-time", "description": "The scheduled date and time to enable maintenance mode." }
       }
     },
     "category": {
@@ -68,19 +36,9 @@
       "description": "A category for organizing content.",
       "type": "object",
       "properties": {
-        "name": {
-          "type": "string",
-          "description": "The name of the category."
-        },
-        "imageUrl": {
-          "type": "string",
-          "description": "The URL of the category's image."
-        },
-        "createdAt": {
-          "type": "string",
-          "format": "date-time",
-          "description": "The date and time the category was created."
-        }
+        "name": { "type": "string", "description": "The name of the category." },
+        "imageUrl": { "type": "string", "description": "The URL of the category's image." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "The date and time the category was created." }
       },
       "required": ["name", "imageUrl", "createdAt"]
     },
@@ -89,104 +47,40 @@
       "description": "A manga series with its details.",
       "type": "object",
       "properties": {
-        "title": {
-          "type": "string",
-          "description": "The title of the manga."
-        },
-        "description": {
-          "type": "string",
-          "description": "A brief description of the manga."
-        },
-        "author": {
-          "type": "string",
-          "description": "The author of the manga."
-        },
-        "language": {
-          "type": "string",
-          "description": "The language of the manga."
-        },
-        "coverImageUrl": {
-          "type": "string",
-          "description": "The URL of the manga's cover image."
-        },
-        "categoryIds": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "description": "An array of category IDs this manga belongs to."
-        },
-        "viewCount": {
-          "type": "number",
-          "description": "The number of times the manga has been viewed."
-        },
-        "averageRating": {
-          "type": "number",
-          "description": "The average user rating for the manga."
-        },
-        "ratingCount": {
-          "type": "number",
-          "description": "The total number of ratings for the manga."
-        },
-        "createdAt": {
-          "type": "string",
-          "format": "date-time",
-          "description": "The date and time the manga was added."
-        },
-        "horizontalReadingEnabled": {
-            "type": "boolean",
-            "description": "Whether horizontal reading mode is enabled for this manga."
-        }
+        "title": { "type": "string", "description": "The title of the manga." },
+        "description": { "type": "string", "description": "A brief description of the manga." },
+        "author": { "type": "string", "description": "The author of the manga." },
+        "language": { "type": "string", "description": "The language of the manga." },
+        "coverImageUrl": { "type": "string", "description": "The URL of the manga's cover image." },
+        "categoryIds": { "type": "array", "items": { "type": "string" }, "description": "An array of category IDs this manga belongs to." },
+        "viewCount": { "type": "number", "description": "The number of times the manga has been viewed." },
+        "downloadCount": { "type": "number", "description": "The number of times the manga's chapters have been downloaded." },
+        "averageRating": { "type": "number", "description": "The average user rating for the manga." },
+        "ratingCount": { "type": "number", "description": "The total number of ratings for the manga." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "The date and time the manga was added." },
+        "horizontalReadingEnabled": { "type": "boolean", "description": "Whether horizontal reading mode is enabled for this manga." }
       },
-      "required": [
-        "title",
-        "description",
-        "author",
-        "language",
-        "coverImageUrl",
-        "categoryIds",
-        "createdAt"
-      ]
+      "required": ["title", "description", "author", "language", "coverImageUrl", "categoryIds", "createdAt"]
     },
     "chapter": {
       "title": "Manga Chapter",
       "description": "A chapter of a manga series.",
       "type": "object",
       "properties": {
-        "name": {
-          "type": "string",
-          "description": "The name or number of the chapter."
-        },
-        "imageUrls": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          },
-          "description": "An ordered list of image URLs for the chapter pages."
-        },
-        "createdAt": {
-          "type": "string",
-          "format": "date-time",
-          "description": "The date and time the chapter was created."
-        }
+        "name": { "type": "string", "description": "The name or number of the chapter." },
+        "imageUrls": { "type": "array", "items": { "type": "string" }, "description": "An ordered list of image URLs for the chapter pages." },
+        "downloadUrl": { "type": "string", "description": "An optional URL for downloading the chapter." },
+        "createdAt": { "type": "string", "format": "date-time", "description": "The date and time the chapter was created." }
       },
-      "required": [
-        "name",
-        "createdAt"
-      ]
+      "required": ["name", "createdAt"]
     },
     "like": {
       "title": "Like",
       "description": "Represents a user's like on a manga.",
       "type": "object",
       "properties": {
-        "userId": {
-          "type": "string"
-        },
-        "createdAt": {
-          "type": "string",
-          "format": "date-time"
-        }
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
       },
       "required": ["userId", "createdAt"]
     },
@@ -195,22 +89,11 @@
       "description": "A user comment on a manga.",
       "type": "object",
       "properties": {
-        "userId": {
-          "type": "string"
-        },
-        "text": {
-          "type": "string"
-        },
-        "displayName": {
-          "type": "string"
-        },
-        "photoURL": {
-          "type": "string"
-        },
-        "createdAt": {
-          "type": "string",
-          "format": "date-time"
-        }
+        "userId": { "type": "string" },
+        "text": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
       },
       "required": ["userId", "text", "createdAt", "displayName"]
     },
@@ -219,17 +102,9 @@
       "description": "Represents a user's rating on a manga.",
       "type": "object",
       "properties": {
-        "userId": {
-          "type": "string"
-        },
-        "rating": {
-            "type": "number",
-            "description": "A rating from 1 to 5."
-        },
-        "createdAt": {
-          "type": "string",
-          "format": "date-time"
-        }
+        "userId": { "type": "string" },
+        "rating": { "type": "number", "description": "A rating from 1 to 5." },
+        "createdAt": { "type": "string", "format": "date-time" }
       },
       "required": ["userId", "rating", "createdAt"]
     },
@@ -238,16 +113,9 @@
       "description": "Public profile information for a user.",
       "type": "object",
       "properties": {
-        "displayName": {
-          "type": "string"
-        },
-        "email": {
-          "type": "string",
-          "format": "email"
-        },
-        "photoURL": {
-          "type": "string"
-        }
+        "displayName": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "photoURL": { "type": "string" }
       },
       "required": ["displayName", "email"]
     },
@@ -256,88 +124,42 @@
       "description": "Represents a user's subscription to a manga for notifications.",
       "type": "object",
       "properties": {
-        "userId": {
-          "type": "string"
-        },
-        "createdAt": {
-          "type": "string",
-          "format": "date-time"
-        }
+        "userId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" }
       },
       "required": ["userId", "createdAt"]
+    },
+    "role": {
+      "title": "Admin Role",
+      "description": "Defines permissions for an admin user.",
+      "type": "object",
+      "properties": {
+        "isAdministrator": { "type": "boolean", "description": "Grants all permissions if true." },
+        "canManageMangas": { "type": "boolean" },
+        "canManageCategories": { "type": "boolean" },
+        "canManageSliders": { "type": "boolean" },
+        "canManageUsers": { "type": "boolean" },
+        "canManageSettings": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["isAdministrator"]
     }
   },
   "auth": {
-    "providers": [
-      "email"
-    ]
+    "providers": ["email"]
   },
   "firestore": {
-    "/sliders/{sliderId}": {
-      "schema": {
-        "$ref": "#/entities/slider"
-      },
-      "description": "Stores individual slider items."
-    },
-    "/config/apiKeys": {
-      "schema": {
-        "$ref": "#/entities/apiKey"
-      },
-      "description": "A single document to store API keys for various services."
-    },
-    "/config/maintenance": {
-      "schema": {
-        "$ref": "#/entities/maintenanceStatus"
-      },
-      "description": "A single document to store website maintenance status."
-    },
-    "/categories/{categoryId}": {
-      "schema": {
-        "$ref": "#/entities/category"
-      },
-      "description": "Stores content categories."
-    },
-    "/mangas/{mangaId}": {
-      "schema": {
-        "$ref": "#/entities/manga"
-      },
-      "description": "Stores manga series details."
-    },
-    "/mangas/{mangaId}/chapters/{chapterId}": {
-      "schema": {
-        "$ref": "#/entities/chapter"
-      },
-      "description": "Stores the chapters for a specific manga."
-    },
-    "/mangas/{mangaId}/likes/{userId}": {
-      "schema": {
-        "$ref": "#/entities/like"
-      },
-      "description": "Stores likes for a manga. The document ID is the user ID."
-    },
-    "/mangas/{mangaId}/comments/{commentId}": {
-      "schema": {
-        "$ref": "#/entities/comment"
-      },
-      "description": "Stores comments for a specific manga."
-    },
-    "/mangas/{mangaId}/ratings/{userId}": {
-      "schema": {
-        "$ref": "#/entities/rating"
-      },
-      "description": "Stores user ratings for a manga. The document ID is the user ID."
-    },
-    "/mangas/{mangaId}/subscriptions/{userId}": {
-      "schema": {
-        "$ref": "#/entities/subscription"
-      },
-      "description": "Stores user subscriptions for manga notifications. The document ID is the user ID."
-    },
-    "/users/{userId}": {
-      "schema": {
-        "$ref": "#/entities/userProfile"
-      },
-      "description": "Stores public user profile data."
-    }
+    "/sliders/{sliderId}": { "schema": { "$ref": "#/entities/slider" }, "description": "Stores individual slider items." },
+    "/config/apiKeys": { "schema": { "$ref": "#/entities/apiKey" }, "description": "A single document to store API keys for various services." },
+    "/config/maintenance": { "schema": { "$ref": "#/entities/maintenanceStatus" }, "description": "A single document to store website maintenance status." },
+    "/categories/{categoryId}": { "schema": { "$ref": "#/entities/category" }, "description": "Stores content categories." },
+    "/mangas/{mangaId}": { "schema": { "$ref": "#/entities/manga" }, "description": "Stores manga series details." },
+    "/mangas/{mangaId}/chapters/{chapterId}": { "schema": { "$ref": "#/entities/chapter" }, "description": "Stores the chapters for a specific manga." },
+    "/mangas/{mangaId}/likes/{userId}": { "schema": { "$ref": "#/entities/like" }, "description": "Stores likes for a manga. The document ID is the user ID." },
+    "/mangas/{mangaId}/comments/{commentId}": { "schema": { "$ref": "#/entities/comment" }, "description": "Stores comments for a specific manga." },
+    "/mangas/{mangaId}/ratings/{userId}": { "schema": { "$ref": "#/entities/rating" }, "description": "Stores user ratings for a manga. The document ID is the user ID." },
+    "/mangas/{mangaId}/subscriptions/{userId}": { "schema": { "$ref": "#/entities/subscription" }, "description": "Stores user subscriptions for manga notifications. The document ID is the user ID." },
+    "/users/{userId}": { "schema": { "$ref": "#/entities/userProfile" }, "description": "Stores public user profile data." },
+    "/roles/{userId}": { "schema": { "$ref": "#/entities/role" }, "description": "Stores admin roles and permissions. Document ID is the user ID." }
   }
 }

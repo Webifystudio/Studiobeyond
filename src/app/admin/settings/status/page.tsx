@@ -11,7 +11,6 @@ import { Switch } from '@/components/ui/switch';
 import { Button } from '@/components/ui/button';
 import { Calendar } from '@/components/ui/calendar';
 import { Popover, PopoverContent, PopoverTrigger } from '@/components/ui/popover';
-import { Input } from '@/components/ui/input';
 import { useToast } from '@/hooks/use-toast';
 import { getMaintenanceStatus, saveMaintenanceStatus, type MaintenanceStatus } from '@/lib/firebase/status';
 import { Skeleton } from '@/components/ui/skeleton';
@@ -19,6 +18,8 @@ import { CalendarIcon } from 'lucide-react';
 import { format } from 'date-fns';
 import { cn } from '@/lib/utils';
 import { Timestamp } from 'firebase/firestore';
+import { useAdminAuth } from '@/context/admin-auth-context';
+import { useRouter } from 'next/navigation';
 
 const statusFormSchema = z.object({
   isEnabled: z.boolean().default(false),
@@ -28,6 +29,14 @@ const statusFormSchema = z.object({
 type StatusFormValues = z.infer<typeof statusFormSchema>;
 
 export default function StatusSettingsPage() {
+  const { hasPermission } = useAdminAuth();
+  const router = useRouter();
+
+  if (!hasPermission('canManageSettings')) {
+    router.replace('/admin');
+    return null;
+  }
+
   const [loading, setLoading] = useState(false);
   const [fetching, setFetching] = useState(true);
   const { toast } = useToast();

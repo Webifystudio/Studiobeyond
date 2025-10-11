@@ -24,11 +24,18 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Switch } from '@/components/ui/switch';
 import UploadChapterDialog from '@/components/admin/upload-chapter-dialog';
+import { useAdminAuth } from '@/context/admin-auth-context';
 
 export default function ManageMangaPages() {
+  const { hasPermission } = useAdminAuth();
   const params = useParams();
   const router = useRouter();
   const { toast } = useToast();
+
+  if (!hasPermission('canManageMangas')) {
+    router.replace('/admin');
+    return null;
+  }
 
   const mangaId = params.mangaId as string;
 
@@ -255,5 +262,3 @@ export default function ManageMangaPages() {
     </div>
   );
 }
-
-    

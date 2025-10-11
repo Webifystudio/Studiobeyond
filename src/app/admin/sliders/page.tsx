@@ -10,8 +10,18 @@ import { Skeleton } from '@/components/ui/skeleton';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Pencil, Trash2 } from 'lucide-react';
+import { useAdminAuth } from '@/context/admin-auth-context';
+import { useRouter } from 'next/navigation';
 
 export default function SlidersListPage() {
+  const { hasPermission } = useAdminAuth();
+  const router = useRouter();
+
+  if (!hasPermission('canManageSliders')) {
+    router.replace('/admin');
+    return null;
+  }
+  
   const [sliders, setSliders] = useState<Slider[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);

@@ -12,6 +12,8 @@ import { Button } from '@/components/ui/button';
 import { useToast } from '@/hooks/use-toast';
 import { getApiKey, saveApiKey } from '@/lib/firebase/settings';
 import { Skeleton } from '@/components/ui/skeleton';
+import { useAdminAuth } from '@/context/admin-auth-context';
+import { useRouter } from 'next/navigation';
 
 const apiKeyFormSchema = z.object({
   imgbbApiKey: z.string().min(1, 'API Key is required'),
@@ -20,6 +22,14 @@ const apiKeyFormSchema = z.object({
 type ApiKeyFormValues = z.infer<typeof apiKeyFormSchema>;
 
 export default function ApiKeysPage() {
+  const { hasPermission } = useAdminAuth();
+  const router = useRouter();
+
+  if (!hasPermission('canManageSettings')) {
+    router.replace('/admin');
+    return null;
+  }
+
   const [loading, setLoading] = useState(false);
   const [fetching, setFetching] = useState(true);
   const { toast } = useToast();
