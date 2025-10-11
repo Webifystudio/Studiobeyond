@@ -48,35 +48,6 @@ export default function MangaDetailPage() {
 
   const [subscribeFocused, setSubscribeFocused] = useState(false);
 
-  const fetchLikeData = useCallback(async () => {
-    if (mangaId && user) {
-      const liked = await hasUserLikedManga(mangaId, user.uid);
-      setIsLiked(liked);
-    }
-    if (mangaId) {
-      const count = await getLikeCountForManga(mangaId);
-      setLikeCount(count);
-    }
-  }, [mangaId, user]);
-
-  const fetchRatingData = useCallback(async () => {
-    if (mangaId) {
-      if (user) {
-        const rating = await getUserRatingForManga(mangaId, user.uid);
-        setUserRating(rating);
-      }
-      const avg = await getAverageRatingForManga(mangaId);
-      setAvgRating(avg);
-    }
-  }, [mangaId, user]);
-  
-  const fetchSubscriptionData = useCallback(async () => {
-    if (mangaId && user) {
-        const subscribed = await hasUserSubscribed(mangaId, user.uid);
-        setIsSubscribed(subscribed);
-    }
-  }, [mangaId, user]);
-
   useEffect(() => {
     if (!mangaId) return;
 
@@ -98,6 +69,7 @@ export default function MangaDetailPage() {
     const fetchData = async () => {
       setLoading(true);
       try {
+        // Fetch manga, chapters, and categories
         const [mangaData, chaptersData, categoriesData] = await Promise.all([
           getManga(mangaId),
           getChaptersForManga(mangaId),
@@ -115,6 +87,22 @@ export default function MangaDetailPage() {
 
         // Set initial rating from fetched manga data
         setAvgRating({ average: mangaData.averageRating || 0, count: mangaData.ratingCount || 0 });
+        
+        // Fetch like count
+        const count = await getLikeCountForManga(mangaId);
+        setLikeCount(count);
+
+        if (user) {
+          // Fetch user-specific data
+          const [liked, rating, subscribed] = await Promise.all([
+            hasUserLikedManga(mangaId, user.uid),
+            getUserRatingForManga(mangaId, user.uid),
+            hasUserSubscribed(mangaId, user.uid),
+          ]);
+          setIsLiked(liked);
+          setUserRating(rating);
+          setIsSubscribed(subscribed);
+        }
 
       } catch (error) {
         console.error('Error fetching manga details:', error);
@@ -124,10 +112,7 @@ export default function MangaDetailPage() {
     };
 
     fetchData();
-    fetchLikeData();
-    fetchRatingData();
-    fetchSubscriptionData();
-  }, [mangaId, router, fetchLikeData, fetchRatingData, fetchSubscriptionData]);
+  }, [mangaId, router, user]);
 
   const handleLike = async () => {
     if (!user) {
@@ -433,5 +418,3 @@ export default function MangaDetailPage() {
     </div>
   );
 }
-
-    
