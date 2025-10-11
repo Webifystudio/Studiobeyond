@@ -8,7 +8,7 @@ import { getCategories, type Category } from '@/lib/firebase/categories';
 import { Card, CardContent } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Download, Eye, ThumbsUp, Star, Bookmark, BookOpen } from 'lucide-react';
+import { Eye, Star, BookOpen, ThumbsUp } from 'lucide-react';
 import Link from 'next/link';
 import { Skeleton } from '@/components/ui/skeleton';
 
@@ -27,8 +27,10 @@ export default function FeaturedManga() {
         ]);
         
         if (allMangas.length > 0) {
-          const randomIndex = Math.floor(Math.random() * allMangas.length);
-          setManga(allMangas[randomIndex]);
+          // Select a manga with some views and ratings for a better showcase
+          const sortedMangas = allMangas.sort((a, b) => (b.viewCount || 0) - (a.viewCount || 0));
+          const featured = sortedMangas.find(m => (m.viewCount || 0) > 10) || sortedMangas[0];
+          setManga(featured);
         }
         setCategories(allCategories);
       } catch (error) {
@@ -45,6 +47,12 @@ export default function FeaturedManga() {
     return categoryIds.map(id => categories.find(cat => cat.id === id)?.name).filter(Boolean) as string[];
   };
 
+  const formatCount = (count: number = 0) => {
+    if (count >= 1000000) return `${(count / 1000000).toFixed(1)}M`;
+    if (count >= 1000) return `${(count / 1000).toFixed(1)}K`;
+    return count.toString();
+  };
+
   if (loading) {
     return (
         <section>
@@ -56,7 +64,6 @@ export default function FeaturedManga() {
                     </div>
                     <div className="col-span-1 flex flex-col justify-center space-y-4 md:col-span-2">
                         <div className="flex items-center space-x-4">
-                            <Skeleton className="h-4 w-16" />
                             <Skeleton className="h-4 w-16" />
                             <Skeleton className="h-4 w-16" />
                         </div>
@@ -84,7 +91,9 @@ export default function FeaturedManga() {
     return null; // Don't render anything if no manga is found
   }
 
-  const categoryNames = getCategoryNames(manga.categoryIds);
+  const categoryNames = getCategoryNames(manga.categoryIds || []);
+  const rating = manga.averageRating || 0;
+  const ratingCount = manga.ratingCount || 0;
 
   return (
     <section>
@@ -112,20 +121,12 @@ export default function FeaturedManga() {
             <div className="col-span-1 flex flex-col justify-center space-y-4 md:col-span-2">
               <div className="flex items-center space-x-4 text-sm text-muted-foreground">
                 <div className="flex items-center gap-1">
-                  <Download className="h-4 w-4" />
-                  <span>1.5M</span>
-                </div>
-                <div className="flex items-center gap-1">
                   <Eye className="h-4 w-4" />
-                  <span>5.2M</span>
+                  <span>{formatCount(manga.viewCount)}</span>
                 </div>
                 <div className="flex items-center gap-1">
                   <ThumbsUp className="h-4 w-4" />
-                  <span>3.1M</span>
-                </div>
-                 <div className="flex items-center gap-1">
-                  <Bookmark className="h-4 w-4" />
-                  <span>Save</span>
+                  <span>...</span>
                 </div>
               </div>
               <h2 className="text-3xl font-bold md:text-5xl">{manga.title}</h2>
@@ -137,12 +138,12 @@ export default function FeaturedManga() {
                    {[...Array(5)].map((_, i) => (
                       <Star
                         key={i}
-                        className={`h-5 w-5 ${i < 4 ? 'text-yellow-400 fill-yellow-400' : 'text-gray-400'}`}
+                        className={`h-5 w-5 ${i < Math.round(rating) ? 'text-yellow-400 fill-yellow-400' : 'text-gray-400'}`}
                       />
                     ))}
                 </div>
-                <span className="font-bold">4.9</span>
-                <span className="text-sm text-muted-foreground">(1.2k reviews)</span>
+                <span className="font-bold">{rating.toFixed(1)}</span>
+                <span className="text-sm text-muted-foreground">({formatCount(ratingCount)} reviews)</span>
               </div>
                <div className="flex flex-wrap gap-2">
                 {categoryNames.map((category) => (
