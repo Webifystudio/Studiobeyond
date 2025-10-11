@@ -6,7 +6,7 @@ import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Textarea } from '@/components/ui/textarea';
 import { Button } from '@/components/ui/button';
-import { Mail, Phone, MapPin } from 'lucide-react';
+import { Mail } from 'lucide-react';
 
 export default function ContactUsPage() {
   return (
@@ -47,7 +47,7 @@ export default function ContactUsPage() {
           <div className="space-y-6">
             <h2 className="text-2xl font-bold">Contact Information</h2>
             <p className="text-muted-foreground">
-              You can also reach us through the following channels. Our support team is available 24/7.
+              You can also reach us through the following channel. Our support team is available 24/7.
             </p>
             <div className="space-y-4">
               <div className="flex items-center gap-4">
@@ -57,20 +57,6 @@ export default function ContactUsPage() {
                   <a href="mailto:clixforbusiness@gmail.com" className="text-muted-foreground hover:text-primary">
                     clixforbusiness@gmail.com
                   </a>
-                </div>
-              </div>
-              <div className="flex items-center gap-4">
-                <Phone className="h-6 w-6 text-primary" />
-                <div>
-                  <h3 className="font-semibold">Phone</h3>
-                  <p className="text-muted-foreground">(123) 456-7890</p>
-                </div>
-              </div>
-              <div className="flex items-center gap-4">
-                <MapPin className="h-6 w-6 text-primary" />
-                <div>
-                  <h3 className="font-semibold">Office</h3>
-                  <p className="text-muted-foreground">123 Manga St, Anime City, AC 12345</p>
                 </div>
               </div>
             </div>
