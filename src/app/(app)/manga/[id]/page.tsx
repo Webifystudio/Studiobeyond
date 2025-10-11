@@ -1,7 +1,7 @@
 
 'use client';
 
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useParams, useRouter } from 'next/navigation';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -20,6 +20,7 @@ import { addSubscription, removeSubscription, hasUserSubscribed } from '@/lib/fi
 import CommentsSection from '@/components/comments-section';
 import { cn } from '@/lib/utils';
 import { useIsMobile } from '@/hooks/use-mobile';
+import { addMangaToHistory } from '@/lib/utils';
 
 
 export default function MangaDetailPage() {
@@ -51,6 +52,9 @@ export default function MangaDetailPage() {
   useEffect(() => {
     if (!mangaId) return;
 
+    // Add to recently read history just for visiting the page
+    addMangaToHistory(mangaId, 'recentlyRead', 10);
+    
     const recordView = async () => {
       const viewedMangasStr = localStorage.getItem('viewedMangas');
       const viewedMangas = viewedMangasStr ? JSON.parse(viewedMangasStr) : [];
@@ -331,39 +335,42 @@ export default function MangaDetailPage() {
                         </p>
                         
                          <div className="pt-4 flex items-center justify-center md:justify-start gap-2 h-11">
-                            {firstChapterId && (
-                                 <Link 
-                                    href={`/manga/${mangaId}/chapter/${firstChapterId}`}
-                                    className={cn(
-                                        "transition-all duration-300 ease-in-out",
-                                        (subscribeFocused && isMobile) ? "w-11 opacity-0 pointer-events-none" : "w-auto opacity-100"
-                                    )}
-                                    onClick={(e) => {
-                                        if (subscribeFocused && isMobile) setSubscribeFocused(false);
-                                    }}
+                            {isMobile && subscribeFocused ? (
+                                <Button 
+                                    variant={isSubscribed ? 'secondary' : 'outline'}
+                                    size="lg"
+                                    onClick={handleSubscription}
+                                    loading={subscriptionLoading}
+                                    className="w-full"
                                 >
-                                    <Button size="lg" className="w-full">
-                                        <BookOpen className="mr-2 h-5 w-5" />
-                                        Read First Chapter
+                                    <Bell className="mr-2 h-5 w-5" />
+                                    {isSubscribed ? 'Subscribed' : 'Subscribe'}
+                                </Button>
+                            ) : (
+                                <>
+                                    {firstChapterId && (
+                                        <Button asChild size="lg">
+                                            <Link href={`/manga/${mangaId}/chapter/${firstChapterId}`}>
+                                                <BookOpen className="mr-2 h-5 w-5" />
+                                                <span>Read First Chapter</span>
+                                            </Link>
+                                        </Button>
+                                    )}
+                                    <Button 
+                                        variant={isSubscribed ? 'secondary' : 'outline'}
+                                        size="icon"
+                                        onClick={() => {
+                                            if(isMobile) setSubscribeFocused(true);
+                                            else handleSubscription();
+                                        }}
+                                        loading={subscriptionLoading}
+                                        className={cn(isMobile ? "flex" : "hidden md:flex")}
+                                    >
+                                        <Bell className="h-5 w-5" />
+                                        <span className="sr-only">Subscribe</span>
                                     </Button>
-                                </Link>
+                                </>
                             )}
-                            <Button 
-                                variant={isSubscribed ? 'secondary' : 'outline'}
-                                size={(!subscribeFocused && isMobile) ? "icon" : "lg"}
-                                onClick={() => {
-                                    if(isMobile) setSubscribeFocused(true);
-                                    handleSubscription();
-                                }}
-                                loading={subscriptionLoading}
-                                className={cn(
-                                    "transition-all duration-300 ease-in-out",
-                                    (!subscribeFocused && isMobile) ? "w-11 rounded-full" : "w-auto",
-                                )}
-                            >
-                                <Bell className={cn((!subscribeFocused && isMobile) ? "" : "mr-2", "h-5 w-5")} />
-                                {(!subscribeFocused && isMobile) ? null : (isSubscribed ? 'Subscribed' : 'Subscribe')}
-                            </Button>
                          </div>
                     </div>
                 </div>
@@ -418,3 +425,5 @@ export default function MangaDetailPage() {
     </div>
   );
 }
+
+    
