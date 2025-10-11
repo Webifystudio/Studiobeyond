@@ -7,7 +7,7 @@ import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut as fir
 import { initializeFirebase } from '@/firebase';
 import { getRole, type RoleData, type PermissionId } from '@/lib/firebase/roles';
 
-const ADMIN_EMAIL_SUFFIX = '@gmail.com'; // More generic check if needed
+const SUPER_ADMIN_EMAIL = 'clixforbusiness@gmail.com';
 
 interface AdminAuthContextType {
   user: User | null;
@@ -30,16 +30,28 @@ export const AdminAuthProvider = ({ children }: { children: ReactNode }) => {
   useEffect(() => {
     const unsubscribe = onAuthStateChanged(auth, async (user) => {
       if (user) {
-        // Fetch the user's role from Firestore
-        const userRole = await getRole(user.uid);
-        // Only grant access if the user has a role defined.
-        if (userRole) {
+        if (user.email === SUPER_ADMIN_EMAIL) {
+          // This is the super admin, grant all permissions
           setUser(user);
-          setRole(userRole);
+          setRole({
+            isAdministrator: true,
+            canManageMangas: true,
+            canManageCategories: true,
+            canManageSliders: true,
+            canManageUsers: true,
+            canManageSettings: true,
+          });
         } else {
-          // If no role, treat as unauthorized for the admin panel
-          setUser(null);
-          setRole(null);
+          // For other users, fetch their role from Firestore
+          const userRole = await getRole(user.uid);
+          if (userRole) {
+            setUser(user);
+            setRole(userRole);
+          } else {
+            // If no role, treat as unauthorized for the admin panel
+            setUser(null);
+            setRole(null);
+          }
         }
       } else {
         setUser(null);
