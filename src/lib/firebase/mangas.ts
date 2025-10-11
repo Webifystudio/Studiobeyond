@@ -15,6 +15,8 @@ import {
   orderBy,
   Timestamp,
   increment,
+  limit,
+  QueryOrderByConstraint,
 } from 'firebase/firestore';
 
 const { firestore } = initializeFirebase();
@@ -69,10 +71,25 @@ export const incrementMangaViewCount = async (mangaId: string) => {
   }
 };
 
-// Get all mangas, sorted by newest first
-export const getMangas = async (): Promise<Manga[]> => {
+// Get all mangas
+export const getMangas = async (options?: {
+    orderBy?: 'createdAt' | 'viewCount', 
+    order?: 'asc' | 'desc',
+    limit?: number 
+}): Promise<Manga[]> => {
   try {
-    const q = query(mangasCollection, orderBy('createdAt', 'desc'));
+    const constraints = [];
+    if (options?.orderBy) {
+        constraints.push(orderBy(options.orderBy, options.order || 'desc'));
+    } else {
+        constraints.push(orderBy('createdAt', 'desc'));
+    }
+
+    if (options?.limit) {
+        constraints.push(limit(options.limit));
+    }
+
+    const q = query(mangasCollection, ...constraints);
     const querySnapshot = await getDocs(q);
     return querySnapshot.docs.map(doc => ({
       id: doc.id,
@@ -123,5 +140,3 @@ export const deleteManga = async (id: string) => {
     throw new Error('Failed to delete manga');
   }
 };
-
-    

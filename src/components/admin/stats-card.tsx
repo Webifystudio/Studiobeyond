@@ -26,14 +26,15 @@ const StatsCard: React.FC<StatsCardProps> = ({ title, value, change, changePerio
       </CardHeader>
       <CardContent>
         <div className="text-2xl font-bold">{value}</div>
-        <div className="flex items-center text-xs text-muted-foreground">
-            <span className={`flex items-center mr-2 ${isPositive ? 'text-green-500' : 'text-red-500'}`}>
-                {isPositive ? <ArrowUp className="h-3 w-3" /> : <ArrowDown className="h-3 w-3" />}
-                {Math.abs(change)}%
-            </span>
-            <span>{changePeriod}</span>
-        </div>
-        <Link href="#" className="text-xs text-primary font-medium mt-2 block">View more</Link>
+        {changePeriod && (
+          <div className="flex items-center text-xs text-muted-foreground">
+              <span className={`flex items-center mr-2 ${isPositive ? 'text-green-500' : 'text-red-500'}`}>
+                  {isPositive ? <ArrowUp className="h-3 w-3" /> : <ArrowDown className="h-3 w-3" />}
+                  {Math.abs(change)}%
+              </span>
+              <span>{changePeriod}</span>
+          </div>
+        )}
       </CardContent>
     </Card>
   );

@@ -2,7 +2,7 @@
 'use client';
 
 import { initializeFirebase } from '@/firebase';
-import { doc, getDoc, setDoc } from 'firebase/firestore';
+import { doc, getDoc, setDoc, collection, getDocs } from 'firebase/firestore';
 
 const { firestore } = initializeFirebase();
 
@@ -37,5 +37,19 @@ export const createUserProfile = async (user: UserProfile) => {
     }, { merge: true });
   } catch (error) {
     console.error('Error creating user profile:', error);
+  }
+};
+
+export const getAllUsers = async (): Promise<UserProfile[]> => {
+  try {
+    const usersCollection = collection(firestore, 'users');
+    const querySnapshot = await getDocs(usersCollection);
+    return querySnapshot.docs.map(doc => ({
+      uid: doc.id,
+      ...doc.data()
+    } as UserProfile));
+  } catch (error) {
+    console.error('Error getting all users:', error);
+    return [];
   }
 };
