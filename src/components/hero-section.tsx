@@ -35,8 +35,8 @@ export default function HeroSection() {
     fetchSliders();
   }, []);
 
-  const handleReadNowClick = (url: string) => {
-    router.push(url);
+  const handleReadNowClick = (mangaId: string) => {
+    router.push(`/manga/${mangaId}`);
   };
 
   if (loading) {
@@ -89,7 +89,7 @@ export default function HeroSection() {
                         <Button 
                           size="sm" 
                           className="mt-2 bg-primary hover:bg-primary/80 md:mt-4 md:h-10 md:px-4 md:py-2"
-                          onClick={() => handleReadNowClick(slider.redirectUrl)}
+                          onClick={() => handleReadNowClick(slider.mangaId)}
                         >
                           Read Now
                         </Button>

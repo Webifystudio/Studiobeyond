@@ -1,7 +1,7 @@
 
 'use client';
 
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import * as z from 'zod';
@@ -16,11 +16,14 @@ import { useRouter } from 'next/navigation';
 import axios from 'axios';
 import { Progress } from '@/components/ui/progress';
 import { useAdminAuth } from '@/context/admin-auth-context';
+import { getMangas, type Manga } from '@/lib/firebase/mangas';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
+import { Skeleton } from '@/components/ui/skeleton';
 
 const sliderFormSchema = z.object({
   title: z.string().min(1, 'Title is required'),
   description: z.string().min(1, 'Description is required'),
-  redirectUrl: z.string().url('Please enter a valid URL'),
+  mangaId: z.string().min(1, 'Please select a manga'),
   imageUrl: z.string().url('Please upload an image'),
 });
 
@@ -38,6 +41,8 @@ export default function AddSliderPage() {
   const [loading, setLoading] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [uploadProgress, setUploadProgress] = useState(0);
+  const [mangas, setMangas] = useState<Manga[]>([]);
+  const [fetchingMangas, setFetchingMangas] = useState(true);
   const { toast } = useToast();
   
   const form = useForm<SliderFormValues>({
@@ -45,10 +50,25 @@ export default function AddSliderPage() {
     defaultValues: {
       title: '',
       description: '',
-      redirectUrl: '',
+      mangaId: '',
       imageUrl: '',
     },
   });
+
+  useEffect(() => {
+    const fetchMangas = async () => {
+      setFetchingMangas(true);
+      try {
+        const mangaData = await getMangas();
+        setMangas(mangaData);
+      } catch (error) {
+        toast({ variant: 'destructive', title: 'Error', description: 'Could not fetch manga list.' });
+      } finally {
+        setFetchingMangas(false);
+      }
+    };
+    fetchMangas();
+  }, [toast]);
 
   const handleImageUpload = async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -155,13 +175,26 @@ export default function AddSliderPage() {
             />
             <FormField
               control={form.control}
-              name="redirectUrl"
+              name="mangaId"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel>Redirect URL</FormLabel>
-                  <FormControl>
-                    <Input placeholder="https://example.com" {...field} />
-                  </FormControl>
+                  <FormLabel>Link to Manga</FormLabel>
+                   {fetchingMangas ? <Skeleton className="h-10 w-full" /> : (
+                      <Select onValueChange={field.onChange} defaultValue={field.value} disabled={mangas.length === 0}>
+                        <FormControl>
+                          <SelectTrigger>
+                            <SelectValue placeholder="Select a manga to link to" />
+                          </SelectTrigger>
+                        </FormControl>
+                        <SelectContent>
+                          {mangas.map(manga => (
+                            <SelectItem key={manga.id} value={manga.id}>
+                              {manga.title}
+                            </SelectItem>
+                          ))}
+                        </SelectContent>
+                      </Select>
+                   )}
                   <FormMessage />
                 </FormItem>
               )}

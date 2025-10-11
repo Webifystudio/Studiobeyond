@@ -17,7 +17,7 @@ const slidersCollection = collection(firestore, 'sliders');
 export interface SliderData {
   title: string;
   description: string;
-  redirectUrl: string;
+  mangaId: string;
   imageUrl: string;
 }
 
