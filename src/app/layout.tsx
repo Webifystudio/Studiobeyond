@@ -18,12 +18,8 @@ const poppins = Poppins({
   variable: '--font-poppins',
 });
 
-// Metadata can still be defined in a client component layout
-export const metadata: Metadata = {
-  title: 'Studio Beyond - Read Malayalam Manga and More',
-  description: 'Your ultimate destination for reading manga, including a vast collection of Malayalam titles. Created by Studio Beyond.',
-  keywords: ['manga', 'read manga', 'malayalam manga', 'Studio Beyond', 'manga online', 'manhwa', 'manhua'],
-};
+// Metadata cannot be exported from a client component layout.
+// It has been moved to a server component (e.g., the root page.tsx).
 
 export default function RootLayout({
   children,
