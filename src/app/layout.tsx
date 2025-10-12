@@ -1,3 +1,4 @@
+
 'use client';
 
 import type { Metadata } from 'next';
@@ -18,10 +19,11 @@ const poppins = Poppins({
 });
 
 // Metadata can still be defined in a client component layout
-// export const metadata: Metadata = {
-//   title: 'Vivid',
-//   description: 'Your next-generation streaming experience.',
-// };
+export const metadata: Metadata = {
+  title: 'Studio Beyond - Read Malayalam Manga and More',
+  description: 'Your ultimate destination for reading manga, including a vast collection of Malayalam titles. Created by Studio Beyond.',
+  keywords: ['manga', 'read manga', 'malayalam manga', 'Studio Beyond', 'manga online', 'manhwa', 'manhua'],
+};
 
 export default function RootLayout({
   children,
