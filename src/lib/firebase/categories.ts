@@ -1,6 +1,4 @@
 
-'use client';
-
 import { initializeFirebase } from '@/firebase';
 import {
   addDoc,
