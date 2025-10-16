@@ -11,6 +11,7 @@ import { FirebaseClientProvider } from '@/firebase/client-provider';
 import './globals.css';
 import { Poppins } from 'next/font/google';
 import { cn } from '@/lib/utils';
+import Script from 'next/script';
 
 const poppins = Poppins({
   subsets: ['latin'],
@@ -29,6 +30,14 @@ export default function RootLayout({
 
   return (
     <html lang="en" suppressHydrationWarning>
+      <head>
+        <Script
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1345156365710538"
+          crossOrigin="anonymous"
+          strategy="lazyOnload"
+        />
+      </head>
       <body className={cn('font-body antialiased', poppins.variable)}>
         <ThemeProvider defaultTheme="dark" storageKey="vivid-theme">
           <FirebaseClientProvider>
